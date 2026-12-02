@@ -87,8 +87,8 @@ array[int] of NODE: to =
     | r in ROW, c in COL, j in 1..(c<n)+(r<n) ];
 set of int: EDGE = index_set(from);
 
-ROW: toROW(NODE: i) = (i-1) div n + 1;
-COL: toCOL(NODE: i) = (i-1) mod n + 1;
+function ROW: toROW(NODE: i) = (i-1) div n + 1;
+function COL: toCOL(NODE: i) = (i-1) mod n + 1;
 
 array[EDGE] of var bool: edge =
    [ not filled[toROW(from[e]),toCOL(from[e])]

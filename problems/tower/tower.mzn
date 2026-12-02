@@ -43,7 +43,7 @@ function int: arg_max(array [int] of bool: elts) =
   } in
   arg_max_(array1d(idx[2..]), array1d(vals[2..]), idx[1], vals[1]);
 
-var int: signal_strength(var TOWER: t, HANDSET: h) = 
+function var int: signal_strength(var TOWER: t, HANDSET: h) = 
                          attenuation_i[h, t] * effective_power[power[t]];
 
 % What is the minimum strength for t to transmit to h?

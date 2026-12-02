@@ -7,9 +7,9 @@ int: Lambda = I div 20; % number of misclassification worth one node
 enum FEATURE;     % set of features
 FEATURE: class;   % class is one feature
 
-enum FEATUREX = anon_enum(card(FEATURE) + 1);
-var FEATURE: tof(var FEATUREX: f) = to_enum(FEATURE,f);
-var FEATUREX: tofx(var FEATURE: f) = to_enum(FEATUREX,f);
+enum FEATUREX = _(1..card(FEATURE) + 1);
+function var FEATURE: tof(var FEATUREX: f) = to_enum(FEATURE,enum2int(f));
+function var FEATUREX: tofx(var FEATURE: f) = to_enum(FEATUREX,enum2int(f));
 FEATUREX: dummy = max(FEATUREX);                   % dummy feature representing unused
 FEATUREX: classx = to_enum(FEATUREX,class);                    % class feature
 

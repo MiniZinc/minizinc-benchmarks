@@ -300,17 +300,17 @@ test fixedop(int: o) = (
 test all_equal_ints(array[int] of int: x) =
 	forall(i, j in index_set(x) where i < j) ( x[i] = x[j] );
 
-var int: res_con_of_op(int: res, int: o) =
+function var int: res_con_of_op(int: res, int: o) =
   let {array[int] of int: I = op_instructions[o]} in
   let {array[int] of int: ints = [res_con[res,I[i]] | i in index_set(I)]} in
   if all_equal_ints(ints) then ints[1] else ints[ii[o]] endif;
 
-var int: res_dur_of_op(int: res, int: o) =
+function var int: res_dur_of_op(int: res, int: o) =
   let {array[int] of int: I = op_instructions[o]} in
   let {array[int] of int: ints = [res_dur[res,I[i]] | i in index_set(I)]} in
   if all_equal_ints(ints) then ints[1] else ints[ii[o]] endif;
 
-var int: res_off_of_op(int: res, int: o) =
+function var int: res_off_of_op(int: res, int: o) =
   let {array[int] of int: I = op_instructions[o]} in
   let {array[int] of int: ints = [res_off[res,I[i]] | i in index_set(I)]} in
   if all_equal_ints(ints) then ints[1] else ints[ii[o]] endif;
@@ -433,7 +433,7 @@ predicate insn_is_real_reif(int: o, var bool: re) =
 predicate temp_member_reif(set of int: P, int: t, var bool: re) =
   (re <-> exists(p in P)(temp_eq(p,t)));
 
-var int: t(int: p) =
+function var int: t(int: p) =
   if card(operand_temps[p])=1 then min(operand_temps[p])
   else if card(operand_temps[p])=2 then
     let {int: a = min(operand_temps[p]),
@@ -443,9 +443,9 @@ var int: t(int: p) =
     operand_temps[p][y[p]]
   endif endif;
 
-var int: ls_t(int: p) = [ls[t] | t in operand_temps[p]][y[p]];
+function var int: ls_t(int: p) = [ls[t] | t in operand_temps[p]][y[p]];
 
-var int: le_t(int: p) = [le[t] | t in operand_temps[p]][y[p]];
+function var int: le_t(int: p) = [le[t] | t in operand_temps[p]][y[p]];
 
 %% conditions
 predicate eval_expr(int: l) = (
@@ -472,14 +472,14 @@ predicate eval_expr(int: l) = (
     )
 );
 
-var int: ite(var bool: cond, var int: thenval, var int: elseval) = (
+function var int: ite(var bool: cond, var int: thenval, var int: elseval) = (
          let {array[1..2] of var int: ar = [elseval,thenval]} in
          ar[cond+1]
 );
 
-0..MAXT: single_temp(int: p) = max(operand_temps[p]);
+function 0..MAXT: single_temp(int: p) = max(operand_temps[p]);
 
-set of 0..MAXT: real_temps(int: p) = operand_temps[p] intersect 0..MAXT;
+function set of 0..MAXT: real_temps(int: p) = operand_temps[p] intersect 0..MAXT;
 
 %% (mostly) ESSENTIAL CONSTRAINT
 
@@ -549,7 +549,7 @@ constraint
 constraint
     forall(q in 0..MAXP) (y[q] in 1..card(operand_temps[q]));
 
-set of int: temp_insn_regs(int: v, int: j) =
+function set of int: temp_insn_regs(int: v, int: j) =
     let {int: p = temp_def[v],
          int: w = temp_width[v],
          int: oa = operand_atom[p,j],
@@ -562,7 +562,7 @@ set of int: temp_insn_regs(int: v, int: j) =
 	   endif}
     in {r | r in unaligned /*where r mod w = 0*/}; % currently, that would over-constrain
 
-set of int: generic_temp_domain(int: t1) =
+function set of int: generic_temp_domain(int: t1) =
     if card(temp_domain[t1]) > 0 then
       temp_domain[t1]
     else
@@ -699,13 +699,13 @@ constraint
   );
 
 %% Model::post_temporary_use_latency_definition
-var -MAXL..3*MAXL: lat(int: q, int: v) =
+function var -MAXL..3*MAXL: lat(int: q, int: v) =
   let {int: p = temp_def[v]} in
     lt[p] + s[p] + lt[q] + s[q];
 
 %% data precedences with slack and everything
 
-array[int] of var int: opnd_lbs(int: q) =
+function array[int] of var int: opnd_lbs(int: q) =
   [ if v = -1 then -1
     else c[temp_definer[v]] + lat(q,v)
     endif
@@ -1232,7 +1232,7 @@ constraint
     )
   );
 
-var 0..MAXC: o_wcet(0..MAXO: o) =
+function var 0..MAXC: o_wcet(0..MAXO: o) =
   let {array[int] of var int: wcs = [wcet[jj,3] | jj in index_set_1of2(wcet) where wcet[jj,1] = o],
        int: nwcs = length(wcs)}
   in if forall(jj in 1..nwcs)(wcs[jj] = 1)
