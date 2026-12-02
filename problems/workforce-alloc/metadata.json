@@ -1,0 +1,24 @@
+{
+  "name": "workforce-alloc",
+  "type": "real",
+  "kind": "min",
+  "sbc": false,
+  "rc": true,
+  "globals": [
+    "all_equal",
+    "disjunctive",
+    "nvalue"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "instance_174.json",
+        "instance_19.json",
+        "instance_202.json",
+        "instance_24_56.json",
+        "instance_71.json"
+      ]
+    }
+  ]
+}

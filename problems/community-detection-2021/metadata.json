@@ -18,6 +18,16 @@
         "rnd_n100_e50_s50_d30_c9_p30.json",
         "rnd_n50_e2500_s10_d5_c4_p90.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "rnd_n100_e1000_s50_d30_c8_p70.json",
+        "rnd_n100_e5000_s100_d70_c4_p90.json",
+        "rnd_n100_e50_s10_d5_c9_p70.json",
+        "rnd_n100_e50_s50_d30_c10_p50.json",
+        "rnd_n50_e100_s10_d5_c7_p90.json"
+      ]
     }
   ]
 }

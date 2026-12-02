@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "roomsgcc.mzn",
+    "data/instance-i24.json",
+    "data/instance-l35_1.json",
+    "data/instance-l42_3.json",
+    "data/instance-l42_6.json",
+    "data/toy-instance.json"
+  ],
+  "openFiles": [
+    "roomsgcc.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

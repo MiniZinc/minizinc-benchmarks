@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "encoding_challenge_v2_0.mzn",
+    "data/instance__j0005_m001_w01_g2x2_s018.json",
+    "data/instance__j0010_m003_w01_g2x2_s018.json",
+    "data/instance__j0010_m008_w02_g2x2_s021.json",
+    "data/instance__j0050_m003_w01_g5x5_s022.json",
+    "data/instance__j0050_m016_w04_g5x5_s027.json"
+  ],
+  "openFiles": [
+    "encoding_challenge_v2_0.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

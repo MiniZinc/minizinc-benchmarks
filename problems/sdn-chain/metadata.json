@@ -16,6 +16,16 @@
         "d26n600-2.json",
         "d30n600-5.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "d10n780-7.json",
+        "d15n180-1.json",
+        "d26n600-5.json",
+        "d28n600-6.json",
+        "d30n600-7.json"
+      ]
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "dual_surface_tsp_cp_combined.mzn",
+    "data/berlin52.json",
+    "data/burma14.json",
+    "data/ch130.json",
+    "data/st70.json",
+    "data/ulysses16.json"
+  ],
+  "openFiles": [
+    "dual_surface_tsp_cp_combined.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

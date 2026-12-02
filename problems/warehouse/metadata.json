@@ -1,0 +1,24 @@
+{
+  "name": "warehouse",
+  "type": "real",
+  "kind": "min",
+  "sbc": true,
+  "rc": true,
+  "globals": [
+    "disjoint",
+    "global_cardinality",
+    "increasing"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "olal41.json",
+        "olil4.json",
+        "oly20.json",
+        "wlp02.json",
+        "wlp22.json"
+      ]
+    }
+  ]
+}

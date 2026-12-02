@@ -2,11 +2,16 @@
   "version": 105,
   "projectFiles": [
     "full.mzn",
+    "data/EASY_1000_100.json",
+    "data/EASY_2000_500.json",
     "data/EASY_200_50.json",
+    "data/HARD_1000_100.json",
     "data/HARD_2000_500.json",
     "data/HARD_200_50.json",
     "data/MEDIUM_1000_100.json",
-    "data/MEDIUM_200_50.json"
+    "data/MEDIUM_2000_500.json",
+    "data/MEDIUM_200_50.json",
+    "data/MEDIUM_5_3.json"
   ],
   "openFiles": [
     "full.mzn"

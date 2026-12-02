@@ -1,0 +1,22 @@
+{
+  "name": "rect-euler",
+  "type": "real",
+  "kind": "min",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "diffn"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "3venn_combined_model_input.json",
+        "EU_combined_model_input.json",
+        "Vitamins_combined_model_input.json",
+        "british_isles_combined_model_input.json",
+        "harrypotter_combined_model_input.json"
+      ]
+    }
+  ]
+}

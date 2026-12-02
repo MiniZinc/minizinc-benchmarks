@@ -72,6 +72,16 @@
         "dom_12.json",
         "dom_14.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "easy_01.json",
+        "hard_01.json",
+        "hard_02.json",
+        "hard_03.json",
+        "medium_05.json"
+      ]
     }
   ]
 }

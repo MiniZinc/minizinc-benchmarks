@@ -38,6 +38,16 @@
         "reduced_UD5-gbac.json",
         "reduced_UD7-gbac.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "UD1-gbac.json",
+        "UD6-gbac.json",
+        "csplib12-gbac.json",
+        "reduced_UD1-gbac.json",
+        "reduced_UD9-gbac.json"
+      ]
     }
   ]
 }

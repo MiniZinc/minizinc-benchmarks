@@ -18,6 +18,16 @@
         "MEDIUM_1000_100.json",
         "MEDIUM_200_50.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "EASY_1000_100.json",
+        "EASY_2000_500.json",
+        "HARD_1000_100.json",
+        "MEDIUM_2000_500.json",
+        "MEDIUM_5_3.json"
+      ]
     }
   ]
 }

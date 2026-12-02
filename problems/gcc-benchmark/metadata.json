@@ -1,0 +1,22 @@
+{
+  "name": "gcc-benchmark",
+  "type": "real",
+  "kind": "sat",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "global_cardinality_closed"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "instance-i24.json",
+        "instance-l35_1.json",
+        "instance-l42_3.json",
+        "instance-l42_6.json",
+        "toy-instance.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "mcm_min.mzn",
+    "data/CHEN99_28B.json",
+    "data/HIGHPASS_15.json",
+    "data/JOHANSSON08_28.json",
+    "data/LOWPASS_9.json",
+    "data/XU07_28.json"
+  ],
+  "openFiles": [
+    "mcm_min.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

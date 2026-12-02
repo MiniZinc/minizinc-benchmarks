@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "kitchen.mzn",
+    "data/kitchen_b1.instance.json",
+    "data/larger.instance.json",
+    "data/linear.instance.json",
+    "data/real_kitchen_b1.instance.json",
+    "data/tall_complex.instance.json"
+  ],
+  "openFiles": [
+    "kitchen.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

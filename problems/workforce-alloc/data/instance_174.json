@@ -1,0 +1,13 @@
+{
+  "Team" : {"set":[{"e":"team_1"}, {"e":"team_2"}, {"e":"team_3"}, {"e":"team_4"}]},
+  "Task" : {"set":[{"e":"task_1"}]},
+  "horizon" : 75,
+  "duration" : [45],
+  "released" : [0],
+  "due" : [75],
+  "compatible" : [[1, 1, 1, 1]],
+  "same_allocation" : [],
+  "calendars" : [],
+  "successors" : [],
+  "original_start" : [0]
+}

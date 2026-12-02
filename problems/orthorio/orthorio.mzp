@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "orthorio.mzn",
+    "data/challenge_01.json",
+    "data/challenge_03.json",
+    "data/challenge_04.json",
+    "data/challenge_12.json",
+    "data/challenge_13.json"
+  ],
+  "openFiles": [
+    "orthorio.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

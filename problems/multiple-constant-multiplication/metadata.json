@@ -1,0 +1,24 @@
+{
+  "name": "multiple-constant-multiplication",
+  "type": "real",
+  "kind": "min",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "all_different_except_0",
+    "count",
+    "member"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "CHEN99_28B.json",
+        "HIGHPASS_15.json",
+        "JOHANSSON08_28.json",
+        "LOWPASS_9.json",
+        "XU07_28.json"
+      ]
+    }
+  ]
+}

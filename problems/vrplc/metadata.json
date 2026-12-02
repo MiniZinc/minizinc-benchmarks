@@ -28,6 +28,16 @@
         "vrplc9_5_10_s2.json",
         "vrplc9_5_15_s2.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "vrplc10_5_15_s4.json",
+        "vrplc11_5_20_s2.json",
+        "vrplc13_11_20_s3.json",
+        "vrplc9_5_20_s2.json",
+        "vrplc9_8_15_s3.json"
+      ]
     }
   ]
 }

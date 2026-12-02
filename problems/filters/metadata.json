@@ -53,6 +53,16 @@
         "fir_1_3.json",
         "fir_1_4.json"
       ]
+    },
+    {
+      "year": 2026,
+      "instances": [
+        "ar_4_2.json",
+        "dct_3_3.json",
+        "dct_4_3.json",
+        "ewf_1_3.json",
+        "fir_4_2.json"
+      ]
     }
   ]
 }

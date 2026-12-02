@@ -4,9 +4,14 @@
     "model.mzn",
     "data/d10n780-1.json",
     "data/d10n780-2.json",
+    "data/d10n780-7.json",
+    "data/d15n180-1.json",
     "data/d24n600-3.json",
     "data/d26n600-2.json",
-    "data/d30n600-5.json"
+    "data/d26n600-5.json",
+    "data/d28n600-6.json",
+    "data/d30n600-5.json",
+    "data/d30n600-7.json"
   ],
   "openFiles": [
     "model.mzn"

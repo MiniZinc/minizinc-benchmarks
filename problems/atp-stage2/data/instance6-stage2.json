@@ -1,0 +1,16 @@
+{
+  "program_setup_time" : 600,
+  "sequence_setup_time" : 300,
+  "reference_makespan" : 6120,
+  "reference_tardiness" : 720284,
+  "num_jobs" : 1,
+  "num_products" : 1,
+  "num_programs" : 1,
+  "job_program" : [1],
+  "job_time" : [6120],
+  "job_qty" : [[2]],
+  "num_demands" : 1,
+  "demand_product" : [1],
+  "demand_duedate" : [-714164],
+  "total_demand_qty" : [2]
+}

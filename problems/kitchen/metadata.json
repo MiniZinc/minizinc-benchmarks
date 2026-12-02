@@ -1,0 +1,20 @@
+{
+  "name": "kitchen",
+  "type": "real",
+  "kind": "max",
+  "sbc": false,
+  "rc": false,
+  "globals": [],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "kitchen_b1.instance.json",
+        "larger.instance.json",
+        "linear.instance.json",
+        "real_kitchen_b1.instance.json",
+        "tall_complex.instance.json"
+      ]
+    }
+  ]
+}

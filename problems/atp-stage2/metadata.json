@@ -1,0 +1,24 @@
+{
+  "name": "atp-stage2",
+  "type": "real",
+  "kind": "min",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "arg_sort",
+    "circuit",
+    "disjunctive"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "instance1-stage2.json",
+        "instance2-stage2.json",
+        "instance5-stage2.json",
+        "instance6-stage2.json",
+        "instance9-stage2.json"
+      ]
+    }
+  ]
+}

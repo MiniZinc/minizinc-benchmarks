@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "ms-cflp-ci.mzn",
+    "data/olal41.json",
+    "data/olil4.json",
+    "data/oly20.json",
+    "data/wlp02.json",
+    "data/wlp22.json"
+  ],
+  "openFiles": [
+    "ms-cflp-ci.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "saeling",
+  "type": "real",
+  "kind": "min",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "disjunctive"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "instance__j0005_m001_w01_g2x2_s018.json",
+        "instance__j0010_m003_w01_g2x2_s018.json",
+        "instance__j0010_m008_w02_g2x2_s021.json",
+        "instance__j0050_m003_w01_g5x5_s022.json",
+        "instance__j0050_m016_w04_g5x5_s027.json"
+      ]
+    }
+  ]
+}

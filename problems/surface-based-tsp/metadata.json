@@ -1,0 +1,22 @@
+{
+  "name": "surface-based-tsp",
+  "type": "combi",
+  "kind": "min",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "tree"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "berlin52.json",
+        "burma14.json",
+        "ch130.json",
+        "st70.json",
+        "ulysses16.json"
+      ]
+    }
+  ]
+}

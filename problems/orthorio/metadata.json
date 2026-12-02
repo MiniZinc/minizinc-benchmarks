@@ -1,0 +1,24 @@
+{
+  "name": "orthorio",
+  "type": "puzzle",
+  "kind": "min",
+  "sbc": false,
+  "rc": false,
+  "globals": [
+    "all_different",
+    "subcircuit",
+    "table"
+  ],
+  "challenges": [
+    {
+      "year": 2026,
+      "instances": [
+        "challenge_01.json",
+        "challenge_03.json",
+        "challenge_04.json",
+        "challenge_12.json",
+        "challenge_13.json"
+      ]
+    }
+  ]
+}

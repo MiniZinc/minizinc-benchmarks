@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "scheduling_model.mzn",
+    "data/instance_174.json",
+    "data/instance_19.json",
+    "data/instance_202.json",
+    "data/instance_24_56.json",
+    "data/instance_71.json"
+  ],
+  "openFiles": [
+    "scheduling_model.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}

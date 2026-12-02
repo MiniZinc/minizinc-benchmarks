@@ -1,0 +1,16 @@
+{
+  "version": 105,
+  "projectFiles": [
+    "RectEuler_max_clique.mzn",
+    "data/3venn_combined_model_input.json",
+    "data/EU_combined_model_input.json",
+    "data/Vitamins_combined_model_input.json",
+    "data/british_isles_combined_model_input.json",
+    "data/harrypotter_combined_model_input.json"
+  ],
+  "openFiles": [
+    "RectEuler_max_clique.mzn"
+  ],
+  "selectedBuiltinConfigId": "org.gecode.gecode",
+  "selectedBuiltinConfigVersion": "default"
+}
