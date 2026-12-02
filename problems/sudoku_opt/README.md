@@ -10,7 +10,7 @@ Some cells are given a fixed digit; the task is to fill in the remaining cells s
 - every **column** contains each digit from $1$ to $n$ exactly once,
 - every **box** contains each digit from $1$ to $n$ exactly once.
 
-This version is an **optimisation variant**: rather than simply finding any valid completion, the model minimises an objective function derived from the filled-in grid, which can break ties between multiple valid solutions and yield a single canonical answer.
+This version is an **optimisation variant**: rather than simply finding any valid completion, the model minimises an objective function derived from the filled-in grid, which ranks valid solutions; several solutions may have the same optimum.
 
 ## Parameters
 
@@ -30,7 +30,7 @@ This version is an **optimisation variant**: rather than simply finding any vali
 
 ## Constraints
 
-1. **Clue propagation** — For every cell where the puzzle supplies a digit, the model uses the optional-equality operator (`~=`) to require `x[i,j]` to match the given value, while silently ignoring absent cells.
+1. **Clue propagation** — For cells in the top-left `9 × 9` region where the puzzle supplies a digit, the model uses the optional-equality operator (`~=`) to require `x[i,j]` to match the given value, while silently ignoring absent cells.
 
 2. **Row uniqueness** — `alldifferent` over each row ensures no repeated digit.
 
@@ -48,7 +48,7 @@ Cells on "white" squares of the checkerboard (where $i+j$ is even) contribute po
 
 ## Notes and Uncertainties
 
-- The **grid size `n`** is a parameter, so the model generalises beyond the usual $9 \times 9$ case, but the 91 bundled data instances are all $9 \times 9$.
+- The clue constraint is hard-coded to `1..9` in both dimensions. For `n > 9` clues outside the top-left 9×9 region are ignored; for `n < 9` the indexing is invalid. Region indexing also assumes a square-compatible grid size.
 - The **objective function** (checkerboard sum) appears to have been chosen by the original author primarily to demonstrate optimisation search behaviour rather than to model a real-world goal. Its exact motivation is not documented in detail.
 - The `~=` operator is MiniZinc's _optional equality_ and quietly passes when a board cell is absent (`<>`), making it safe to use with sparse hint arrays.
 

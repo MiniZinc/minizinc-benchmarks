@@ -30,8 +30,8 @@ The model is parameterised by:
 array[1..M] of var 0..1: x
 ```
 
-`x[e]` is a **binary** variable: it equals `1` if edge `e` is included in the
-chosen path, and `0` otherwise.
+`x[e]` is a **binary** variable: it equals `1` if edge `e` is selected in the
+flow, and `0` otherwise.
 
 ## Constraints
 
@@ -41,12 +41,11 @@ $$\sum_{e\,:\,\text{Edge\_Start}[e]=i} x[e] \;-\; \sum_{e\,:\,\text{Edge\_End}[e
 
 In plain language:
 
-- Exactly one unit of flow **leaves** the source.
-- Exactly one unit of flow **arrives** at the destination.
+- The source has net outflow one (outflow minus inflow).
+- The destination has net inflow one.
 - Every intermediate node passes flow straight through (what comes in must go out).
 
-Together these constraints guarantee that the selected edges form a valid
-(simple) path from `Start` to `End`.
+The selected edges can contain additional directed cycles or branching circulation; conservation does not guarantee a single simple path. With nonnegative edge lengths, an optimal flow can be reduced to a shortest path by deleting cycles, although zero-cost cycles may remain in an optimal output. If `Start = End`, the source branch is used and its net-flow requirement makes the model infeasible.
 
 ## Objective
 
@@ -54,7 +53,7 @@ Together these constraints guarantee that the selected edges form a valid
 solve minimize sum(e in Edges)( L[e] * x[e] );
 ```
 
-Minimise the total length of the selected edges — i.e. find the shortest path.
+Minimise the total cost of all selected edges. Negative-cost cycles, when present, can be selected as well, so the objective is not necessarily the length of a simple shortest path.
 
 ## Instances
 

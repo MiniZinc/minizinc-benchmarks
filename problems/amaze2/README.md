@@ -32,9 +32,9 @@ This type of puzzle is closely related to the well-known **Numberlink** pencil p
 | Variable     | Domain | Description                                                                                                                                         |
 | ------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path[0..M]` | `0..N` | For each cell, which pair's path passes through it. A value of `0` means the cell is not used by any path. `path[0]` is a dummy entry fixed to `0`. |
-| `next[1..M]` | `0..M` | For each cell, the ID of the **next** cell along the path heading toward the end point. A value of `0` means the cell is unused.                    |
+| `next[1..M]` | `0..M` | A cell ID or 0. Intended as a successor, but not constrained to be adjacent; active cells may also point to themselves or other non-neighbour cells.                    |
 
-Together, `path` and `next` encode a set of directed chains across the grid, one per pair.
+The intended interpretation is directed paths, but the model does not constrain `next[i]` to be a neighbour of `i`. Consequently the constraints do not by themselves guarantee a connected routing between each endpoint pair.
 
 ## Constraints
 
@@ -47,7 +47,7 @@ Together, `path` and `next` encode a set of directed chains across the grid, one
 
 ## Objective
 
-This is a **satisfaction** problem — there is no objective function to minimise or maximise. The solver simply searches for any assignment of `path` and `next` that satisfies all the constraints above.
+This is a **satisfaction** problem — there is no objective function to minimise or maximise. The solver searches for any assignment satisfying these constraints; because successors need not be adjacent, this need not describe valid paths.
 
 ## Output
 

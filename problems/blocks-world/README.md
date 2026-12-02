@@ -15,7 +15,7 @@ Start:                   Goal:
   Pile 3: [8, 4, 6, 1, 2]  Pile 3: [2, 8]
 ```
 
-_(Piles are listed bottom-to-top)_
+_(Piles are listed top-to-bottom)_
 
 ## Parameters
 
@@ -28,7 +28,7 @@ _(Piles are listed bottom-to-top)_
 
 ### Configuration Encoding
 
-Both `start` and `end` are arrays of length `n`. For each block `c`, `start[c]` stores the block that block `c` is **resting on** in that configuration (or `0` if block `c` is sitting directly on the floor). This encodes each stack as a chain of "sits-on" relationships.
+Both `start` and `end` are arrays of length `n`. For each block `c`, `start[c]` stores the block that block `c` is **resting on** in that configuration (or `0` if block `c` is sitting directly on the floor). The example from the model is listed top-to-bottom, rather than bottom-to-top. This encodes each stack as a chain of "sits-on" relationships.
 
 For example, if block 5 is on top of block 7, and block 7 is on the floor: `start[5] = 7` and `start[7] = 0`.
 
@@ -38,7 +38,7 @@ For example, if block 5 is on top of block 7, and block 7 is on the floor: `star
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `state[c, s]` | The block that block `c` is resting on at step `s`. Encodes the full configuration of all stacks at each point in the sequence of moves.                           |
 | `move[i, 1]`  | The block that is picked up on move `i` (0 if no move is made).                                                                                                    |
-| `move[i, 2]`  | The block that `move[i,1]` was resting on before being moved (i.e., what it was sitting on).                                                                       |
+| `move[i, 2]`  | The block that `move[i,1]` rests on after move `i` (or 0 for the floor).                                                                       |
 | `done[s]`     | Whether the goal configuration has been fully achieved by step `s`. Once the goal is reached, `done` stays true for all remaining steps.                           |
 | `count[c, s]` | The number of blocks resting directly on block `c` at step `s`. Used internally to ensure each block has at most one block on top of it (a valid stack structure). |
 | `objective`   | The total number of moves made to reach the goal. This is the value being minimised.                                                                               |

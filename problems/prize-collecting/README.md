@@ -8,7 +8,7 @@ The goal is to maximize the total collected prize.
 
 - `n`: number of nodes.
 - `p[i,j]` for `i in 1..n`, `j in 0..n`: prize gained when node `i` chooses successor `j`.
-  - `j = 0` is used as a special value (node unused / no successor).
+  - `j = 0` is used as a special value (node unused / no successor); `p[i,0]` is still added to the score.
   - `j >= 1` refers to an actual node.
 
 The model also computes helper bounds (`min_p`, `max_p`, `max_obj`) to define variable domains safely.
@@ -21,7 +21,7 @@ The model also computes helper bounds (`min_p`, `max_p`, `max_obj`) to define va
   - `0` means unused.
   - positive values indicate a successor node.
 - `prize[i]`: prize contribution of node `i`.
-- `objective`: total prize across all nodes.
+- `objective`: total prize across all nodes, including `p[i,0]` for unused nodes, constrained to `0..max_obj`.
 
 ## Core constraints (plain language)
 
@@ -52,9 +52,9 @@ The model also computes helper bounds (`min_p`, `max_p`, `max_obj`) to define va
 
 ## Important uncertainty / modeling notes
 
-- The model looks like a path/tour encoding, but it does **not explicitly enforce** some properties a beginner might expect (for example, a strict “exactly one outgoing/incoming for every used node” tour structure, or an all-different constraint on used positions).
-- The condition `next[i] > 1 -> ...` is unusual because it excludes the case `next[i] = 1` from position-propagation; this may be intentional (special handling of node 1) or may reflect a modeling simplification.
-- Because of these details, the exact combinatorial structure is best described as a **prize-maximizing successor/position assignment with partial path semantics**, rather than a guaranteed classical TSP tour.
+- The successor and position constraints imply that all used nodes lie on a single directed cycle through node 1: every nonterminal successor advances position, while at most one predecessor per node prevents branches. `next[i] = 1` closes the cycle.
+- The condition `next[i] > 1 -> ...` is unusual because it excludes the case `next[i] = 1` from position-propagation; this allows the final edge to return to node 1 without requiring its position to increase.
+- The objective includes unused-node prizes `p[i,0]`, while its calculated upper bound omits those values; the domain can therefore restrict inputs with nonzero unused-node prizes.
 
 ## References
 

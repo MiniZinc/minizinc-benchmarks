@@ -22,7 +22,7 @@ This problem corresponds to **CSPlib Problem 58**: <http://www.csplib.org/Proble
 | `nb_periods`        | Number of production time periods available                               |
 | `inventory_cost`    | Cost per period for holding one completed order in inventory              |
 | `due_period[o]`     | The latest period by which order `o` must be produced                     |
-| `change_cost[i, j]` | The setup cost of switching from producing item type `i` to item type `j` |
+| `change_cost[i, j]` | Cost indexed by order IDs, including zero; the input can encode item-type-dependent costs |
 | `nb_of_orders[t]`   | The number of orders that require item type `t`                           |
 | `item_type[o]`      | The item type required by order `o` (0 = idle, i.e. no order)             |
 
@@ -51,8 +51,8 @@ $$\text{minimise} \quad \sum_{p=1}^{T-1} \texttt{change\_cost\_for\_period}[p] \
 - No order may be produced after its due date.
 - The `production_period` variables are consistent with the `production_by_order` schedule.
 - Inventory periods are derived from the difference between an order's due date and its actual production period.
-- Changeover costs are assigned according to the sequence in which item types appear in the schedule (idle periods are skipped when determining adjacent item types).
-- **Symmetry breaking**: among multiple orders for the same item type, the model fixes them to be produced in a predefined order (earlier orders produced first), since swapping them yields an equivalent solution.
+- The model charges `change_cost[production_order[p], production_order[p+1]]` for every adjacent pair of periods. Idle periods repeat the previous order, so diagonal and zero-index costs must have suitable values if idle time is meant to incur no change cost.
+- **Symmetry breaking**: among multiple orders for the same item type, the model fixes them to be produced in a predefined order (earlier orders produced first), which assumes the input order grouping and ordering are appropriate for the instance, including its due dates.
 
 ## Instance Data
 

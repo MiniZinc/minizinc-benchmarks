@@ -50,7 +50,7 @@ The model **minimises** the `objective`, which is a weighted sum:
 
 $$\text{objective} = 100 \times \text{deadLinePenalty} + \text{nGroups}$$
 
-The large weight of 100 on the deadline penalty ensures that meeting deadlines is strongly preferred over reducing the number of groups. Subject to keeping penalties low, the model also tries to consolidate items into as few groups as possible, thereby reducing facility usage.
+The objective trades deadline penalty against group count with a weight of 100. Strict lexicographic priority is not guaranteed by this formula for arbitrary instance sizes; a sufficiently large difference in group count can offset a one-day penalty.
 
 ## Key Constraints
 

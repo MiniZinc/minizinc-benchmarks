@@ -3,7 +3,7 @@
 ## What problem is this model solving?
 
 This model builds a **staff roster over several weeks**.  
-Each day needs a required number of workers on each shift type, and each worker (one per week-row) must follow work/rest pattern rules.
+Each day needs a required number of workers on each shift type, and a flattened multiweek roster is subject to work/rest rules through an auxiliary array.
 
 The shift codes are:
 
@@ -29,10 +29,10 @@ Derived value:
 
 - `roster[week, day] in 1..5`: assigned shift code for each week/day position.
 - `flatroster[1..flatsize]`: same assignments as `roster`, but flattened to one dimension.
-- `longflatroster[1..flatsize+6]`: extended version used for wrap-around windows across week boundaries.
+- `longflatroster[1..flatsize+6]`: auxiliary sequence used by the window constraints. Only its final six entries are linked to `flatroster`; its first `flatsize` entries are independent decision variables.
 - Penalty counters:
-  - `evemorn`: number of Evening→Morning transitions.
-  - `isolated`: number of isolated Rest days.
+  - `evemorn`: count using `flatroster[d]` and `longflatroster[d+1]`; due to the missing link this need not count transitions in the displayed roster.
+  - `isolated`: count using `flatroster[d]` and two `longflatroster` entries; it need not count isolated rests in the displayed roster.
 - `objective = evemorn + isolated`.
 
 ## Hard constraints (must always hold)
@@ -41,11 +41,11 @@ Derived value:
 2. **Demand satisfaction**: for each day and shift type, the number of workers assigned that shift equals `reqt`.
 3. **At least one rest in any 7-day window**: avoids long continuous work stretches.
 4. **No 4 rests in any 4-day window** (implemented via `at_most(3, ..., Rest)`): limits excessive consecutive rest.
-5. **Wrap-around handling**: tail positions in `longflatroster` repeat the start of `flatroster` so window constraints also apply across the end/start boundary.
+5. **Partial wrap-around link**: only the last six positions of `longflatroster` repeat the start of `flatroster`. Its remaining positions are not linked to the roster, so the rest-window rules do not necessarily constrain the displayed schedule.
 
 ## Soft constraints and objective
 
-The model allows two undesirable patterns but penalizes them:
+The model computes two penalties using `longflatroster`; because most of that array is unlinked, these need not equal the corresponding patterns in the displayed roster:
 
 - **Evening followed by Morning** (`evemorn`): each occurrence adds 1.
 - **Isolated Rest day** (`isolated`): a Rest day whose neighbors are both non-Rest adds 1.

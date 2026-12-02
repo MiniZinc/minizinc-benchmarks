@@ -40,7 +40,7 @@ So the solver decides **what action to take at each step**, and this determines 
   - New portal becomes `portal1`; old `portal1` shifts to `portal2`.
   - `WallNoPortal` blocks shooting but cannot host a portal.
 
-The model precomputes `nextWall[y,x,heading]` to quickly know where a shot would land.
+The model precomputes `nextWall[y,x,heading]` to quickly know where a shot would land. A shot that finds no eligible wall leaves the portal state unchanged.
 
 ## 4) Objective
 
@@ -54,12 +54,12 @@ So it is an optimization model for the **earliest goal reach time** (within `max
 
 ## 5) Notes on symmetry-breaking constraints
 
-Extra constraints remove obviously redundant action patterns (for example immediate opposite turns). This does not change intended solutions, but helps prune equivalent action sequences.
+Extra constraints restrict action patterns, including immediate opposite turns and certain sequences of three identical turns. After the first goal time all actions must be `Left`, and the preceding action must be `Move`. These are enforced constraints, not independently proved redundant here.
 
 ## 6) Uncertainties / assumptions (from reading the model)
 
 - Portal shooting appears to target only cells of type `Wall`, not `WallNoPortal`; this is explicit in `nextWall`.
-- Entering the goal cell seems possible only when it is reached as the final required position; intermediate movement rule allows stepping only onto `Empty` (not directly onto `goal`) unless teleport behavior leads there. This is inferred from transitions and may be an intentional modeling choice.
+- The goal marker is mapped to `Empty` in the parsed board, so normal movement can enter it. The player must also be at the goal at the final time step.
 - The model file itself does not cite an external benchmark/source publication.
 
 ## References

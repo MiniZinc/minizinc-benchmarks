@@ -59,7 +59,7 @@ The model enforces:
 
 The model **minimises** a cost function that combines two components:
 
-1. **Statistical encoding cost**: For each byte assigned to EUC-JP, SJIS, or UTF-8, the model looks up a precomputed score from a table. These scores approximate $-\log(\text{probability}) \times 10$ — that is, how surprising it would be to see that byte value in that encoding. Minimising this total cost is equivalent to maximising the likelihood that the observed bytes were produced by the assigned encodings.
+1. **Statistical encoding cost**: For each byte assigned to EUC-JP, SJIS, or UTF-8, the model looks up a precomputed score from a table. These scores approximate $-\log(\text{probability}) \times 10$ — that is, how surprising it would be to see that byte value in that encoding. The model minimizes the sum of these scores; interpreting it as a likelihood requires assumptions about the underlying frequencies and independence of bytes.
 
 2. **Unknown penalty**: Each byte classified as "unknown" incurs a large fixed penalty of 1000, strongly discouraging the model from giving up on classifying bytes.
 
@@ -70,7 +70,7 @@ The score tables (`sjis_score`, `eucjp_score`, `utf8_score`) are defined over al
 ## Notes
 
 - The byte-range rules in this model use a specific variant of EUC-JP known as **CP51932**, which excludes certain lead-byte ranges.
-- The UTF-8 constraints cover 2-byte, 3-byte, and 4-byte sequences. Most Japanese characters require 3-byte UTF-8 sequences.
+- The UTF-8 constraints check byte ranges and sequence positions but are not a complete Unicode UTF-8 validity check: for example, they permit lead bytes F5–F7 and do not enforce all overlong, surrogate, or upper-code-point restrictions.
 - When bytes are ambiguous (valid under multiple encodings), the model resolves the ambiguity using the statistical score tables.
 - The source of the probability/score tables is not documented in the model file. It is likely derived from a corpus of Japanese text, but further verification would be needed to confirm this.
 

@@ -46,10 +46,10 @@ The model enforces:
 3. **Pickup-delivery coupling**:
    - pickup and delivery must use the same vehicle,
    - precedence in time (`arrivalTime` ordering) is imposed.
-4. **Time propagation**:
+4. **Time propagation** (customer and start-depot arcs only):
    - `arrivalTime[n] + slack[n] + TravelTime[n, successor[n]] = arrivalTime[successor[n]]`
 5. **Time windows** at customer nodes.
-6. **Capacity/load flow** and per-vehicle capacity limits.
+6. **Capacity/load flow**: load propagates along route arcs; the per-vehicle capacity bound is applied to customer nodes, while all loads also share the global `0..maxCapacity` domain. Start-depot loads are not fixed to zero.
 
 ## Objective
 
@@ -74,4 +74,4 @@ From model comments:
 - Routing ideas adapted from the **Google OR-Tools LNS routing model**.
 - Model adaptation/copyright notice names **Haakon H. Rød (2021)** under an MIT-style permission notice.
 
-If you want, I can also generate a small “how to run” section using one of the instance files in `data/` and show expected MiniZinc CLI commands.
+The solve item minimizes elapsed route duration, including waiting slack; it is not a pure sum of arc travel times.

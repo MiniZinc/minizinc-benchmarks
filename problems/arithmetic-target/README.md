@@ -56,7 +56,7 @@ The core of the model is a binary expression tree stored as a flat array of up t
 
 1. **Tree shape**: The first portion of the node array (up to `tree_depth`) forms a valid binary tree. Each internal node has exactly two children, and leaves have none.
 
-2. **Number assignment**: Exactly `n − 1` leaves are used (one per `Val` node), each assigned a distinct input number from the `numbers` array. The remaining slots are marked `Null`.
+2. **Number assignment**: There are exactly `n` `Val` tokens across the whole array, each assigned a distinct input index. Only `used` of those leaves belong to the active expression tree; unused positions may contain `Val` or `Null`.
 
 3. **Value propagation**: Each node's value (`tree_vals[i]`) is computed from its children according to its operation, or directly from `numbers[indexes[i]]` if it is a leaf.
 
@@ -66,7 +66,7 @@ The core of the model is a binary expression tree stored as a flat array of up t
    - Commutativity of addition and multiplication (`a + b` is the same as `b + a`).
    - Associativity of chains of the same operation.
    - Removal of trivial identities such as adding or multiplying by zero or one.
-   - Canonical ordering of operands with the same value.
+   - Ordering constraints for equivalent values and input indices, including a rule the model itself marks as potentially invalid.
    - Equivalences arising from distributivity of multiplication and division over addition and subtraction.
 
 ---
@@ -79,7 +79,7 @@ $$
 \text{objective} = 10 \times |\,\text{tree\_vals}[1] - \text{target}\,| + \text{used}
 $$
 
-The factor of 10 ensures that **closeness to the target** is the primary goal, while the `used` term serves as a tiebreaker that prefers solutions using **fewer numbers**. The root of the tree (`tree_vals[1]`) is the final computed result.
+The factor of 10 weights closeness against the number of used inputs. It guarantees strict closeness-first priority only when the possible difference in `used` is less than 10; with larger inputs, the objective can tie or trade closeness against number count. The root of the tree (`tree_vals[1]`) is the final computed result. All tree values have domain `0..10*target`, including inactive `Val` entries; negative intermediate values are excluded.
 
 ---
 

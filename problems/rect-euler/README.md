@@ -1,79 +1,25 @@
-# MiniZinc Models for Rectangular Euler Diagrams
+# Rectangular Euler diagram layout
 
-**Author:** Patrick Paetzold
+This model lays out rectangular elements and containers to represent set membership as a rectangular Euler diagram. Container membership, element sizes, label sizes, and designated container non-overlap groups are given as data.
 
-## Overview
+## Inputs
 
-This repository contains MiniZinc models for automatically solving layout problems in the visualization domain, specifically for set visualization using rectangular Euler diagrams.
+- `n_elements`, `w`, `h`: element count and dimensions.
+- `n_container`, `w_container_name`, `h_container_name`: container count and label dimensions.
+- `in_container[c,e]`: whether element `e` belongs in container `c`.
+- `n_group`, `element_group`: partition of elements into groups for non-overlap.
+- `n_non_overlap_container_groups`, `non_overlap_container_member`: groups of containers to be separated.
 
-Euler diagrams represent relationships between sets using closed shapes. In our visualizations, the sets are represented by rectangles: overlaps indicate shared set membership, while separate regions indicate distinct set memberships. The main challenge is to construct diagrams that correctly encode the required set intersections while remaining readable, compact, and visually clear.
+## Decision variables
 
-The models are an adaptation of the model presented in the paper:
+`x` and `y` locate elements. `cx_min`, `cy_min`, `cx_max` and `cy_max` describe container bounds; widths, heights, `mx`, `my` and `d` are derived from them.
 
-**RectEuler: Visualizing Intersecting Sets using Rectangles**  
-https://doi.org/10.1111/cgf.14814
+## Constraints
 
-A demo of the diagrams generated in the RectEuler paper is available online at:  
-https://rectvis.de/
+Elements within each group do not overlap. A member element lies inside its container with a five-unit margin and avoids the label area; a nonmember lies outside with the same margin. Container labels do not overlap and fit inside their containers. Among container pairs sharing at least one element, strict subset membership implies nesting with margins; the other such pairs have separated boundary coordinates. A strict subset with no shared elements, such as an empty membership set, does not trigger this relation. Specified non-overlap groups are separated by `diffn`. Minimum container x and y coordinates are anchored at zero.
 
-## Datasets
+## Objective
 
-The datasets are taken from the **RectEuler** paper and the **MetroSets** paper/dataset:
+Minimize the sum of `c_width + c_height` over containers plus `mx + my + abs(mx-my)`, where `mx` and `my` are the largest individual container width and height. They are not the width and height of the bounding box of the entire drawing.
 
-- RectEuler https://doi.org/10.1111/cgf.14814
-- MetroSets: Visualizing Sets as Metro Maps https://doi.org/10.1109/TVCG.2020.3030475
-- MetroSets dataset: https://doi.org/10.17605/OSF.IO/NVD8E
-
-The problem instances are roughly grouped into four categories:
-
-- `easy`
-- `medium`
-- `hard`
-- `unsatisfiable`
-
-The last category contains instances for which no rectangular Euler diagram solution is available. This is expected: not every set system can be represented as a rectangular Euler diagram, because the required set intersections may not be realizable using only axis-aligned rectangles.
-
-For each dataset, two versions are available in the `InputModelData` folder:
-
-1. **Uncombined version**  
-   All elements are positioned directly by the MiniZinc model.
-
-2. **Combined version**  
-   Elements belonging to the same region of the diagram are grouped in a preprocessing step using a heuristic bin-packing approach. This reduces the number of objects that must be positioned by the model and therefore lowers the model complexity.
-
-## File Structure
-
-```text
-.
-├── Examples/
-├── InputModelData/
-├── Models/
-└── Website/
-```
-
-### `InputModelData/`
-
-Contains the input instances for the MiniZinc models. Each dataset is available in an uncombined and a combined version.
-
-### `Models/`
-
-Contains the MiniZinc model files.
-
-The **RectEuler model** is very similar to the model used in the RectEuler paper.
-
-The adapted model avoids manually encoding all pairwise rectangle exclusions. Instead, these exclusions are expressed using `diffn` constraints, which makes the formulation more compact and easier to maintain.
-
-### `Examples/`
-
-Contains example outputs, including:
-
-- images of combined and uncombined solutions,
-- model outputs saved as JSON files,
-- metadata JSON files containing information such as set names and element names, which are required for visualization.
-
-### `Website/`
-
-Contains a small demo website for visualizing the generated JSON output files. Loading the provided JSON files or own solutions shows the set system.
-
-A temporary demo version is available here:  
-https://patrick-paetzold.de/recteulerviewer/
+The model is adapted from [RectEuler: Visualizing Intersecting Sets using Rectangles](https://doi.org/10.1111/cgf.14814).

@@ -6,7 +6,7 @@ This model plans how to operate a network of valves over a limited number of min
 - Each valve (node) has a **flow rate**.
 - Two agents (**Me** and **Elephant**) move through the network.
 - At each minute, each agent can either move to a connected node or open the valve at their current node.
-- Open valves contribute flow in every minute after they are opened.
+- A valve opened at step `s` is already open in state `s` and contributes to `current_flow[s]`, as well as later states.
 
 The goal is to choose actions over time so the total released flow is as large as possible.
 
@@ -42,7 +42,7 @@ Derived quantity:
    - All valves are initially closed.
 
 2. **Action effects**
-   - If an agent chooses `Open`, the valve at that agent’s current position becomes open.
+   - If an agent chooses `Open`, it stays at its previous position and that valve is open in the current indexed state; the model does not prohibit reopening an already open valve.
    - If an agent chooses `Move`, they must move to one of the connected nodes.
 
 3. **State progression over time**

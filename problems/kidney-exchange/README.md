@@ -23,14 +23,14 @@ The CCMCP is NP-hard in general (when $2 < K < \infty$), but solvable in polynom
 | Variable    | Description                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `succ[i]`   | The **successor** of vertex $i$ in its assigned cycle — i.e., the next patient-donor pair that will receive a kidney from pair $i$'s donor |
-| `cycle[i]`  | An integer **label** identifying which cycle vertex $i$ belongs to; all vertices in the same cycle share the same label                    |
+| `cycle[i]`  | An integer **label** identifying which cycle vertex $i$ belongs to; all vertices in the same cycle share the same label; distinct cycles can also share a label                    |
 | `objective` | The total weight of all selected edges across all cycles                                                                                   |
 
 ## Constraints
 
 1. **Each donor donates to exactly one recipient** (`alldifferent(succ)`): The successor assignments form a permutation, meaning every vertex has a unique successor. This ensures each donor is used at most once.
 
-2. **Cycles are connected** (`cycle[i] == cycle[succ[i]]`): Consecutive vertices along the successor chain must belong to the same cycle, ensuring the assignments form valid closed loops.
+2. **Cycle labels** (`cycle[i] == cycle[succ[i]]`): vertices on the same successor cycle share a label; the permutation constraint, not the labels, creates closed loops. Separate cycles may share a label, provided the total size assigned to it does not exceed `K`.
 
 3. **Infeasible edges are blocked**: Any edge with a negative weight (representing an incompatible donor-patient pair) is forbidden from appearing in the solution.
 

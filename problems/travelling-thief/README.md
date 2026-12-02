@@ -22,7 +22,7 @@ The model expects:
 - `distances[CITY, CITY]`: pairwise city distances.
 - `items[ITEM]`: each item has `profit`, `weight`, and assigned `city`.
 
-It also computes `itemsPerCity` and checks that each non-start city has the same number of items.
+It computes `itemsPerCity` and asserts that the total number of items is divisible by the number of non-start cities. It does not directly assert equal counts at each city; the array construction assumes the corresponding data layout.
 
 ---
 

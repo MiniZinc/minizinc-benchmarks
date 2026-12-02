@@ -20,7 +20,7 @@ The practical motivation is network fault diagnosis and traffic monitoring: with
 | `routes_ends` | For each route, the indices of its two endpoint nodes                                    |
 | `routes`      | For each route, the set of all nodes it passes through (including endpoints)             |
 | `bi_comp`     | The node sets of the biconnected components with a single articulation point             |
-| `leaf_nodes`  | Nodes that do not appear as an interior node on any route; these must always be monitors |
+| `leaf_nodes`  | Input list of nodes required to be monitors; the model comments describe them as nodes absent from all route interiors |
 
 ## Decision Variables
 
@@ -49,6 +49,6 @@ $$\min \sum_{i=1}^{n} x_i$$
 
 ## Notes
 
-- The two redundant constraints (leaf nodes and biconnected components) do not change the set of feasible solutions but help the solver prune the search space more efficiently.
+- The comments call the leaf-node and biconnected-component constraints redundant. They are enforced unconditionally, and their validity as implied constraints depends on the input route and component data.
 - This problem is related to the broader literature on **network tomography** and **identifying codes** in graphs. The 1-identifiability condition is closely connected to work on monitor placement for end-to-end network measurement (see, e.g., Bejerano & Rastogi, _Robust Monitoring of Link States in MPLS/IP Networks_, IEEE INFOCOM 2003, and later work on identifying codes for network monitoring).
 - If you are familiar with the specific paper or dataset this instance originates from, please update this README with the appropriate citation.

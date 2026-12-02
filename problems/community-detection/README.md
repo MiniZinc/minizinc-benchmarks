@@ -26,7 +26,7 @@ Modularity is a well-known measure from network science that rewards partitions 
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `n`           | Number of nodes in the graph                                                                                                                                                                        |
 | `k`           | Maximum number of communities allowed                                                                                                                                                               |
-| `maxsize`     | Maximum number of nodes in any single community                                                                                                                                                     |
+| `maxsize`     | Declared but not used to limit community size                                                                                                                                                     |
 | `nML`         | Number of must-link constraint pairs                                                                                                                                                                |
 | `nCL`         | Number of cannot-link constraint pairs                                                                                                                                                              |
 | `ML[m, 1..2]` | The `m`-th must-link pair: these two nodes must be in the same community                                                                                                                            |
@@ -57,7 +57,7 @@ $$
 
 Here, $\mathbf{1}[x_i = x_j]$ is 1 if nodes $i$ and $j$ are in the same community and 0 otherwise. In other words, the model rewards placing nodes together when the corresponding entry in `W` is positive (more internal edges than expected) and penalises doing so when it is negative.
 
-The diagonal term (`dum = sum_i W[i,i]`) accounts for self-loop corrections in the weight matrix.
+The diagonal term is the input weight sum `dum = sum_i W[i,i]`; the model does not derive `W` or define its interpretation.
 
 ---
 
@@ -72,7 +72,7 @@ The diagonal term (`dum = sum_i W[i,i]`) accounts for self-loop corrections in t
 
 ## Notes
 
-- The `W` matrix is not explicitly documented in the model but, based on the objective structure and the use of `A` and `deg`, it is most likely the **Newman-Girvan modularity matrix**: $W_{ij} = A_{ij} - \frac{d_i \cdot d_j}{2m}$ (possibly scaled), where $m$ is the total number of edges. _If this interpretation is incorrect, the data files or problem source should be consulted for clarification._
+- The `W` matrix is not explicitly documented in the model but, based on the objective structure, it is most likely the **Newman-Girvan modularity matrix**: $W_{ij} = A_{ij} - \frac{d_i \cdot d_j}{2m}$ (possibly scaled), where $m$ is the total number of edges. _If this interpretation is incorrect, the data files or problem source should be consulted for clarification._
 - The `maxsize` parameter is declared but not explicitly used as an upper bound in the cardinality constraint (which uses `n` instead). This may be intentional or may be an unused parameter left from an earlier version of the model.
 
 ---

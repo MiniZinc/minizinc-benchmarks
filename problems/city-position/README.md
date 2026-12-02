@@ -50,9 +50,9 @@ A smaller objective means the computed map layout is a better fit for the given 
 
 Without additional constraints, many equivalent solutions exist (e.g. the map could be rotated or reflected). The model fixes the solution orientation using three anchor cities:
 
-- **Hokkaido** (second-to-last city): placed at the maximum `y` value — i.e. at the top of the map.
+- **Hokkaido** (third-to-last city): placed at the maximum `y` value — i.e. at the top of the map.
 - **Okinawa** (last city): fixed at the origin `(0, 0)`.
-- **Chiba** (third-to-last city): required to be to the right of the midpoint between Hokkaido and Okinawa.
+- **Chiba** (second-to-last city): required to be to the right of the midpoint between Hokkaido and Okinawa.
 
 These constraints reflect the approximate real geography of Japan, and are hardcoded into the model. This means the model is **specific to instances that include Hokkaido, Chiba, and Okinawa as the last three cities** (in that order). Instances with different cities may need these constraints adjusted.
 

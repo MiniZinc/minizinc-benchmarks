@@ -40,7 +40,7 @@ In data-mining terms, this is a constrained optimization version of **pattern se
    Each pattern is forced to be closed w.r.t. positive transactions: if an item appears in all currently covered positive transactions, it must be included in the pattern.
 
 3. **Canonical ordering of patterns**  
-   Lexicographic ordering constraints are used to remove symmetric duplicates (same solution represented in different pattern orders).
+   Adjacent patterns must be strictly lexicographically ordered by their positive-coverage vectors and also, independently, by their negative-coverage vectors. Both orderings are enforced simultaneously; this can exclude pattern sets whose two coverage orderings disagree or contain equal vectors, beyond merely removing permutations.
 
 4. **Joint coverage across the whole pattern set**  
    A transaction is jointly covered when at least one pattern covers it.

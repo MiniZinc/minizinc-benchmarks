@@ -42,7 +42,7 @@ $$\text{objective} = \sum_{o \in \text{Offer}} \text{price}[o] \times (\texttt{a
 - **No overlapping assignments**: For any set of mutually overlapping offers (a _clique_ of concurrent concerts), every accepted offer in that group must be assigned to a distinct hall. The model identifies these cliques automatically from the time intervals and uses an `alldifferent_except_0` constraint to enforce this.
 - **Capacity feasibility**: Each offer can only be assigned to a hall that has sufficient capacity, or to hall 0 (rejection).
 - **Symmetry breaking** (optional, enabled by default): Halls that accept identical sets of offers are considered equivalent. A _value precedence_ constraint prevents the solver from exploring symmetric assignments to such equivalent halls.
-- **Dominance breaking** (optional, disabled by default): If one offer strictly dominates another (it has a better price, fits in a subset of the halls the other fits in, and covers a longer time), then accepting the weaker offer without accepting the stronger one can never be optimal.
+- **Dominance breaking** (optional, disabled by default): If one offer strictly dominates another (it has at least as high a price, fits in a superset of the halls the other fits in, and its interval is contained in the other interval), then accepting the weaker offer without accepting the stronger one can never be optimal.
 
 ## Notes
 

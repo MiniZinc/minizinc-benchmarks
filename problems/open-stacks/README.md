@@ -60,10 +60,10 @@ Suppose there are 3 customers and 3 products:
 If products are made in order 1 → 2 → 3:
 
 - After step 1: stacks open for A and C (both have received product 1 but not all orders).
-- After step 2: A is now complete (closed); B opens. Open stacks: B, C. Peak = 2.
-- After step 3: B and C close. Peak = 2.
+- At step 2: A completes while B opens, and C remains open. The model counts A, B and C during this step, giving a peak of 3.
+- At step 3: B and C complete; both count during that step. The peak remains 3.
 
-A different ordering might yield a peak of 3; the model finds the best.
+The model counts a customer on both its first and last production steps; closing immediately after a step does not remove that customer from the count for that step.
 
 ## References
 

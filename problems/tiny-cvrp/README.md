@@ -41,7 +41,7 @@ And computes:
 
 ## Core constraints (high level)
 1. **Vehicle capacity**
-   - For each vehicle, sum of assigned demands cannot exceed that vehicle’s capacity.
+   - For each vehicle, sum of demands at visited places, including the depot, cannot exceed that vehicle’s capacity.
 
 2. **Each customer visited exactly once**
    - Every customer (`2..total_places`) must be visited by exactly one vehicle.
@@ -71,8 +71,9 @@ So it searches for a feasible assignment/ordering with lowest computed ETA cost.
 This file is clearly intended as CVRP-style logic, but some details are non-standard and may not match textbook routing formulations exactly:
 
 - The ETA accumulation uses pairwise combinations of visited nodes (`i < j`) rather than explicit arc-by-arc route transitions.
-- “Last customer” in `total_ETA` is computed from the **largest customer index visited**, not necessarily the final stop in the route order.
+- “Last customer” in `total_ETA` is the **largest customer index visited**. The ordering constraint also forces visited customers to be ordered by increasing index, but the objective still sums every pair of visited places rather than consecutive route arcs.
 - The ordering rule depends on customer index progression (`k in 1..c-1`) and does not explicitly define predecessor/successor arcs.
+- The `max` expressions for the last customer and its order have empty inputs if a vehicle visits no customer; no explicit constraint requires each vehicle to serve one. Behavior for unused vehicles therefore needs checking.
 - The model includes a specific search annotation (`int_search(...)`), but this guide intentionally focuses on modeling semantics rather than search strategy.
 
 Because of these choices, treat the model as a compact/experimental CVRP variant rather than a canonical full VRP formulation.

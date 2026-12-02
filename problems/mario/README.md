@@ -12,7 +12,7 @@ From a graph perspective, this is a **constrained path problem**:
 - The road between any two houses has a known fuel consumption (arc weight).
 - Each house contains a known number of gold coins (node weight).
 - The route must start at Mario's house and end at Luigi's house.
-- The total fuel used must not exceed the kart's fuel capacity.
+- The model sums fuel costs for every successor edge, including the artificial Luigi-to-Mario closing arc and skipped-house self-loops; that sum must not exceed the kart's fuel capacity.
 - The objective is to maximise the total gold coins collected along the route.
 
 Not every house needs to be visited; Mario picks the most profitable subset of houses that fits within his fuel budget.
@@ -36,14 +36,14 @@ This problem is related to the **Prize-Collecting Traveling Salesman Problem (PC
 | Variable    | Description                                                                                                                                              |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `succ`      | Array of successor variables. `succ[i]` is the next house visited after house `i`. If `succ[i] = i`, house `i` is **not** on the route (Mario skips it). |
-| `fuel`      | Total fuel consumed along the chosen route.                                                                                                              |
+| `fuel`      | Sum of `conso[i,succ[i]]` over all houses, including the closing arc and skipped self-loops.                                                                                                              |
 | `objective` | Total gold coins collected (the value to be maximised).                                                                                                  |
 
 ## How the Route is Encoded
 
 The route is represented using **successor variables**: `succ[i]` gives the house Mario visits immediately after house `i`. Houses that Mario does not visit are given a self-loop (`succ[i] = i`), effectively removing them from the route.
 
-The global constraint `subcircuit(succ)` ensures that the visited houses form a single valid path (no branching, no disconnected segments). By additionally fixing `succ[LuigiHouse] = MarioHouse`, the circuit is broken into a directed path that starts at Mario's house and ends at Luigi's house.
+The global constraint `subcircuit(succ)` ensures that the visited houses form a single valid path (no branching, no disconnected segments). By additionally fixing `succ[LuigiHouse] = MarioHouse`, the circuit corresponds to a directed path from Mario to Luigi plus the closing arc. The closing arc remains included in the fuel sum, as do self-loop costs.
 
 ## Objective
 

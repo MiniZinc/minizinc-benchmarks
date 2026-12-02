@@ -44,10 +44,10 @@ These must be satisfied in any feasible solution:
 | **H3** | **Surgeon overtime** — the total surgery time assigned to a surgeon on any given day must not exceed their daily limit.                                                                        |
 | **H4** | **OT overtime** — the total surgery time in any operating theater on any day must not exceed its available capacity.                                                                           |
 | **H5** | **Mandatory admission window** — all mandatory patients must be admitted within the scheduling period, on a day between their release date and due date.                                       |
-| **H6** | **Admission day bounds** — optional patients may be admitted from their release date onwards (with no upper bound; if admitted outside the planning period they are considered "unscheduled"). |
+| **H6** | **Admission day bounds** — optional patients may be assigned dates from release through `days + max(1, days div 3)`; dates after the planning period count as unscheduled. |
 | **H7** | **Room capacity** — the number of patients (occupants + admitted patients) in a room on any day must not exceed its bed capacity.                                                              |
 
-Each room must also be assigned exactly one nurse per shift on every day of the scheduling period, chosen from nurses who are rostered to work that shift.
+Each room must also be assigned exactly one nurse per shift on every day of the scheduling period, including empty rooms, chosen from nurses who are rostered to work that shift. The same nurse may be assigned to multiple rooms.
 
 ## Soft Constraints and Objective
 
@@ -61,10 +61,10 @@ The objective is to **minimise** a weighted sum of the following penalty terms:
 | **S4** | `nurse_eccessive_workload` | The amount by which each nurse's workload exceeds their shift capacity (summed over all nurses and shifts).                                               |
 | **S5** | `open_operating_theater`   | The number of operating theaters that are opened (used) on each day. Fewer open OTs reduces overhead.                                                     |
 | **S6** | `surgeon_transfer`         | The number of different OTs a surgeon uses on a given working day (above one). Moving between OTs within a day is inefficient.                            |
-| **S7** | `patient_delay`            | For each patient, the number of days between their release date and their actual admission date. Earlier admission is better.                             |
+| **S7** | `patient_delay`            | For each patient admitted within the planning period, the number of days between release and admission. Patients assigned after the period contribute zero to this term.                             |
 | **S8** | `unscheduled_optional`     | The number of optional patients who are not admitted within the current scheduling period.                                                                |
 
-Each penalty is multiplied by a problem-instance-specific weight before being summed into the overall objective.
+Each penalty is multiplied by a problem-instance-specific weight before being summed into the overall objective. Patients assigned outside the planning period still have room and operating-theater variables; the model imposes compatibility and some capacity/eligibility restrictions on these assignments as well.
 
 ## Reference
 

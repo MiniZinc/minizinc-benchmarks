@@ -26,7 +26,7 @@ The model chooses positions for all planks and pillars:
 
 It also chooses support relationships:
 
-- `left[p], right[p]`: which pillar supports the left and right end of plank `p`.
+- `left[p], right[p]`: which pillar supports the left and right end of plank `p`; the model does not require them to be distinct.
 - `support[r]`: which plank (or `0` = ground) supports pillar `r`.
 
 A derived variable defines total used height:
@@ -48,7 +48,7 @@ A derived variable defines total used height:
   Each pillar must lie entirely on top of its selected support plank (or on ground for `support = 0`), with exact vertical contact (`yr = support_top + 1` where ground is modeled at `-1`).
 
 - **Symmetry breaking**  
-  For planks/pillars with identical sizes, ordering constraints reduce equivalent mirrored/permuted solutions.
+  For planks/pillars with identical sizes, ordering constraints reduce permutations of identical planks and identical pillars.
 
 ## Objective
 

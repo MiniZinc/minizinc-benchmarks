@@ -27,7 +27,7 @@ _Created by Mikael Zayenz Lagerkvist, 2021._
 
 | Parameter         | Description                                                                   |
 | ----------------- | ----------------------------------------------------------------------------- |
-| `n`               | The **order** of the construction. Controls the size of the projective plane. |
+| `n`               | The model order parameter; it determines both the symbol universe size and the number of symbols per card. |
 | `card_percentage` | The **fraction** (0–1) of all possible cards to include in the deck.          |
 
 From these two parameters the model derives:
@@ -71,8 +71,7 @@ an assignment of symbols to cards that satisfies all three constraints above.
 
 ## Notes
 
-- The full deck (with `card_percentage = 1.0`) corresponds to all _n² + n + 1_ cards of a
-  projective plane of order _n_. Partial decks with `card_percentage < 1.0` reduce the number of
+- For `card_percentage = 1.0`, the model requests _n² + n + 1_ cards. Because it requires _n_ symbols per card rather than _n + 1_, this is not the standard projective-plane construction and may be infeasible. Partial decks with `card_percentage < 1.0` reduce the number of
   cards, making the problem easier.
 - The model is explicitly described by its author as a **stress test for set-variable reasoning**,
   rather than as an efficient construction algorithm.

@@ -51,8 +51,7 @@ The structure is carefully engineered so that propagation alone forces every hub
 - By induction, every hub in the chain `x[1], x[k+1], x[2k+1], \ldots, x[nk+1]` is forced to the same colour.
 - The constraint `x[1] != x[n*k+1]` then becomes `colour != colour`, which is a contradiction.
 
-Despite this structural argument, a solver using systematic search cannot shortcut the proof without strong reasoning; it must explore a large portion of the search tree before concluding UNSAT.
-Larger values of `n` and `k` make the tree exponentially bigger, stressing the solver further.
+Solvers may discover this contradiction through different amounts of propagation and search; the work required depends on the solver and instance.
 
 ## Parameters
 
@@ -62,7 +61,7 @@ Larger values of `n` and `k` make the tree exponentially bigger, stressing the s
 | `k`       | Size of each subgraph (also the number of colours) |
 
 The commented-out example at the bottom of the model (`n = 4; k = 4;`) is a small instance.
-Increasing either parameter rapidly increases the difficulty of proving unsatisfiability.
+Changing either parameter changes the size of the encoded graph; its effect on runtime depends on the solver.
 
 ## Objective
 

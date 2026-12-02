@@ -33,11 +33,11 @@ A derived parameter `makespan` provides an upper bound on the total time, calcul
 
 ## Constraints
 
-- **Tour structure**: Each drone follows a valid route through the graph. It may only move from an edge to a successor edge (one that starts where the current edge ends). The route of each drone forms a single circuit (ensured via an `alldifferent` constraint on the `next` variables).
+- **Tour structure**: Each drone follows a valid route through the graph. It may only move from an edge to a successor edge (one that starts where the current edge ends). `alldifferent` makes `next` a permutation, which alone allows multiple cycles; strictly increasing visit times eliminate disconnected non-self cycles when traversals have positive duration. An `end` marker closes the remaining route.
 - **Consistent timing**: The visit time of each successive edge is the visit time of the current edge plus the traversal time. The start of each drone's tour begins at time 0.
 - **Scanning requires traversal**: A drone can only scan an edge it actually visits (not self-looped).
 - **Complete coverage**: Every undirected connection must be scanned — at least one drone must scan either direction of every edge pair.
-- **No double scanning**: A drone cannot scan both an edge and its reverse (it can only travel in one direction along a connection).
+- **No double scanning**: A drone cannot scan both an edge and its reverse. It may traverse both directions.
 - **Traversal time bound**: The combined time for a drone to traverse an edge and its reverse is bounded, preventing redundant back-and-forth travel.
 
 ## Objective
@@ -46,7 +46,7 @@ Minimise `endtime` — the time at which the last drone in the fleet completes i
 
 ## Notes and Uncertainties
 
-- The model uses a global `alldifferent` constraint on each drone's `next` array (over all edges plus the `end` token) to enforce a single-circuit structure. A commented-out alternative using `subcircuit` is also present; the current formulation differs slightly and its exact behaviour in edge cases may warrant review by an expert.
+- The model uses `alldifferent` on each drone's `next` array, together with time propagation, to constrain route structure; zero-duration edges deserve special care. A commented-out alternative using `subcircuit` is also present; the current formulation differs slightly and its exact behaviour in edge cases may warrant review by an expert.
 - Several ideas and alternative constraints appear commented out in the source, indicating the model is under active development. In particular, a constraint that would prevent drones from scanning the same undirected connection (i.e. more than one drone scanning the same pair) is commented out, meaning redundant scanning by different drones is currently permitted.
 - The `makespan` upper bound is a heuristic estimate and may not always be tight.
 

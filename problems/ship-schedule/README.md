@@ -33,9 +33,9 @@ Each additional centimetre of allowed draft lets a ship carry more tonnes of car
 
 1. **Draft assignment** — A ship's draft is exactly the maximum allowable draft at its chosen time slot; a slot with draft 0 forces `ShipSails = 0`.
 2. **Earliest sailing time** — A sailing ship cannot depart before it has finished loading.
-3. **Berth swap** — An outgoing ship must start its transit within a bounded time difference relative to the incoming ship that needs its berth.
+3. **Berth swap** — The model enforces `outgoing_start <= incoming_start + BerthSwap_MaxTimeDiff` for every listed pair, even when either ship does not sail.
 4. **Separation time** — Any two sailing ships must be separated by at least `MinSeparationTimeSlots` in either order.
-5. **Tug availability** — The total tugs occupied by incoming ships at any time slot, and separately by outgoing ships (including an extra allowance when an outbound immediately follows an inbound), must not exceed `NTugs`.
+5. **Tug availability** — Incoming and outgoing tug totals are bounded separately by `NTugs`, rather than by a single combined limit. Extra-tug conditions depend on scheduled times even for ships that do not sail, and impose equalities for every incoming/outgoing pair.
 
 ## Data and Uncertainty
 

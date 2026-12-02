@@ -40,7 +40,7 @@ The model enforces:
 
 - **No self-pairing**: a node cannot be matched with itself.
 - **Each row is a matching**: matching is symmetric and valid (if $a$ is paired with $b$, then $b$ is paired with $a$).
-- **Rows form a partition of pairings**: the same pairing choice pattern is not reused across factors in a way that breaks factorization.
+- **Rows form a partition of pairings**: for each node, the partner values across factors are all different.
 - **Perfectness condition**: for every two rows, their union must be a Hamiltonian circuit.
 - **Symmetry breaking**: rows are ordered lexicographically to avoid exploring equivalent reordered solutions.
 
@@ -53,7 +53,7 @@ The model includes an optimization objective:
 - `objective = sum(i in 1..n)(i * p[1, i])`
 - It **minimizes** this value.
 
-This objective does not change the mathematical definition of perfect 1-factorization; it is mainly used to enforce a consistent ordering/selection among equivalent valid solutions.
+This objective does not change the mathematical definition of perfect 1-factorization; it is used to rank valid factorizations; it does not by itself select a unique canonical solution.
 
 ---
 

@@ -39,7 +39,7 @@ The "coarse piles" variant uses a coarser time discretisation (larger time steps
 | `tS__[o]`   | Discretised start time of stacking pile `o`                                                      |
 | `h__[o]`    | Discretised position of pile `o` on the storage pad                                              |
 | `tR[o]`     | Start time of reclaiming pile `o`                                                                |
-| `dT__[o]`   | Total duration from the start of stacking to the end of reclaiming for pile `o` (discretised)    |
+| `dT__[o]`   | Discretised pad occupancy duration, constrained to be at least the time from stacking start through reclaim completion    |
 | `tReady[v]` | Time at which vessel `v` has all its piles fully reclaimed (i.e., the vessel is ready to depart) |
 | `objective` | Sum of delays over a central subset of vessels (see Objective below)                             |
 
@@ -59,9 +59,9 @@ Several derived arrays (`tS`, `dTotal`, `len`, etc.) are computed from the above
 
 ## Objective
 
-The model **minimises** the sum of delays over a central subset of vessels (from vessel 6 to vessel `nV-5`, inclusive). The delay for a vessel is defined as how much later it is fully processed compared to its ideal finishing time (ETA plus total reclaiming duration).
+The model **minimises** the sum of delays over a central subset of vessels (from vessel 5 to vessel `nV-5`, inclusive). The delay for a vessel is defined as how much later it is fully processed compared to its ideal finishing time (ETA plus total reclaiming duration).
 
-> **Note**: The objective deliberately excludes the first 5 and last 5 vessels from the sum. This is an unusual choice — it may be to avoid boundary effects in the schedule, or it may reflect a modelling convention from the source application. The intent should be confirmed with the original problem authors.
+> **Note**: The objective deliberately excludes the first 4 and last 5 vessels from the sum. This is an unusual choice — it may be to avoid boundary effects in the schedule, or it may reflect a modelling convention from the source application. The intent should be confirmed with the original problem authors.
 
 ## Notes
 

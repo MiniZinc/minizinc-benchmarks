@@ -8,10 +8,10 @@ The model was developed by Jeff Larson (KTH) and Mats Carlsson (SICS) and has ap
 
 ## Season Structure
 
-The 14-team season is divided into **20 rounds**, structured as follows:
+The model explicitly represents the first **20 rounds** and derives a further 13 mirrored rounds for the unavailability objective, for 33 effective rounds:
 
 1. **Rounds 1–7 (Divisional phase):** Each division holds its own Single Round-Robin Tournament (SRRT), so every team within a division plays each other team in the division exactly once. Each team has exactly one **bye** (a rest week with no match) during this phase.
-2. **Rounds 8–20 (League phase):** Two full SRRTs are played across the complete 14-team league. The second of these 13-round tournaments is the mirror image of the first (home and away venues swapped).
+2. **Rounds 8–20 and 21–33 (League phase):** A 13-round league-wide SRRT is represented explicitly, and the objective treats the last 13 rounds as its reversed, home/away-swapped mirror.
 
 ## Decision Variables
 
@@ -33,8 +33,8 @@ The schedule must satisfy the following requirements:
 - **Break distribution:** Every team that has a break must have it occur during a specific set of round numbers (9, 11, 13, 15, 17, or 19). Each division has exactly 6 teams with a break, and exactly 2 teams share each permissible break round (`global_cardinality_closed`).
 - **Home/away balance:** At no point during the season can the number of home games and away games played by any team differ by more than 1 (this is implied by the HAP regularity constraint).
 - **Alternating Venue Rule (AVR):** Any two teams that meet multiple times must play at different venues in consecutive encounters.
-- **Complementary schedules:** Within each division, at least 3 pairs of teams must have _complementary_ HAP patterns — in every round, one partner plays at home while the other plays away (or both have byes simultaneously).
-- **Derby constraints:** Certain regional rivalry matches (derbies) must be played in specified rounds, provided as input data.
+- **Complementary schedules:** Within each division, at least 3 pairs of teams must have _complementary_ HAP patterns — their HAP values differ in every represented round and their break values are equal. A bye therefore cannot coincide with the partner's bye.
+- **Derby constraints:** Certain regional rivalry sets and rounds are input: a three-team set requires at least one internal match, while all members of a four-team set must play another member.
 - **Venue unavailability:** Each team may have rounds in which their home venue is unavailable. These are encoded in the `nohome` input array.
 
 ## Objective

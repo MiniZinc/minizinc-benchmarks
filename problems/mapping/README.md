@@ -37,7 +37,7 @@ Data instances (supplied in `.json` files) represent various mesh sizes (2×2, 3
 | `arc`                      | Description of the network topology (which nodes each link connects) |
 | `inStream`                 | Data rate (stream size) for each flow                                |
 | `source_destination_actor` | For each flow, identifies the source actor and the destination actor |
-| `balance`                  | Flow conservation values at each network node for each flow          |
+| `balance`                  | Derived flow conservation values at each network node for each flow          |
 
 ---
 
@@ -59,7 +59,7 @@ Data instances (supplied in `.json` files) represent various mesh sizes (2×2, 3
 
 ## Constraints
 
-1. **No flow splitting**: Each data flow is either fully routed through a processor or not at all — a flow cannot be split across multiple processors.
+1. **No flow splitting**: Each flow selects a single source processor and a single destination processor. Internal link flows are integer-valued and can split over multiple paths.
 
 2. **Single source and sink per flow**: Each flow originates at exactly one processor and terminates at exactly one processor, corresponding to the assigned processors for its source and destination actors.
 
@@ -78,11 +78,11 @@ Data instances (supplied in `.json` files) represent various mesh sizes (2×2, 3
 The model minimises the **maximum over all processors** of the sum of:
 
 - the processor's **CPU load** (from the actors assigned to it), and
-- the **communication cost** of all flows originating at that processor.
+- the sum of `cost[j]` for flows `j` where `flow_processor[source_destination_actor[j,1]]` equals that processor. The source actor ID is used directly as an index into `flow_processor`; this is not generally the same as the derived `actor_processor` lookup.
 
 $$\text{minimise} \quad \max_{j=1}^{k} \left( \text{cpu\_loads}[j] + \text{cc}[j] \right)$$
 
-This objective encourages both load balancing (no single processor is overloaded) and locality of communication (actors that communicate heavily are preferably placed close together or on the same processor).
+The objective balances CPU loads against the communication costs attributed by that indexing expression. Its interpretation as source-processor cost depends on the input indices.
 
 ---
 

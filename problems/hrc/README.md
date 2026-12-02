@@ -6,7 +6,7 @@ The **Hospital-Resident Problem with Couples (HRC)** is a variant of the classic
 
 HRC extends this setting by allowing some residents to participate as **couples**. A couple submits a _joint_ preference list of pairs of hospitals (one for each member), and must be assigned together — both members are placed at the hospitals in their chosen pair. This makes the problem significantly harder: unlike the individual case, a stable matching is not guaranteed to exist when couples are present.
 
-This model addresses the problem of finding a matching that minimises the number of **unmatched residents**, subject to allowing exactly a specified number of blocking pairs. This is known as the _almost-stable_ HRC problem.
+This model addresses the problem of finding a matching that minimises the number of **unmatched residents**, subject to an exact number of Boolean blocking-pair flags. The model forces a flag on for each encoded blocking case but does not force flags off in other cases. This is known as the _almost-stable_ HRC problem.
 
 ## Participants
 
@@ -41,15 +41,15 @@ This model addresses the problem of finding a matching that minimises the number
 | `hosp_assigned[i,j]`   | `true` if hospital _i_ has its _j_-th ranked resident assigned to it                                                       |
 | `coup_unassigned[i]`   | `true` if couple _i_ is not matched to any hospital pair                                                                   |
 | `single_unassigned[i]` | `true` if single resident _i_ is not matched to any hospital                                                               |
-| `coup_bp[i,j]`         | `true` if couple _i_ and the hospital pair at position _j_ form a blocking pair                                            |
-| `single_bp[i,j]`       | `true` if single resident _i_ and the hospital at position _j_ form a blocking pair                                        |
+| `coup_bp[i,j]`         | Flag for a possible blocking pair; encoded blocking conditions force it to `true`                                            |
+| `single_bp[i,j]`       | Flag for a possible blocking pair; an encoded blocking condition forces it to `true`                                        |
 
 ## Constraints
 
 1. **Preference list channeling**: Each resident (single or couple) is assigned to exactly one position on their preference list, or is left unmatched.
 2. **Consistency**: Resident assignments and hospital assignments are mutually consistent — if a resident is assigned to a hospital, that hospital also records the assignment.
 3. **Capacity**: No hospital is assigned more residents than its capacity.
-4. **Blocking pair counting**: The total number of blocking pairs across all singles and couples equals exactly `num_bp`.
+4. **Blocking pair counting**: The sum of blocking-pair flags across valid preference positions equals `num_bp`. Each encoded blocking condition implies its flag, but the converse is not enforced, so the actual number of blocking pairs can be lower.
 5. **Blocking pair definitions**: Four types of blocking pairs are modelled (Types 1, 2a/2b, 3a, 3bcd), covering all combinations where a resident (or couple) and hospital(s) would mutually prefer each other, accounting for the special case where both members of a couple apply to the same hospital.
 
 ## Objective
@@ -58,7 +58,7 @@ Minimise the total number of **unmatched residents**:
 
 $$\text{objective} = 2 \times |\{\text{unmatched couples}\}| + |\{\text{unmatched singles}\}|$$
 
-Couples are counted as 2 since each couple represents two residents. A solution with `num_bp = 0` corresponds to a fully stable matching (if one exists); increasing `num_bp` relaxes stability in exchange for fewer unmatched residents.
+Couples are counted as 2 since each couple represents two residents. A solution with `num_bp = 0` corresponds to a fully stable matching (if one exists); a positive `num_bp` permits up to that many encoded blocking pairs, with extra flags allowed even when their blocking conditions do not hold.
 
 ## References
 

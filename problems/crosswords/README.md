@@ -16,7 +16,7 @@ Each letter of the alphabet carries a point value, inspired by Scrabble tile sco
 | ------ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Value  | 1   | 3   | 3   | 2   | 1   | 4   | 2   | 4   | 1   | 8   | 5   | 1   | 3   | 1   | 1   | 3   | 10  | 1   | 1   | 1   | 1   | 4   | 4   | 8   | 4   | 10  |
 
-The total score is the sum of the values of every letter placed in a white cell on the grid.
+The total score sums all grid cells. Black cells are fixed to `a`, worth one point each, so they add a fixed constant.
 
 ## Input Parameters
 
@@ -30,7 +30,7 @@ The total score is the sum of the values of every letter placed in a white cell 
 | `leng[c]`                                  | The length (number of letters) required for clue `c`                                                                             |
 | `words1` .. `words45`, `dict1` .. `dict45` | Dictionary entries grouped by word length; `wordsN` is the count of words of length `N`, and `dictN` is the array of those words |
 
-Words of lengths 1 through 45 are supported.
+The model declares dictionaries for lengths 1 through 45, but enforces dictionary membership only for clue lengths 1 through 22. For longer clues, the `else` assertion succeeds without checking the dictionary.
 
 ## Decision Variables
 
@@ -38,13 +38,13 @@ Words of lengths 1 through 45 are supported.
 | ----------- | -------------------------------------------------------------- |
 | `xx[r, c]`  | The letter assigned to each white cell at row `r`, column `c`  |
 | `ww[clue]`  | The index of the word chosen from the dictionary for each clue |
-| `objective` | The total score — sum of letter values across all white cells  |
+| `objective` | The total score — sum of letter values across all cells, including fixed black cells  |
 
 ## Constraints
 
-1. **Word validity**: Each clue's letter sequence (read horizontally or vertically from its start position) must exactly match a word in the dictionary of the correct length.
-2. **No repeated words**: Within any group of clues of the same length, each chosen word must be distinct — i.e., the same word cannot fill two clues of the same length.
-3. **Black-cell padding**: Black cells are fixed to the letter `a` internally (this is a modelling convenience; those cells do not contribute meaningfully to the puzzle output).
+1. **Word validity**: For lengths 1 through 22, each clue's letter sequence must match a dictionary row of that length. Longer clues are not linked to their declared dictionaries.
+2. **No repeated words**: For each length from 2 through 22, chosen dictionary row indices must be distinct. Length 1 and lengths above 22 have no such constraint; duplicate dictionary rows may also represent identical words.
+3. **Black-cell padding**: Black cells are fixed to the letter `a` internally (this is a modelling convenience; each contributes one fixed point to the objective).
 
 ## Objective
 
@@ -57,7 +57,7 @@ The solver seeks an assignment of valid words to all clues such that this sum is
 ## Notes
 
 - This is the **optimisation** variant of the crossword problem. A simpler satisfaction version would merely require that all clues be filled with valid words.
-- The model supports word lengths from 1 to 45 characters, making it applicable to a wide range of grid sizes.
+- The model declares dictionary inputs through length 45 but only constrains word membership through length 22.
 - The crossword benchmark problem appears in the MiniZinc challenge benchmark suite and is related to the classic constraint programming crossword problem studied in, e.g.:
   - Ginsberg, M. L., Frank, M., Halpin, M. P., & Torrance, M. C. (1990). _Search lessons learned from crossword puzzles_. AAAI-90. ([link](https://aaai.org/papers/0210-aaai90-034-search-lessons-learned-from-crossword-puzzles/))
   - Beacham, A., Chen, X., Sillito, J., & van Beek, P. (2001). _Constraint programming lessons learned from crosswords_. IJCAI-01 Workshop on Modelling and Solving Problems with Constraints.

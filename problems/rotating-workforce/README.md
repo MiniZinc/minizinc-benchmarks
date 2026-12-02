@@ -4,11 +4,11 @@
 
 Imagine a hospital, factory, or transport system that needs staff around the clock, every day of the week. You have a fixed pool of workers and a set of named shift types (e.g. morning, afternoon, night). The goal is to build a single **cyclic schedule** such that:
 
-- Every worker follows **exactly the same weekly pattern** of shifts and rest days — they just start the cycle at a different offset. This is the "rotating" property that gives the problem its name.
+- Every worker follows **the same multiweek cycle** of shifts and rest days — they just start the cycle at a different offset. This is the "rotating" property that gives the problem its name.
 - On each day of the week, every shift type is covered by **exactly the required number of workers**.
 - Consecutive working days are kept within allowed limits: there is a minimum and maximum number of **days on duty** in a row.
 - Rest periods also form contiguous blocks within allowed minimum and maximum **days-off** lengths.
-- Certain consecutive shift pairs are **forbidden** (e.g. a night shift must not be immediately followed by a morning shift), optionally even when a days-off block separates them.
+- Certain consecutive shift pairs are **forbidden** (e.g. a night shift must not be immediately followed by a morning shift), optionally when exactly one day off separates them.
 
 Because all workers share the same rotating pattern, finding one valid sequence effectively determines the full roster for everyone.
 
@@ -16,7 +16,7 @@ Because all workers share the same rotating pattern, finding one valid sequence 
 
 | Parameter                     | Meaning                                                       |
 | ----------------------------- | ------------------------------------------------------------- |
-| `week_length`                 | Number of days in one rotation cycle                          |
+| `week_length`                 | Number of days in one week of the rotation                          |
 | `nb_workers`                  | Total number of workers                                       |
 | `nb_shifts`                   | Number of different shift types (not counting days off)       |
 | `shift_name`                  | Human-readable label for each shift                           |
@@ -58,7 +58,7 @@ This is a pure **satisfaction** problem. There is no cost function to minimise o
 
 - The model requires `min_daysoff ≤ 2`; if a data file passes a larger value the model fails at runtime with an assertion error. This is a documented limitation of the DFA construction.
 - The shift ordering used inside the solver (`shift_sort = sort_none`) can be overridden by individual data files to influence how branches are explored; the default leaves the order unchanged.
-- The actual instance data (staffing numbers, shift definitions, forbidden pairs, etc.) lives in separate `.dzn` files in the `data/` subdirectory and is not bundled in the model file. You must supply a data file when running the model.
+- The actual instance data (staffing numbers, shift definitions, forbidden pairs, etc.) lives in separate `.json` files in the `data/` subdirectory and is not bundled in the model file. You must supply a data file when running the model.
 - Some combinations of block-length parameters produce no feasible schedule (the feasibility cross-checks at the top of the model will report `UNSATISFIABLE`); this is expected behavior, not a model bug.
 
 ## Reference

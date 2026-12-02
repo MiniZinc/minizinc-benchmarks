@@ -23,7 +23,7 @@ This is an **NP-hard** problem and a natural generalisation of the 0/1 knapsack 
 | `a[M, N]` | Weight (resource consumption) of each item for each constraint. `a[i,j]` is how much of resource `i` item `j` uses.                             |
 | `b[M]`    | Capacity of each resource constraint. `b[i]` is the maximum total consumption allowed for resource `i`.                                         |
 | `c[N]`    | Profit of each item. `c[j]` is the value gained by packing item `j`.                                                                            |
-| `z`       | The known optimal objective value (from benchmark data). This is passed to the `knapsack` global constraint as a profit bound — see note below. |
+| `z`       | The known optimal objective value (from benchmark data). This is passed to each `knapsack` global as an exact total profit. |
 
 ## Decision Variables
 
@@ -50,9 +50,9 @@ $$\text{objective} = \sum_{j=1}^{N} c_j \cdot x_j$$
 
 ## Note on the `z` Parameter
 
-The parameter `z` is labelled as "normally the optimal value" and placed under "Ignored parameters" in the model. However, it is actually passed as the _total profit_ argument to each call of the `knapsack` global constraint. In MiniZinc, this argument is a variable, so passing a fixed integer effectively constrains the knapsack's internal profit computation.
+The parameter `z` is labelled as "normally the optimal value" and placed under "Ignored parameters" in the model. However, it is actually passed as the _total profit_ argument to each call of the `knapsack` global constraint. The global defines total profit as the sum of `c[j] * x[j]`, so passing fixed `z` enforces `objective = z`.
 
-The intent appears to be to provide the known optimum to the propagator to improve filtering, but this warrants review by a MiniZinc expert — in particular, whether passing the known optimal `z` as a fixed bound is intentional (e.g., to verify or certify a solution) or whether it should instead be the `objective` variable.
+Therefore every feasible solution has profit `z`; the maximize statement cannot distinguish feasible solutions. Feasibility establishes that `z` is achievable, not that it is optimal.
 
 ## Benchmark Instances
 

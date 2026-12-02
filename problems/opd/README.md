@@ -24,7 +24,7 @@ This problem arises naturally in the design of **Collateralised Debt Obligations
 | Name        | Type                  | Description                                                                                                          |
 | ----------- | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `m[i, j]`   | Binary (0 or 1)       | The incidence matrix. `m[i,j] = 1` means row `i` includes column `j`.                                                |
-| `objective` | Integer ≥ `lb_lambda` | The value of λ — the maximum dot product (overlap) between any two distinct rows. This is the value being minimised. |
+| `objective` | Integer ≥ `lb_lambda` | The value of λ — an upper bound on every pairwise row overlap. At an optimum it is minimized subject also to the computed lower bound. |
 
 A computed **lower bound** (`lb_lambda`) for λ is derived analytically from the parameters `v`, `b`, and `r`, and is used to tighten the search.
 
@@ -40,7 +40,7 @@ A computed **lower bound** (`lb_lambda`) for λ is derived analytically from the
 
 ## Related Problems
 
-- **BIBD (Balanced Incomplete Block Design):** A special case where every pair of rows has _exactly_ the same overlap (λ), not just at most λ. The data files labelled `small_bibd_*` correspond to known BIBD instances.
+- **BIBD (Balanced Incomplete Block Design):** A related design requiring additional balance conditions; equality of pairwise overlap alone does not generally establish all BIBD requirements. The data files labelled `small_bibd_*` correspond to known BIBD instances.
 - **OPD vs PD:** An OPD minimises the _maximum_ pairwise overlap; a **Pairwise Design (PD)** is one where this minimum has been achieved.
 
 ## References

@@ -59,7 +59,7 @@ These helper variables allow the model to express the open-stack restriction wit
    In each pattern, the sum of cut lengths cannot exceed the stock length `s`.
 
 3. **Open stack limit**  
-   Each product occupies one unit of stack capacity from its first appearance until its last appearance in the pattern sequence. The `cumulative` constraint ensures that at most `sl` products are simultaneously active.
+   The model applies `cumulative(first, last - first, ...)`: a product occupies one unit over the half-open interval `[first, last)`. A product appearing in a single pattern has duration zero and consumes no stack capacity under this constraint.
 
 4. **Symmetry breaking**  
    Unused patterns are forced to appear before used ones, and related linking constraints keep `x`, `m`, and `used` consistent. These do not change the set of real solutions; they just remove equivalent reordered versions.
@@ -81,7 +81,7 @@ A few details are worth reading with care:
 - The model uses `>=` for demand, so it allows **overproduction** if that helps satisfy the other constraints.
 - The open-stack behavior is encoded indirectly through `first`, `last`, and `dur`, rather than through an explicit time or sequence variable.
 - The exact industrial source of this formulation is **not identified in the model file**.
-- Because the active interval is modeled via `cumulative(first, dur, ...)` with `dur[p] = last[p] - first[p]`, the intended interpretation seems to be that a product occupies stack space between its first and last relevant patterns. The precise inclusive/exclusive convention depends on MiniZinc's scheduling semantics, so this beginner explanation is necessarily approximate.
+- Because the active interval is modeled via `cumulative(first, dur, ...)` with `dur[p] = last[p] - first[p]`, the intended interpretation seems to be that a product occupies stack space between its first and last relevant patterns. The interval excludes the last index, and `dur[p]` is bounded by `n`; those details can restrict or change the intended stack accounting. The formula for `first` also uses `n` as a penalty for nonappearance, which may be too small when `k` exceeds `n`.
 
 Also, the model file contains an explicit search annotation, but that is solver guidance rather than part of the problem definition, so it is intentionally not explained here.
 

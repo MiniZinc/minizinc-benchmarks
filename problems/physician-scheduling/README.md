@@ -30,7 +30,7 @@ A consistency constraint ties these together so a day is either:
 Helpful derived variables include:
 
 - `isWorking[p]`: whether person `p` works at least one day,
-- `lastStation[p,d]`: last non-common station worked up to day `d`,
+- `lastStation[p,d]`: the model's tracked station, retaining the previous value when the assigned station is marked common and otherwise taking the assigned station (including station 0),
 - `stationChanges`: total number of station changes,
 - `workingPers`, `preferences`, `workingRisk`: objective components.
 
@@ -57,7 +57,7 @@ The model enforces several groups of rules:
 
 4. **Operational continuity and policy**
    - Some reserve staff (`persRequireWork`) must be used.
-   - Department switching is limited (modeled as max 2 distinct departments including history).
+   - At most two distinct department values occur across the historical station and all assigned stations; station 0 is included via `stationDepartment[0]`.
    - Station changes are tracked and penalized in the objective.
 
 5. **Redundant/global counting constraints**
@@ -77,7 +77,7 @@ Interpretation:
 
 - fewer total workers used,
 - better person–station–skill matches,
-- fewer high-risk people assigned to higher-index departments,
+- a lower sum of final tracked-station department indices for working high-risk people,
 - fewer station changes.
 
 ---
@@ -87,9 +87,9 @@ Interpretation:
 A few parts are unclear from the model alone:
 
 - `persRobustness` and `rbWeight` are declared but not used in the objective/constraints.
-- A model comment says weekly hour logic assumes days start on Monday and `numDays` is divisible by 7.
+- A model comment says weekly hour logic assumes days start on Monday and `numDays` is divisible by 7. The model only checks complete seven-day blocks.
 - A comment notes a possible edge case in the night-sequence history handling.
-- Department risk interpretation depends on how department indices are encoded in data (the model comments suggest departments are ordered by infection chance).
+- The risk term uses only the department of the final `lastStation` value for each working at-risk person, not all departments they visited. Whether days off preserve that station depends on `stationCommon[0]`.
 
 So this README describes the implemented logic, but some intended policy details likely depend on the original dataset and paper.
 

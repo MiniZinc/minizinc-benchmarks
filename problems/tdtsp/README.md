@@ -16,7 +16,7 @@ The key inputs are:
 - `n`: number of visits.
 - `D[i]`: duration of visit `i`.
 - `prec`: precedence pairs (`a` before `b`).
-- `T[i,j,k]`: travel time from `i` to `j` when departing in time-step bucket `k`.
+- `T[i,j,k]`: travel time from `i` to `j` for bucket `k`. The model selects the bucket from `tvar[i] div l`, before adding service duration `D[i]`.
 - `l`, `steps`: define discrete time buckets and total horizon.
 - `which`, `interval`: forbidden time intervals for selected visits.
 
@@ -44,7 +44,7 @@ There are also two special nodes in the index set (`1..n+1`):
 
 3. **Time propagation with time-dependent travel**
    - time at a node must be at least predecessor time + predecessor service duration + travel time.
-   - travel time comes from `T` using bucket `t div l`.
+   - travel time comes from `T` using bucket `tvar[predecessor] div l`, rather than the predecessor completion time.
 
 4. **Precedence rules**
    - for each pair `(a,b)`, finish of `a` must be before start of `b`.
@@ -69,5 +69,5 @@ So this README is a **best-effort interpretation of the model code** rather than
 
 ## Identifiable references
 - MiniZinc global constraint used: `inverse` (via `include "inverse.mzn"`).
-- `metadata.json` indicates this model appears in MiniZinc Challenge instance sets for **2015** and **2017**.
+- `metadata.json` indicates this model appears in MiniZinc Challenge instance sets for **2015**, **2017**, and **2026**.
 - No explicit academic citation/DOI/source URL is present in this folder.

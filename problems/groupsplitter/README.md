@@ -55,7 +55,7 @@ The real-world instances contain thousands of candidate venues sourced from an a
 
 ## Constraints
 
-1. **Minimum subgroup size** – Every subgroup must contain at least `min_group_size` members (enforced for both phases independently).
+1. **Minimum subgroup size** – Every group ID, including any that might otherwise be unused, must contain at least `min_group_size` members in each phase.
 2. **Activity consistency** – A user's activity is always the activity assigned to their subgroup.
 3. **Time window feasibility** – Each user must start their activity within the venue's opening time window, and must finish before it closes.
 4. **Travel and sequencing** – The start of phase 2 must be at least as late as the end of phase 1 plus the travel time between the two venues.
@@ -76,12 +76,12 @@ where:
 
 - $w_1[u]$, $w_2[u]$ are the **personal preference scores** of user $u$ for their chosen phase-1 and phase-2 activities (range −2 to +2).
 - $r_1[u]$, $r_2[u]$ are the **public ratings** of those venues (range 0 to 5).
-- $\eta$ (range 0–10) is a parameter that **balances personal preferences against public quality**. Higher $\eta$ weights individual tastes more; lower $\eta$ weights public venue quality more.
+- $\eta$ (intended range 0–10; the model declares an integer without explicitly restricting it) is a parameter that **balances personal preferences against public quality**. Higher $\eta$ weights individual tastes more; lower $\eta$ weights public venue quality more.
 
 ---
 
 ## Notes
 
-- The model uses symmetry-breaking constraints to reduce equivalent assignments: user 1 is always placed in group 1 for both phases, and subsequent users are constrained to join an existing group or the next new group.
+- The model uses symmetry-breaking constraints to reduce equivalent assignments: user 1 is always placed in group 1 for both phases, and a prefix of users has an index-based upper bound on group labels. This does not require each chosen label to have appeared previously.
 - The problem is marked as a combinatorial optimisation problem (`combi`) with a maximisation objective.
 - A specific academic paper describing this model could not be confirmed. The authors listed in the model header are Jacopo Mauro (University of Bologna / INRIA) and Tong Liu (University of Bologna). An expert familiar with their publications may be able to provide a precise citation.

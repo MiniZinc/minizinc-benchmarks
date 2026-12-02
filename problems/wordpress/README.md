@@ -25,9 +25,9 @@ The final goal is to get a valid architecture that is as cheap as possible.
 ## Decision variables (what the solver chooses)
 
 - `AssignmentMatrix[i,k] in {0,1}`: whether component `i` is deployed on VM `k`.
-- `OccupancyVector[k] in {0,1}`: whether VM `k` is used at all.
+- `OccupancyVector[k] in {0,1}`: occupancy flag; a VM with assigned components must have flag 1, but the reverse implication is not enforced.
 - `VMType[k]`: which VM offer/type is selected for VM `k`.
-- `Price[k]`: effective cost of VM `k` (0 when unused, VM price when used).
+- `Price[k]`: `VMPrice[VMType[k]] * OccupancyVector[k]`; an empty VM may still be marked occupied.
 
 ## Key constraints (rules the solution must satisfy)
 
@@ -61,8 +61,6 @@ So among all valid deployments, it prefers the cheapest combination of VM usage 
 
 ## References (identifiable from repository/model)
 
-- Model source: `todo/working/wordpress/wordpress.mzn`
-- Original/curated benchmark copy: `problems/wordpress/wordpress.mzn`
-- Existing benchmark description: `problems/wordpress/README.md`
-- Metadata/challenge entry: `problems/wordpress/metadata.json` (MiniZinc Challenge 2022 data listed)
+- Model source: [wordpress.mzn](wordpress.mzn)
+- Metadata/challenge entry: [metadata.json](metadata.json) (MiniZinc Challenge 2022 data listed)
 - In-file attribution comments mention Andrei Iovescu (original model design) and Bogdan David (adaptation).

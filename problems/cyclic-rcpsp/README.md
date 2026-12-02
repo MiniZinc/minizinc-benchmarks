@@ -38,14 +38,14 @@ This kind of problem arises in contexts such as compiler optimisation for pipeli
 
 From these, two derived quantities are computed:
 
-- **`makespan`**: The time span covered by all real tasks within one iteration, computed as the difference between the latest and earliest adjusted start times.
+- **`makespan`**: The range of adjusted starts `s[i] - k[i]*s[n_tasks]` for tasks `1..n_tasks-1`, plus one. This includes the zero-duration source task and excludes the sink.
 - **`objective`**: A combined value encoding both goals — `s[n_tasks] * t_max + makespan` — so that minimising it first minimises the period and then (as a tiebreaker) the makespan.
 
 ---
 
 ## Constraints
 
-1. **Generalised Precedence Constraints**: For each precedence relation, the start times and iteration assignments of the two tasks must satisfy the required time lag across the appropriate iterations.
+1. **Generalised Precedence Constraints**: For each precedence relation, the model computes whether the raw start times meet the latency, then uses that Boolean in an inequality on the iteration indices and supplied distance.
 
 2. **Non-overlapping (Redundant)**: If two tasks together require more of some resource than is available, they cannot run at the same time. This constraint is redundant (implied by the cumulative constraint) but is included to help the solver.
 

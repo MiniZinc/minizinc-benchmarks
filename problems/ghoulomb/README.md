@@ -44,7 +44,7 @@ Instance files are named using the pattern `m1-m2-m3`, e.g. `4-9-10.json` sets `
 
 For each ruler, the marks are ordered (`mark[i] < mark[i+1]`), the first mark is fixed at 0, and all pairwise distances must be distinct.
 
-A symmetry-breaking constraint is also applied: the smallest pairwise distance must be less than the largest, halving the search space by eliminating mirror-image solutions.
+A symmetry-breaking constraint is also applied: the first gap between adjacent marks must be less than the last gap, halving the search space by eliminating mirror-image solutions.
 
 ## Objective
 

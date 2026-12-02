@@ -21,7 +21,7 @@ This MiniZinc model was translated from a [Picat](http://picat-lang.org/) implem
 | `as`       | `k × 2` array giving the **start node** (`as[a,1]`) and **goal node** (`as[a,2]`) for each agent `a`                                             |
 | `makespan` | The time horizon; the model considers time steps `1` to `makespan+1`                                                                             |
 | `rel_len`  | Number of nodes in the graph (also stored as `n`)                                                                                                |
-| `rel`      | Adjacency structure: `rel[v]` is the set of nodes reachable from node `v` in one step (including `v` itself, allowing an agent to wait in place) |
+| `rel`      | Adjacency structure: `rel[v]` is the set of nodes reachable from node `v` in one step; waiting is permitted only where `v` belongs to `rel[v]` |
 
 Instance filenames follow the convention `ins_g<grid>_p<pct>_a<agents>`, where `g` is the grid size, `p` is the percentage of blocked cells, and `a` is the number of agents.
 
@@ -43,6 +43,8 @@ Instance filenames follow the convention `ins_g<grid>_p<pct>_a<agents>`, where `
 5. **Valid transitions**: An agent can only move to a node that is directly connected to its current node (according to `rel`), or stay in place.
 6. **Stay at goal**: Once an agent reaches its goal, it remains there for all subsequent time steps.
 7. **End-time tracking**: `ET[a]` is defined as the first time step at which agent `a` is at its goal node and stays there.
+
+The model has no edge-swap constraint, so two agents may exchange adjacent nodes in one step. Time indices begin at 1, so `sum(ET)` is one greater per agent than the sum of elapsed time steps.
 
 The model also includes a **redundant constraint** block (marked with `redundant_constraint`) containing an `all_different` constraint on node occupancy and the stay-at-goal rule, expressed using the `agentAtTimeT` integer variables. These help propagation but do not change the set of solutions.
 

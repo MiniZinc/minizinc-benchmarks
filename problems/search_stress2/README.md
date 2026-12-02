@@ -2,7 +2,7 @@
 
 ## Problem Description
 
-**Search Stress 2** is a synthetic benchmark designed to stress-test the _search_ component of constraint solvers rather than propagation. It constructs a chain of deliberately obfuscated "equality" constraints that a solver must reason through, then asserts that the endpoints of the chain are _not_ equal — creating a contradiction. A solver must therefore prove the problem **unsatisfiable** (no solution exists), which requires exhaustively exploring the search space before giving up.
+**Search Stress 2** is a synthetic benchmark designed to stress-test the _search_ component of constraint solvers rather than propagation. It constructs a chain of deliberately obfuscated "equality" constraints that a solver must reason through, then asserts that the endpoints of the chain are _not_ equal — creating a contradiction. A solver must therefore prove the problem **unsatisfiable** (no solution exists), which may require substantial search depending on propagation strength.
 
 The model was submitted to the **MiniZinc Challenge 2009** as a combinatorial satisfiability benchmark.
 
@@ -39,7 +39,7 @@ Four predicates — `eq1`, `eq2`, `eq3`, `eq4` — each encode the relationship 
 | `eq1`     | Auxiliary variables `z[1..n-1]` are pairwise distinct, nonzero, and different from both `x` and `y`; `z[n] = 0`. This excludes enough values to make propagation difficult. |
 | `eq2`     | Both `x` and `y` are constrained to equal the same sum of binary variables `z[i] ∈ {0,1}`, so `x = y = Σz[i]`.                                                              |
 | `eq3`     | The auxiliaries form a non-decreasing sequence `x ≤ z[1] ≤ … ≤ z[n] ≤ y`, combined with `x ≥ y`, forcing `x = y`.                                                           |
-| `eq4`     | Uses three logically equivalent but redundant rewritings of `x = y` (`x == y`, `x ≥ y ∧ x ≤ y`, `¬(x ≠ y)`), plus forces all auxiliaries to zero.                           |
+| `eq4`     | Uses three logically equivalent but redundant rewritings of `x = y` (`x == y`, `x ≥ y ∧ x ≤ y`, `¬(x ≠ y)`), with a zero-auxiliary condition in the final disjunct.                           |
 
 These are applied in order (cycling through 1→2→3→4→1→…) for each consecutive pair of rows.
 
@@ -65,7 +65,7 @@ There is no optimisation objective — this is a **satisfaction** (`solve satisf
 
 ## Why Is It Hard?
 
-The four equality predicates are specifically engineered to limit constraint propagation. A propagation-only solver may fail to detect the contradiction early and instead resort to large amounts of search (backtracking). The benchmark therefore isolates and measures the _search efficiency_ of a solver rather than its propagation strength.
+The four equality predicates are specifically engineered to limit constraint propagation. A propagation-only solver may fail to detect the contradiction early and instead resort to large amounts of search (backtracking). Both propagation and search affect how quickly a solver detects the contradiction.
 
 ## Uncertainty / Caveats
 

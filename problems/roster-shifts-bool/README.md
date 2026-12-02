@@ -68,12 +68,7 @@ The model **maximizes**:
 
 `objective = W * number_assigned_shifts - summed_abs_contract_diff`
 
-where `W` is chosen large enough to make this effectively lexicographic:
-
-- First priority: maximize number of assigned shifts.
-- Second priority: among those, minimize total contract imbalance.
-
-So the solver prefers covering more shifts, then improving fairness/workload matching.
+where `W = 1 + max(max(contract), max(shift duration))`. The weight favors assigning shifts while penalizing total absolute contract deviation. Although the model comment calls this lexicographic, the formula does not by itself establish that every solution with more assigned shifts outranks every solution with fewer: changes to several employees' assignments can change the total deviation together. The weighted objective is the exact rule implemented by the model.
 
 ---
 

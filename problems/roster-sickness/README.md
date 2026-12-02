@@ -8,7 +8,7 @@ You start from an existing plan `is_assigned[e,s]` (employee `e` originally on s
 
 In plain terms, the model tries to:
 
-- keep valid existing assignments,
+- keep all existing assignments, including those that would otherwise violate expertise or overlap rules,
 - avoid illegal assignments (wrong expertise or time overlap),
 - fill as many shifts as possible,
 - and keep each employee close to their contract hours.
@@ -35,8 +35,8 @@ The model also checks that shift start times are sorted.
 
 - **Keep existing assignments:** if `is_assigned[e,s]` is true, then `assigned[e,s]` must also be true.
 - **At most one employee per shift:** no double staffing of a single shift.
-- **No overlapping shifts per employee:** an employee cannot be assigned to overlapping time intervals.
-- **Skill matching:** an employee can only work shifts requiring an expertise they have.
+- **Overlap handling:** pairwise non-overlap applies only when neither assignment was pre-existing. A separate hard constraint limits the number of assignments overlapping each shift to the larger of one and the number of pre-existing assignments in that set; this can also forbid two mutually non-overlapping shifts that both overlap a third shift.
+- **Skill matching:** newly assigned shifts require the employee to have the required expertise; pre-existing assignments are exempt.
 - **Respect incumbent ownership logic:** if a shift is already assigned to someone else in the original plan, other employees are blocked from taking it.
 
 ## Objective
@@ -45,10 +45,7 @@ Yes, this model has an objective. It maximizes:
 
 `objective = W * number_assigned_shifts - summed_abs_contract_diff`
 
-where `W` is chosen large enough to make the optimization lexicographic-like:
-
-1. prioritize filling as many shifts as possible,
-2. then reduce contract-hour unfairness.
+where `W = 1 + max(max(contract), max(shift duration))`. This is the exact weighted score; the model comment calls it lexicographic, but the formula alone does not establish that every solution with more assignments has a higher score.
 
 ## Uncertainty and modeling assumptions
 
@@ -58,6 +55,6 @@ where `W` is chosen large enough to make the optimization lexicographic-like:
 
 ## References (identifiable from repository)
 
-- Model file: `todo/working/roster-sickness/bool-model-sickness.mzn`.
-- Metadata indicates inclusion in **MiniZinc Challenge 2022** benchmark set: `todo/working/roster-sickness/metadata.json`.
+- Model file: [bool-model-sickness.mzn](bool-model-sickness.mzn).
+- Metadata indicates inclusion in **MiniZinc Challenge 2022** benchmark set: [metadata.json](metadata.json).
 - Header comments mention modifications by **MiniZinc Challenge Organisers**.

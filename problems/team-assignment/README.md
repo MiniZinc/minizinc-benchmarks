@@ -31,7 +31,7 @@ So the model is a **constrained optimization** problem: all assignment rules mus
 1. **One player per team per board slot**  
    For each board group, the assigned team numbers must all be different (`alldifferent`).
 2. **Equal team sizes**  
-   A bin-packing constraint with unit item sizes ensures each team gets exactly `boards` players.
+   A redundant bin-packing constraint with unit item sizes caps each team at `boards` players. The board-group constraints give one player per team in each of the `boards` index groups; equal team sizes depend on the expected player count and ordering.
 3. **Symmetry breaking**  
    The first `teams` players are fixed to different teams (`Team[t] = t`) to reduce equivalent duplicate solutions.
 
@@ -41,7 +41,7 @@ The model maximizes:
 `objective = 1000 * happiness - balance`
 
 Interpretation:
-- Increasing `happiness` is strongly prioritized (weight 1000).
+- Increasing `happiness` is rewarded with weight 1000, but the model does not guarantee this outweighs every possible difference in `balance`.
 - For equal happiness, lower `balance` is preferred (more even team strength).
 
 ## Output

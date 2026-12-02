@@ -20,7 +20,7 @@ This model is an optimisation model. Key challenges include:
 | ------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `Multiplier` | A scaling factor used to create larger instances by repeating the tank sequence; `Multiplier=1` is the base problem |
 | `Hoists`     | The number of hoists (cranes) available on the track                                                                |
-| `Capacity`   | The maximum number of hoists that can simultaneously carry a part (an upper bound on concurrently in-flight jobs)   |
+| `Capacity`   | Upper bound on each cycle-offset variable `B[i]`   |
 | `J`          | The total number of parts (jobs) simultaneously in the system                                                       |
 | `Ninner`     | The number of treatment tanks in the base instance                                                                  |
 | `tmin[i]`    | Minimum soaking time for a part in tank `i`                                                                         |
@@ -49,9 +49,9 @@ Minimise `objective`, the cycle period. A shorter cycle period means parts are p
 
 1. **Soaking time bounds**: Each part must spend at least `tmin[i]` and at most `tmax[i]` time units in tank `i`. The `B[i]` variable accounts for parts that soak across one or more cycle boundaries.
 2. **Cycle completion**: The schedule must be consistent — the last removal must occur before the start of the next cycle.
-3. **Capacity limit**: The total number of parts simultaneously in transit (carried by hoists) is bounded by `J`.
-4. **No-clash — ordering**: Two hoists on the same track assigned to the same two tanks must not overlap in time: one must finish its move and clear the way before the other starts.
-5. **No-clash — across cycle boundaries**: The same ordering requirement is enforced even when one hoist's action spans the end of one cycle into the start of the next.
+3. **Capacity limit**: The model constrains `0 <= B[i] <= Capacity` and `sum(B) <= J`, where `J` is the input number of simultaneous jobs.
+4. **No-clash — ordering**: For each `i > j`, if `hoist[i] <= hoist[j]`, the actions must be separated by loaded and empty travel times. If `hoist[i] > hoist[j]`, this particular disjunction is automatically satisfied.
+5. **No-clash — across cycle boundaries**: For the same pairs with `hoist[i] <= hoist[j]`, two inequalities impose separation across the cycle boundary.
 6. **Same-tank delay**: When two consecutive tank positions are served, the timing must respect the travel-up and travel-down delays of the hoist at shared positions.
 7. **Symmetry breaking**: The first hoist assignment is fixed to hoist 1, reducing equivalent solutions.
 

@@ -58,7 +58,7 @@ So the solver balances cheaper product prices against extra travel, and vice ver
 ## Core constraints (plain English)
 
 1. **Travel cost consistency**  
-   For each city, `travelCost[city]` must equal `dist[city, succ[city]]`.
+   For each city, including skipped cities, `travelCost[city]` must equal `dist[city, succ[city]]`. A skipped city has `succ[city] = city`, so its diagonal distance contributes to the objective and must fit the nonnegative cost domain.
 
 2. **Purchase cost consistency**  
    For each product, `purchaseCost[product]` must equal the corresponding entry in `price` at the chosen purchase city.

@@ -39,14 +39,14 @@ Two horizontally or vertically neighbouring cells cannot both be shaded.
 
 ### Connectivity
 
-The unshaded cells must form a single connected component. This is modelled explicitly using a graph where nodes are cells and edges connect horizontally or vertically adjacent cells. Only edges between two unshaded cells are active. The `connected` predicate (defined in the model itself, as a `test` rather than a `constraint`, to support solution checking) verifies that all unshaded nodes are reachable from a common root.
+The unshaded cells must form a single connected component. This is modelled explicitly using a graph where nodes are cells and edges connect horizontally or vertically adjacent cells. Only edges between two unshaded cells are active. A `connected` global constraint enforces connectivity. The model also defines a parameter-valued `test connected` for solution checking that verifies reachability from a common unshaded root.
 
 ### Propagation / implied constraints
 
 The model also includes several additional constraints that help narrow the search without changing the set of feasible solutions:
 
 - A cell whose clue value is unique in its row **and** unique in its column can never be shaded (commented out in the model but noted).
-- If two adjacent cells in a row (or column) share the same clue value, then any other cell in that row (or column) with the same value must be shaded.
+- For the first adjacent equal pair found in each row or column, other cells in that row or column with the same value must be shaded.
 - A cell sandwiched between two cells with the same clue value (e.g., `… 3 ? 3 …`) cannot be shaded, because shading it would disconnect the two identical neighbours.
 - Special-case corner rules are applied for the four corners of the grid.
 
@@ -65,5 +65,5 @@ The model prints the grid, showing each unshaded cell's number and replacing sha
 
 ## Notes
 
-- The connectivity predicate is implemented as a recursive MiniZinc `test`/`function` rather than using a built-in global, which may affect solver performance on larger instances.
+- The recursive `test`/`function` implementation is for checking fixed solutions; the decision-variable constraint calls the `connected` global.
 - The optimisation direction (maximise shaded-cell sum) is an unusual variant; most Hitori benchmarks only test feasibility. It is unclear from the model alone whether this specific objective is taken from a published paper or is an original contribution — a domain expert should verify this.

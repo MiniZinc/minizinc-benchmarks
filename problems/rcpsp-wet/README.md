@@ -25,7 +25,7 @@ The model expects:
   - `deadline[i,1]`: desired start time of task `i`
   - `deadline[i,2]`: cost per unit time if task starts early
   - `deadline[i,3]`: cost per unit time if task starts late
-- `t_max`: planning horizon upper bound.
+- `t_max`: upper bound used to define start times `0..t_max-1`; the model does not separately require every task to finish by `t_max`.
 
 ---
 

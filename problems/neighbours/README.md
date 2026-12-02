@@ -26,9 +26,9 @@ In the grid above, E's neighbours are B, D, F, and H.
 
 Each resident is assigned a natural number between 1 and 5, subject to the following rule:
 
-> If a resident is assigned a number `N > 1`, then at least one of their neighbours must be assigned the number `N − 1`.
+> If a resident is assigned a number `N > 1`, then their neighbours must include every number `1, 2, …, N − 1`.
 
-This means a resident can only receive a high number if the "chain" leading down to 1 is supported somewhere in their neighbourhood. For example, a resident assigned 4 requires a neighbour with 3, and that neighbour in turn requires a neighbour with 2, and so on back to 1.
+For example, a resident assigned 4 must have neighbours assigned 1, 2 and 3; those neighbours must themselves satisfy the same rule.
 
 ## Objective
 
@@ -50,13 +50,13 @@ The goal is to **maximise the total sum** of all numbers assigned across the ent
 
 ## Constraints
 
-1. **Neighbourhood rule:** For every resident assigned a value `N > 1`, at least one of their (up to four) grid neighbours must be assigned `N − 1`.
+1. **Neighbourhood rule:** For every resident assigned a value `N > 1`, their neighbours must include each value from 1 through `N − 1`.
 2. **Border restrictions (redundant):** Residents in the four corners of the grid can be assigned at most 3, since they have only two neighbours. Residents on the border edges (but not corners) can be assigned at most 4, since they have at most three neighbours. These are redundant constraints added to help the solver.
 3. **Symmetry breaking:** To reduce the number of equivalent solutions the solver must explore, constraints are added that break the grid's geometric symmetries. For square grids, all 8 symmetries of the square (rotations and reflections) are eliminated. For rectangular grids, the 4 applicable symmetries (horizontal flip, vertical flip, and the identity) are eliminated.
 
 ## Notes
 
-- The maximum assignable value is capped at 5. This is an inherent limit because a cell can have at most 4 neighbours, so a value of 6 would require a neighbour with 5, which in turn would need a neighbour with 4, 3, 2, and 1 all reachable — but a cell only has at most 4 neighbours, making a value of 6 impossible to satisfy. _(Note: the model simply enforces an upper bound of 5 without explicitly explaining this reasoning in the code; a domain expert may want to verify this bound is tight.)_
+- The maximum assignable value is capped at 5. This is an inherent limit because a value of 6 would require five differently numbered neighbours, but a grid cell has at most four.
 - The model was originally submitted by Peter J. Stuckey and subsequently modified by the MiniZinc team.
 
 ## Reference

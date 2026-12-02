@@ -6,7 +6,7 @@ This model finds **Elementary Flux Modes (EFMs)** in a biochemical reaction netw
 
 Intuitively, imagine a factory (the cell) with many possible production lines (reactions). An EFM is the smallest possible subset of production lines that can run simultaneously such that nothing accumulates and nothing runs out inside the factory.
 
-The model finds the **minimum-size** EFM — the one that involves the fewest active reactions.
+The model finds a nonzero steady-state flux vector with the fewest active reactions under its integer flux bound. It does not explicitly enumerate all elementary flux modes or test support minimality against unbounded fluxes.
 
 ## Parameters (Input Data)
 
@@ -33,11 +33,11 @@ The model finds the **minimum-size** EFM — the one that involves the fewest ac
 2. **Non-negativity**: All flux values are non-negative (fluxes are represented in a forwards direction only).
 3. **Support linkage**: A reaction is active (`Zs[j] = true`) if and only if its flux is strictly positive (`Vs[j] > 0`).
 4. **Steady-state condition** (`Sv = 0`): For every metabolite, the total amount produced equals the total amount consumed across all active reactions. This ensures the network is in chemical balance.
-5. **Reversibility constraints**: For each reversible reaction, at most one of its two possible directions can be active simultaneously. This encodes thermodynamic feasibility.
+5. **Reversibility constraints**: For each reversible reaction, at most one of its two possible directions can be active simultaneously. This restricts reversible-direction indicators; the model does not otherwise impose thermodynamic constraints.
 
 ## Objective
 
-**Minimise** the number of active reactions — i.e., minimise `sum(Zs)`. This finds the smallest possible EFM (the one with the fewest reactions), which corresponds to the most elementary or primitive metabolic pathway.
+**Minimise** the number of active reactions — i.e., minimise `sum(Zs)`. This minimizes support among vectors with integer fluxes in `0..50` satisfying the encoded restrictions. The bound can exclude valid modes that require larger integer coefficients.
 
 ## Instances
 
@@ -45,7 +45,7 @@ The benchmark instances use real metabolic network data. Instance names such as 
 
 ## References
 
-This model was authored by **Maxime Mahout** and **François Fages** (© 2024, MIT License), researchers at Inria, France. Their work applies constraint programming to enumerate EFMs efficiently, particularly for genome-scale metabolic networks.
+This model was authored by **Maxime Mahout** and **François Fages** (© 2024, MIT License), researchers at Inria, France. The file describes a bounded integer flux model.
 
 Relevant background literature:
 

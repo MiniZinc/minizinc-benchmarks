@@ -6,7 +6,7 @@ This model addresses an **energy-aware job shop scheduling problem (JSP) with sp
 
 In a standard job shop scheduling problem, a set of jobs must each be processed through a sequence of machines in a prescribed order. Each job visits every machine exactly once, and no two jobs can use the same machine at the same time. The goal is typically to minimise the total time needed to complete all jobs (the _makespan_).
 
-This model adds an energy dimension: each operation can be run faster or slower. Running an operation faster takes less time but consumes more energy; running it slower saves energy but takes longer. The solver must decide both _when_ to schedule each operation and _at what speed_ to run it, balancing total completion time against total energy usage.
+This model adds an energy dimension: each operation can be run faster or slower. The input supplies the duration and energy for each speed level; the model does not enforce that either quantity changes monotonically with speed. The solver must decide both _when_ to schedule each operation and _at what speed_ to run it, balancing total completion time against total energy usage.
 
 ## Model Parameters
 
@@ -28,7 +28,7 @@ This model adds an energy dimension: each operation can be run faster or slower.
 
 ## Constraints
 
-1. **Precedence (operation ordering):** For each job, its operations must be performed in the order specified by the `precedence` array. An operation cannot begin until the previous operation in the job's sequence has finished.
+1. **Precedence (operation ordering):** For each job, its operations must be performed in the order specified by the `precedence` array. An operation cannot begin until the previous operation in the job's sequence has finished. If two operations have equal precedence values, the pairwise constraints impose both directions; positive-duration operations with equal precedence therefore cannot be scheduled feasibly.
 
 2. **Machine capacity (no overlap):** At most one job can use a given machine at any point in time. If two jobs both require the same machine, one must finish before the other begins.
 
@@ -41,7 +41,7 @@ The model minimises the combined sum of two quantities:
 
 $$\text{minimise} \quad \text{makespan} + \text{consumedEnergy}$$
 
-This combined objective means the solver must find a balance: speeding up operations reduces the makespan but increases energy consumption, while slowing them down saves energy but may push the makespan higher.
+This combined objective means the solver must find a balance: the trade-off depends on the supplied duration and energy values.
 
 > **Note:** The weighting of makespan versus energy is equal (both are summed directly). Depending on the units used in the data, the relative importance of each term may vary across instances. An expert familiar with the original problem source may be able to clarify the intended units and scaling.
 

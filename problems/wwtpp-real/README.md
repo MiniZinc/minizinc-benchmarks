@@ -31,7 +31,7 @@ The goal is to find a **feasible schedule** that never overloads the plant and r
 
 3. **Start/end behavior**
    - Initial outflow from buffers is forced to zero (`bout[i,1] = 0`).
-   - Buffers must be empty at the end (`buf[i,24] = 0`).
+   - Buffers must be empty at step 24 (`buf[i,24] = 0`), which is the end only if `TIMESTEPS = 24`.
 
 4. **Physical buffer limits**
    - `bout[i,j] <= TankFlow[i]` (release-rate limit).
@@ -58,7 +58,7 @@ The model prints full arrays for:
 
 ## Uncertainty and assumptions
 - The model hard-codes several time-specific constraints (especially for industries 1–8), but the business meaning of each window is not documented in the file. They are interpreted here as operational discharge permissions/restrictions.
-- `buf[i,24] = 0` assumes a 24-step horizon endpoint condition. If `TIMESTEPS` differs from 24 in data, that would be inconsistent unless data always uses 24.
+- `buf[i,24] = 0` assumes a 24-step horizon endpoint condition. If `TIMESTEPS` differs from 24 in data, the model still requires step 24 to exist; larger horizons are not required to end empty.
 - Units (e.g., m³/h, liters/slot) are not stated; interpretation assumes all flow/capacity terms share consistent units.
 
 ## References

@@ -41,7 +41,7 @@ Several derived constants are computed from these inputs:
 | `var_b[t]`    | The block cost incurred at time step `t` (sum of weights of guarded edges)  |
 | `var_l[e]`    | The earlier of the two time steps at which edge `e`'s endpoints are cleared |
 | `var_u[e]`    | The later of the two time steps at which edge `e`'s endpoints are cleared   |
-| `var_i[e, t]` | `true` if edge `e` must be guarded (blocked) during time step `t`           |
+| `var_i[e, t]` | Boolean indicator for whether edge `e` is counted as guarded at time `t`; intermediate steps force it true           |
 | `var_z`       | The objective: the maximum combined cost over all time steps                |
 
 ---
@@ -51,8 +51,8 @@ Several derived constants are computed from these inputs:
 1. **Permutation**: Each node is cleared at a distinct time step (`all_different(var_t)`).
 2. **Sweep cost**: At the time step when node `i` is cleared, the sweep cost equals the node weight plus the total weight of all edges incident to `i` (in both directions).
 3. **Edge interval**: For each edge, `var_l` and `var_u` record the time steps at which its two endpoints are cleared (the lower and upper of the two).
-4. **Guarding**: An edge must be guarded at every intermediate time step — i.e. every step strictly between when its two endpoints are cleared and when neither endpoint is being cleared at that step.
-5. **Block cost**: The block cost at each time step is the total weight of all edges that are being guarded at that step.
+4. **Guarding**: An edge must be guarded at every step strictly between its endpoints’ clearing steps. The implication is one-way: `var_i` may also be true at other steps.
+5. **Block cost**: The block cost is the total weight of edges whose indicator is true; it can include optional extra indicators outside the required interval.
 
 ---
 

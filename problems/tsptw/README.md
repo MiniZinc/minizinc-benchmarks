@@ -6,7 +6,7 @@ This MiniZinc model solves a **routing and scheduling** problem called the **Tra
 - A vehicle starts at a **depot** (location `1`),
 - must visit every location exactly once,
 - and return to the depot,
-- while respecting each location’s allowed visit interval (`early[l]` to `late[l]`).
+- while respecting the model’s time-window constraints. For non-depot locations, departure after waiting must not exceed `late[l]`; the depot departure is fixed to zero.
 
 If the vehicle arrives too early, it can wait. If it would leave after `late[l]`, the route is invalid.
 
@@ -16,9 +16,9 @@ If the vehicle arrives too early, it can wait. If it would leave after `late[l]`
 The model expects:
 
 - `numLocations`: number of locations (including the depot),
-- `early[l]`: earliest allowed service/visit time at location `l`,
-- `late[l]`: latest allowed service/visit time at location `l`,
-- `duration[i,j]`: travel time from location `i` to location `j`.
+- `early[l]`: earliest allowed departure after waiting at non-depot location `l`,
+- `late[l]`: latest allowed departure; at the depot this bounds its fixed departure of zero, not return arrival,
+- `duration[i,j]`: travel-time matrix; the model indexes it as `duration[l,pred[l]]` for the leg from `pred[l]` to `l`.
 
 The depot is fixed as:
 
@@ -49,7 +49,7 @@ Derived expressions/variables:
    - `circuit(pred)` forces one cycle through all locations (visit each exactly once, then return).
 
 3. **Time window feasibility**
-   - `departure[l] <= late[l]` for all locations.
+   - `departure[l] <= late[l]` for all locations. The depot departure is fixed to zero, so `late[depot]` does not directly bound the return time; all arrivals are only bounded by `max(late)`.
 
 Together, these ensure a valid tour with feasible timing.
 

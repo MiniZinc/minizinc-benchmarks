@@ -28,7 +28,7 @@ The model works with an extended set of **nodes**:
 - Nodes `N+1..N+nbVehicles` — **start depot** nodes (one per vehicle entry into the tour).
 - Nodes `N+nbVehicles+1..N+2*nbVehicles` — **end depot** nodes (one per vehicle exit from the tour).
 
-Each vehicle has a dedicated start/end depot node pair. The end depot nodes are wired directly back to the corresponding start depot nodes, forming a closed circuit over all nodes.
+Each vehicle has a dedicated start/end depot node pair. Each end depot node points to the next vehicle's start node, with the last end pointing to the first start, forming one circuit over all nodes.
 
 ## Decision Variables
 
@@ -47,7 +47,7 @@ Each vehicle has a dedicated start/end depot node pair. The end depot nodes are 
 - **Vehicle propagation**: A customer inherits the same vehicle label as its predecessor, ensuring all nodes on a sub-tour belong to one vehicle.
 - **Capacity**: The load accumulates along each route (`load[n] + demand[n] = load[successor[n]]`) and is bounded by `Capacity`. Vehicles start with zero load at their depot node.
 - **Arrival time**: Times propagate forward along each route (`arrivalTime[n] + distance[n, successor[n]] ≤ arrivalTime[successor[n]]`). Vehicles depart the depot at time zero.
-- **Depot structure**: End depot nodes connect directly back to their corresponding start depot nodes, and the vehicle assignments for depot nodes are fixed by their index.
+- **Depot structure**: End depot nodes connect to the next vehicle's start node cyclically, and the vehicle assignments for depot nodes are fixed by their index.
 
 ## Objective
 
@@ -59,7 +59,7 @@ $$\text{minimise} \sum_{d \in \text{END\_DEPOT\_NODES}} \texttt{arrivalTime}[d]$
 
 - The model was authored by **Andrea Rendl** (March 2015) and was adapted from instances originally designed for a MIP formulation of CVRP.
 - The maximum number of vehicles equals the number of customers (`nbVehicles = N`), so in the worst case each customer is served by its own vehicle. In practice, optimal solutions will use far fewer.
-- The `timeBudget` is computed as the sum of the maximum distance from each customer node, which provides a loose but valid upper bound on arrival times.
+- The model computes `timeBudget` from row maxima of `Distance[1..N,1..N]` and uses it as an upper bound on each arrival time and on the total objective. It is not established as a valid bound for arbitrary input. For depot arcs the derived distance matrix uses `Distance[1,i+1]` for customer-to-depot and `Distance[i+1,1]` for depot-to-customer; this distinction matters for asymmetric data.
 
 ## References
 

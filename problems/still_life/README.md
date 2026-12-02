@@ -29,7 +29,7 @@ The grid is surrounded by an implicit border of permanently dead cells.
 | `s[r, c]`   | `0..6` | Number of live neighbours of cell $(r, c)$                |
 | `objective` | `int`  | Total number of live cells (the quantity being maximised) |
 
-The neighbour count `s[r, c]` is capped at 6 because in a still life a fully live 8-neighbourhood would violate the survival rules — the centre cell would be surrounded by more than 3 live neighbours and could not survive.
+The model explicitly caps each neighbour count at 6. Its comment suggests this bound holds for still-life neighbourhoods; the bound applies to both live and dead cells.
 
 ### Constraints
 

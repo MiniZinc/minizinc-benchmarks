@@ -33,11 +33,11 @@ The model enforces the standard chess non-capture rules:
 - **Bishops and Queens** — if a Bishop or Queen occupies any square on a given diagonal, no other non-empty piece may appear on that same diagonal. Both the upward and downward diagonals are covered.
 - **Knights** — if a Knight occupies a square, all squares reachable by a standard knight's move (an "L"-shape: two squares in one direction and one square in the perpendicular direction) must be empty.
 - **Placement limits** — the number of pieces of each type placed must not exceed the corresponding `limit` value.
-- **Dominance rules** — if a Queen is worth no more than a Rook (or Bishop), then placing any Queen at all is only permitted when the maximum allowed number of Rooks (or Bishops) has already been placed. This avoids wasting potential value on Queens when the cheaper piece is equivalent or better.
+- **Dominance rules** — if a Queen is worth no more than a Rook (or Bishop), then placing any Queen at all is only permitted when the maximum allowed number of Rooks (or Bishops) has already been placed. These are additional dominance constraints in the model; they are stronger than the basic non-attacking rules.
 
 ## Objective
 
-**Maximise** `obj`, the sum of `value[x[r,c]]` over all squares `(r, c)` on the board — that is, the total point value of all pieces placed.
+**Maximise** `obj`, the sum of `value[x[r,c]]` over all squares `(r, c)` on the board. This includes `value[e]` for empty squares; the supplied example uses zero for that value.
 
 ## Symmetry Breaking
 

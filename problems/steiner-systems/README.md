@@ -22,7 +22,9 @@ A well-known special case is the **Steiner triple system** `S(2, 3, N)`: partiti
 
 The number of required blocks is determined by combinatorics and is not a free variable:
 
-$$m = \binom{N}{t} \Big/ \binom{k}{t}$$
+$$m = \left\lfloor \binom{N}{t} / \binom{k}{t} \right\rfloor$$
+
+The model uses integer division and does not separately require the ratio to be integral.
 
 ## Decision Variables
 
@@ -40,7 +42,7 @@ array [1..m] of var set of 1..N: C
    forall i: card(C[i]) = k
    ```
 
-2. **Coverage uniqueness** — Any two distinct blocks overlap in at most `t − 1` elements. Because the total block count `m` is pre-computed to cover every `t`-subset exactly once, this upper-bound on pairwise intersection is sufficient to enforce the "exactly one" coverage property:
+2. **Coverage uniqueness** — Any two distinct blocks overlap in at most `t − 1` elements. When the binomial ratio is integral, the block count and pairwise intersection bound together enforce exact coverage. When it is not integral, the model rounds the block count down and only guarantees at most one block per `t`-subset:
 
    ```
    forall i < j: card(C[i] ∩ C[j]) ≤ t − 1
@@ -61,11 +63,11 @@ The benchmark includes five instances used in the MiniZinc Challenge 2021:
 
 | Instance file            | `t` | `k` | `N` | Blocks `m` |
 | ------------------------ | --- | --- | --- | ---------- |
-| `steiner_t2_k7_N21.json` | 2   | 7   | 21  | 21         |
+| `steiner_t2_k7_N21.json` | 2   | 7   | 21  | 10         |
 | `steiner_t3_k3_N11.json` | 3   | 3   | 11  | 165        |
 | `steiner_t3_k4_N8.json`  | 3   | 4   | 8   | 14         |
 | `steiner_t4_k4_N10.json` | 4   | 4   | 10  | 45         |
-| `steiner_t6_k6_N7.json`  | 6   | 6   | 7   | 1          |
+| `steiner_t6_k6_N7.json`  | 6   | 6   | 7   | 7          |
 
 > **Note on existence:** Not every combination of `(t, k, N)` admits a valid Steiner system. Whether a solution exists for a given set of parameters is a deep open question in combinatorics for many cases. Some instances in this benchmark may therefore be unsatisfiable.
 

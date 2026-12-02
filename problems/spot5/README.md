@@ -16,7 +16,7 @@ The header comment says the original application involves:
 - multiple instruments on the satellite,
 - no-overlap and transition-time restrictions between successive photographs,
 - limits on telemetry/data flow,
-- and limits on onboard recording capacity.
+- and limits on onboard recording capacity in the original application. The model comments explicitly say that memory consumption is not taken into account in this encoding.
 
 So this is a **planning/scheduling** problem where we want a good observation plan without violating satellite resource constraints.
 
@@ -102,7 +102,7 @@ A few details are not fully explicit in the MiniZinc file itself:
 
 - The exact real-world meaning of each variable is not named.
 - The meaning of nonzero values of `p[j]` is inferred from the data encoding, not explained directly.
-- The original description mentions three instruments, telemetry, and memory limits, but these are compiled into tables rather than modeled with separate named constraints here.
+- The original description mentions three instruments, telemetry, and memory limits; the model notes that memory consumption is not taken into account. The tables do not expose the operational meaning of individual constraints.
 - The objective appears to be a weighted rejection penalty model, which is consistent with the paper description, but that interpretation is inferred from the encoding.
 
 If a more operational explanation is needed, the instance generator or original source benchmark description would help.
@@ -118,4 +118,4 @@ Additional provenance from [metadata.json](metadata.json):
 
 - benchmark name: `spot5`
 - uses the global constraint `table`
-- appears in MiniZinc Challenge instance sets for 2014, 2015, and 2022.
+- appears in MiniZinc Challenge instance sets for 2014, 2015, 2022, and 2026.

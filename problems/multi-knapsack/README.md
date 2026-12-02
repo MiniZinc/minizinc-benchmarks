@@ -6,7 +6,7 @@ The **Multi-Dimensional Knapsack Problem** (MDKP) is a classic combinatorial opt
 
 Imagine you are packing items into a knapsack, but instead of a single weight limit, there are several independent resource limits (e.g., weight, volume, cost budget). Each item consumes some amount of each resource, and you want to select a subset of items that maximises total profit without exceeding any of the resource capacities.
 
-This particular model is formulated as a **satisfiability (proof-of-optimality)** problem: rather than searching for the maximum profit, the known optimal profit value `z` is given as a parameter, and the model checks whether a feasible item selection achieving exactly that profit exists. This approach is used to verify optimality certificates.
+This particular model is formulated as a **satisfiability (proof-of-optimality)** problem: rather than searching for the maximum profit, the known optimal profit value `z` is given as a parameter, and the model checks whether a feasible item selection achieving exactly that profit exists. A satisfying assignment proves `z` is achievable; it does not prove that no larger profit is possible.
 
 ## Parameters
 
@@ -28,14 +28,14 @@ This particular model is formulated as a **satisfiability (proof-of-optimality)*
 1. **Resource capacity constraints**: For each resource dimension `i`, the total consumption of that resource by all selected items must not exceed its capacity:
    $$\sum_{j=1}^{N} a_{i,j} \cdot x_j \leq b_i \quad \forall\, i \in 1..M$$
 
-2. **Optimality certificate**: The total profit of selected items must exactly equal the known optimal value `z`:
+2. **Target-profit constraint**: The total profit of selected items must exactly equal the known optimal value `z`:
    $$\sum_{j=1}^{N} c_j \cdot x_j = z$$
 
 3. **Non-negativity assertions**: The model includes runtime checks to ensure all input data values are non-negative, consistent with the standard MDKP formulation.
 
 ## Objective
 
-This model uses `solve satisfy` — there is no explicit optimisation objective. The goal is to find any assignment of the binary variables `x` that satisfies all constraints, thereby confirming that the given optimal value `z` is achievable.
+This model uses `solve satisfy` — there is no explicit optimisation objective. The goal is to find any assignment of the binary variables `x` that satisfies all constraints, thereby confirming that `z` is achievable. A separate upper bound or optimization proof is needed to establish optimality.
 
 ## Benchmark Instances
 

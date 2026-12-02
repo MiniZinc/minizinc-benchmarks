@@ -42,7 +42,7 @@ or vice versa. The model also pre-computes a set of crossings that are **unavoid
 1. **Layer bounds** — every node's position falls within the slot range of its own layer.
 2. **All-different within a layer** — no two nodes on the same layer share a position.
 3. **Unconnected nodes first** — nodes with no edges are pinned to the lowest-numbered positions on their layer (a symmetry-breaking rule).
-4. **Ordering implied by shared neighbours** — if two nodes have the same set of predecessors (or successors), their relative order is forced to match the ordering of those shared neighbours, eliminating symmetric solutions.
+4. **Ordering implied by shared neighbours** — for qualifying pairs with no outgoing or no incoming edges, additional implications relate their position order to the order of their distinct predecessors or successors. The guards include overlap and nonempty-neighbour conditions.
 
 ## Objective
 
@@ -53,7 +53,7 @@ where `nbFullyConnected` is a constant (unavoidable crossings) and `nbCrossings`
 ## Notes and Uncertainty
 
 - The model filename is `sugiyama2.mzn`, suggesting it may be a revised version; an earlier version may exist but is not included here.
-- The `metadata.json` lists the problem type as `"puzzle"` / `"sat"`, which may not fully reflect that this is actually an **optimisation** problem.
+- The solve item minimizes `nbCrossings`; the printed crossing count additionally includes the constant `nbFullyConnected`.
 - Instance names (e.g. `g3_8_8_2`) suggest graphs with 3–5 layers and around 7–8 nodes per layer, making them small but non-trivial combinatorially.
 - No explicit data-format documentation was found in the repository; the data files appear to use the standard MiniZinc `.dzn` / `.json` format.
 

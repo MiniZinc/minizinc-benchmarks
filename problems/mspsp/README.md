@@ -51,7 +51,7 @@ trivial (worst-case) upper bound on when the project can finish.
 2. **Skills requirements** — For every task `i` and every skill `k` needed by that
    task, enough workers who have skill `k` must be assigned to the task to satisfy
    the requirement `rr[k, i]`. Workers who have no relevant skill for a task cannot
-   be assigned to it.
+   be assigned to it. The same assigned worker is counted toward every required skill they possess; there is no per-task single-skill contribution variable.
 
 3. **Worker non-overlap** — Each worker can only work on one task at any given time.
    This is enforced via a `cumulative` constraint per worker over all tasks that

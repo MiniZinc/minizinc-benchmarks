@@ -38,7 +38,7 @@ The model supports three modes via the `run` parameter:
 
 The core variables. `x[i, j]` is the **set of feasible partial sums** at layer `i`, node `j`. Each value in the set is a possible total weight achievable by the items in that subtree, without exceeding the threshold `k`.
 
-- Layer 1 is fixed: `x[1, j] = {0, c[j]}` for each item `j`.
+- Layer 1 is fixed to `{0, c[j]}` after sorting coefficients in descending order.
 - Higher layers are computed from the layer below via the pairing decisions.
 
 ### `y[i][j, 1..2]` — Pairing decisions
@@ -56,15 +56,15 @@ A smaller total means more pruning occurred (values were cut off by the threshol
 ## Constraints
 
 - **Layer 1 initialisation**: The first layer is always fixed to the initial item sets.
-- **Parent-child merging**: Each parent node at layer `i+1` contains exactly the set of sums `a + b` for all `a` in one child and `b` in the other child, where `a + b ≤ k`.
+- **Parent-child merging**: Each parent set is formed using the model's bounded-sum comprehension over child set bounds. If either candidate is not actually in its child set, the expression contributes 0; otherwise it contributes `a+b`, subject to the threshold.
 - **Valid pairing**: All child indices used in pairings at a given layer are distinct (`alldifferent`).
 - **Symmetry breaking**: Child pairs are ordered so that left indices are strictly increasing across pairs, and within each pair the left index is smaller than the right.
-- **Baseline fixing**: In `BASELINE` mode, the pairing is fixed to the natural order.
+- **Baseline fixing**: In `BASELINE` mode, the pairing is fixed to adjacent indices after the descending coefficient sort.
 
 ## Notes and Uncertainty
 
-- The exact origin of this problem is not entirely clear from the model. It appears to be related to combinatorial optimisation of sorting/merging networks or greedy algorithms for the 0/1 knapsack or subset-sum problem. The "GT" in "GT-Sort" likely refers to **Greedy Threshold**.
-- The comment `% TODO don't count the 0's in the sets` suggests the objective may be slightly over-counting, as the padded zero values in sets contribute to the sum. This may affect the exact interpretation of the objective value.
+- The exact origin of this problem is not entirely clear from the model. It appears to be related to combinatorial optimisation of sorting/merging networks or greedy algorithms for the 0/1 knapsack or subset-sum problem. The expansion of "GT" is not established by the model.
+- The objective counts all set elements, including zero and any padded `{0}` sets, as noted by the model's TODO. This may affect the exact interpretation of the objective value.
 - The model was modified by MiniZinc Challenge organisers (refactoring `y` variables and moving `c` to data files), and appeared in the **2025 MiniZinc Challenge**.
 
 ## References

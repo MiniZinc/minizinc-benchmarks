@@ -6,7 +6,7 @@ Two warehouses, **A** and **B**, each have their own truck and their own set of 
 
 The key question the model answers is: **where should the depot be placed?** The depot can be located at any customer location or warehouse location, and its placement is itself a decision variable.
 
-Each truck starts at its own warehouse and makes a round tour — visiting some customers (possibly including a customer from the other warehouse's territory via the depot) before returning home. Each truck may visit **at most one** customer belonging to the other warehouse per tour, meaning at most one cross-warehouse delivery can take place.
+Each truck starts at its own warehouse and makes a round tour — visiting some customers (possibly including a customer from the other warehouse's territory via the depot) before returning home. Each tour has one more location slot than needed to visit all its own customers; this limits tour size but does not explicitly cap foreign customers at one.
 
 The goal is to find depot placement and routing decisions that **minimise the maximum total distance** travelled by either truck (i.e., make the worst-off truck travel as little as possible).
 
@@ -48,7 +48,7 @@ Locations are numbered 1 to `TSize`, where `TSize = 2 × (PSize + 1)`:
 - Every customer (from both warehouses) must be visited by at least one of the two trucks.
 - Each truck's tour visits distinct locations (no repeated visits to non-warehouse locations).
 - Each truck starts its tour at its own warehouse.
-- A truck may only visit the other warehouse's customer if it has already visited the depot earlier in its tour (to pick up the goods left by the other truck).
+- A foreign customer must be preceded by the depot unless that customer is itself the depot. The model does not explicitly require both trucks to visit the depot or model the timing of goods transfer.
 - Neither truck is permitted to visit the other warehouse location directly.
 
 ## Objective
@@ -61,5 +61,5 @@ The data files in this benchmark are derived from well-known **TSPLIB** instance
 
 ## Notes
 
-- Each truck is allowed to visit at most one "foreign" customer per tour (this is a structural assumption baked into the tour size `TourLength + 1`). The model does not explicitly generalise to more than one cross-delivery per truck.
-- The `AllDist` array is declared with a fixed size of `14×14`, but instances with larger `PSize` values appear to use the same array dimensions — data files should be checked to confirm this is consistent across all instances.
+- Each truck has `PSize+2` tour positions including its starting warehouse; the model does not explicitly impose a one-foreign-customer limit.
+- The `AllDist` array is fixed at 14×14. The model indexes it up to `TSize = 2*(PSize+1)`, so it requires `PSize <= 6`; the supplied instances use values 4–6.

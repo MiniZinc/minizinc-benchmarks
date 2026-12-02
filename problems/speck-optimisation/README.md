@@ -27,7 +27,7 @@ The core variables are:
 - `L[0..nr, 0..n-1]`: the left-word difference bits at each round
 - `R[0..nr, 0..n-1]`: the right-word difference bits at each round
 - `p[0..nr-1]`: a per-round cost for the modular addition step
-- `objective`: the total cost, defined as `sum(p)`
+- `objective`: the total cost, defined as `sum(p)` and restricted to `0..4*n`
 
 All state bits are Boolean, so the model works at the bit-difference level.
 
@@ -65,7 +65,7 @@ Beginner-friendly interpretation: each round's addition may introduce uncertaint
 
 The model solves a **minimization** problem:
 
-- minimize `objective = sum(p)`
+- minimize `objective = sum(p)`, subject to the declared upper bound `4*n`
 
 So it prefers differential trails with the smallest total round cost.
 

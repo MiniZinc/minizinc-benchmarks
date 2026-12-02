@@ -2,7 +2,7 @@
 
 ## Problem Description
 
-This model solves a **program synthesis** problem: given a target linear combination of input variables, find the _shortest possible program_ that computes it using only two operations:
+This model solves a **program synthesis** problem: given a target linear combination of input variables, find a shortest program that matches it on supplied examples using only two operations:
 
 - **Binary addition** (`a + b`)
 - **Unary negation** (`-a`)
@@ -50,11 +50,11 @@ The remaining `N - Np` operations are unary negations.
 - **All operations are placed on distinct lines** (`alldifferent` on `line_o`).
 - **Data-flow ordering**: every input to an operation must come from an earlier line (no cycles, no forward references).
 - **Correctness on examples**: for each test example, the program must produce the correct target value.
-- **Symmetry breaking**: addition operations (which are commutative and interchangeable with each other) are ordered to reduce equivalent solutions.
+- **Symmetry breaking**: addition and negation components are separately ordered, and addition operands are ordered to remove commutative symmetry.
 
 ## Objective
 
-Minimise `objective` — the line number of the final `return` statement. A smaller line number means fewer operations are used, so the model finds the **shortest correct program**.
+Minimise `objective` — the line number of the final `return` statement. A smaller line number means fewer operations are used, so the model finds a shortest program within its fixed operator inventory and bounded intermediate-value domains that matches the examples; this is not a proof of correctness on all inputs.
 
 ## Instance Details
 

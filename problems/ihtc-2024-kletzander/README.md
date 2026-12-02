@@ -81,7 +81,7 @@ Key challenges include:
 | `room[p]`             | Room assigned to patient `p`                                                                                         |
 | `ot[p]`               | Operating theatre assigned for patient `p`'s surgery                                                                 |
 | `admission_delay[p]`  | Number of days between the release day and actual admission day (0 if not selected)                                  |
-| `room_admission[r,p]` | Auxiliary variable recording the admission day of patient `p` in room `r`, used to enforce capacity via `cumulative` |
+| `room_admission[r,p]` | Auxiliary start time used in every room's `cumulative` constraint; linked to admission only for the selected room of a selected patient |
 
 ---
 
@@ -91,19 +91,16 @@ The constraints are numbered following the IHTC 2024 problem specification:
 
 1. **H1 – No Gender Mix**: Patients of different genders may not share a room during
    overlapping stays. This applies to both new patients and current occupants.
-2. **H2 – Room Compatibility**: Patients cannot be placed in rooms listed as
-   incompatible for them.
+2. **H2 – Room Compatibility**: The `room[p]` variable cannot take a listed incompatible room, including for unselected patients.
 3. **H3 – Surgeon Overtime**: The total surgery time performed by each surgeon on any
    given day must not exceed their daily limit.
 4. **H4 – OT Overtime**: The total surgery time scheduled in each operating theatre on
    any given day must not exceed its daily capacity.
 5. **H5 – Mandatory Patients**: Every patient marked as mandatory must be admitted
    (i.e., `selection[p]` must be `true`).
-6. **H6 – Admission Window**: Each patient must be admitted no later than their due day.
-   The `admission_delay` is the gap between their release day and actual admission day.
+6. **H6 – Admission Window**: Every patient's `admission` variable is at most its due day, including when unselected. For selected patients, the nonnegative `admission_delay` domain also enforces admission no earlier than release.
 7. **H7 – Room Capacity**: At any point during the planning horizon, the number of
-   patients in a room must not exceed its capacity. This is modelled using a
-   `cumulative` constraint over patient stay durations.
+   patients in a room are represented in a `cumulative` constraint, but the constraint contains every patient with demand 1 in every room, including unselected patients. Only a selected patient’s assigned room start is linked to its admission; all other auxiliary starts remain free. This can impose extra capacity restrictions.
 
 ---
 
@@ -131,8 +128,7 @@ This balances **throughput** (admitting more patients) against **timeliness**
   nurse scheduling, age group penalties, surgeon transfer penalties, or OT opening
   cost terms that appear in the full competition model.
 - The `room_admission` auxiliary array is used to pass patient stay information to
-  the `cumulative` global constraint for room capacity enforcement; its values are
-  only meaningful for selected patients.
+  the `cumulative` global constraint for room capacity enforcement; each patient appears in every room with unit demand; only the selected patient’s chosen-room entry is linked to its admission.
 
 ---
 

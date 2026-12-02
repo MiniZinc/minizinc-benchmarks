@@ -52,7 +52,7 @@ selection using constraint programming.
 | `applyDefDomUseConstraintForMatch`                               | Whether the dominance constraint should be enforced for each match                                      |
 | `nonCopyMatches`                                                 | Matches that are not simple data-copy instructions                                                      |
 | `sameLoc`, `inBlock`, `inBlockSucc`, `locDomain`, `funLocDomain` | Encoded side constraints from the target machine description                                            |
-| `Dominated`                                                      | Matches that are strictly worse than another match and can be excluded                                  |
+| `Dominated`                                                      | Set of matches computed by the model’s dominance predicate and excluded                                  |
 
 ## Decision Variables
 
@@ -71,17 +71,13 @@ selection using constraint programming.
   match.
 - **Placement**: A selected match must be placed in a valid block (not the null
   block). Matches with a fixed entry block must be placed there.
-- **Definition placement**: Data values defined by a match must be located in
-  the block where the match is placed, or within the blocks that match spans.
+- **Definition placement**: If a selected match has a nonempty spanned-block set, its defined data must be defined in that set; otherwise they must be defined in its placement block.
 - **Consumed blocks**: No match may be placed in a block that is consumed
   (absorbed) by another selected match.
 - **Dominance**: For most matches, a data value must be defined in a block that
   dominates (comes before in all execution paths) every block where the value
   is used.
-- **Block ordering**: The `succ` array must form a single circuit visiting every
-  block exactly once (enforced by the `circuit` global constraint). This
-  encodes a total linear order on blocks. The entry block of the function must
-  appear first.
+- **Block ordering**: The `succ` array forms a circuit over all blocks plus a null block. The null block points to the entry block, turning the circuit into a linear layout when read after null.
 - **Location constraints**: Various constraints from the target machine restrict
   which registers particular values may use, whether two values must share the
   same register, and where particular matches must be placed.

@@ -52,7 +52,7 @@ The goal is to build a network of roads that stays within budget and gives good 
 
 The model **minimizes**:
 
-- total pairwise shortest-path distance across the built network,
+- the sum of final `sp` values for all unordered pairs,
 - while respecting the budget.
 
 So the solver tries to spend the budget on roads that make travel between all node pairs as short as possible overall.
@@ -60,8 +60,8 @@ So the solver tries to spend the budget on roads that make travel between all no
 ## Notes on uncertainty / assumptions
 
 - This file is named `road_naive.mzn`; it appears to be a straightforward formulation emphasizing clarity over advanced optimization.
-- The model assumes data are consistent for an undirected graph (for example, matching symmetric entries where needed).
-- `M = 1000000` is a standard “big-M” penalty choice; if too small for a dataset, it could accidentally allow undesirable paths, and if too large, it can weaken propagation/performance.
+- Only the `x < y` entries of `distance` and `cost` are used for initialization and budget; chosen roads and `sp` are then made symmetric.
+- `M = 1000000` is both the missing-edge value and an upper bound on each `sp`. Disconnected pairs can retain this finite penalty; connectedness is not required. The recurrence only considers intermediates `z > x`, so its values are not established here as true all-pairs shortest paths for arbitrary input.
 - The exact real-world interpretation (cities, settlements, logistics hubs, etc.) is not specified in this file alone.
 
 ## Identifiable references

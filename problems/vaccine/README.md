@@ -3,7 +3,7 @@
 ## What problem is this model solving?
 This model designs how population groups are assigned to multiple candidate vaccines in a trial.
 
-Each group has attributes (age, gender, health status, exposure risk, and group size), and can be tested on one or more vaccines. The goal is to build a trial plan that is:
+Each group has attributes (age, gender, health status, exposure risk, and group size), and can be assigned zero or more vaccines. The goal is to build a trial plan that is:
 - feasible (respects capacity and policy limits),
 - balanced (across age, gender, and total participants), and
 - informative (collects strong information for each vaccine).
@@ -60,7 +60,7 @@ So it is a **max–min objective**: improve the *worst* information score among 
 ## About uncertainty / modeling assumptions
 This is a planning model under uncertainty in real-world outcomes. It does **not** simulate biological efficacy directly; instead it uses proxy information scores (`health_information × exposure_information`).
 
-An optional extension (`extension = true`) reduces incremental value when a vaccine already includes another group with the same `(health, exposure)` profile. This encodes diminishing returns from repeated similar profiles.
+With `extension = true`, a group contributes `1` for a vaccine if an earlier-indexed group assigned that vaccine has the same `(health, exposure)` profile; otherwise its contribution is the product of its two information weights. Whether `1` is a reduction depends on those weights. Participant totals use integer division, so group-size remainders are not counted.
 
 Because of these assumptions, solution quality depends strongly on how well the input weights and bounds reflect real trial goals.
 

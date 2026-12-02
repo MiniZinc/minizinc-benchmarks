@@ -12,10 +12,10 @@ This model searches for the **optimal differential characteristic** of the [PRES
 
 PRESENT operates on a 64-bit state divided into 16 nibbles (4-bit groups). Each round applies two layers:
 
-1. **Substitution layer (SBoxes):** Each of the 16 nibbles is passed through a 4-bit S-box (a small lookup table that introduces non-linearity).
-2. **Permutation layer:** The 64 bits are rearranged according to a fixed bit permutation, spreading differences across the state.
+1. **Permutation layer:** The 64 bits of `x[r]` are rearranged into `xp[r]`.
+2. **Substitution layer (SBoxes):** Each of the 16 nibbles of `xp[r]` passes through a 4-bit differential transition to produce `x[r+1]`.
 
-This model analyses `R` rounds of this structure.
+The model applies these layers in permutation-then-substitution order for `R` iterations; this indexing differs from the substitution-then-permutation description commonly used for PRESENT.
 
 ---
 
@@ -25,7 +25,7 @@ This model analyses `R` rounds of this structure.
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `R`         | Number of rounds (given as input data).                                                                                                                                                                                                                                                                                                                                                                           |
 | `x[r, b]`   | A binary variable (0 or 1) representing whether bit `b` is "active" (i.e., carries a non-zero difference) at the start of round `r`. There are `R+1` such states, from the input (`r=0`) to the output (`r=R`).                                                                                                                                                                                                   |
-| `xp[r, b]`  | A binary variable representing the state of bit `b` after the permutation in round `r`, but before the S-boxes of the next round. This is the intermediate state between the permutation and the next substitution layer.                                                                                                                                                                                         |
+| `xp[r, b]`  | A binary variable after the permutation of `x[r]` and before the S-boxes that produce `x[r+1]`.                                                                                                                                                                                         |
 | `prb[i]`    | The probability weight assigned to S-box `i` (across all rounds). Its value is drawn from the set `{0, 2, 3}`, representing: **0** = the S-box is inactive (difference passes through trivially, probability = 1); **2** = the S-box is active with probability $2^{-2}$; **3** = the S-box is active with probability $2^{-3}$. These are negative base-2 logarithms of the differential transition probability. |
 | `objective` | The total probability weight: the sum of all `prb[i]` values. This equals the total $-\log_2$ of the probability of the differential characteristic.                                                                                                                                                                                                                                                              |
 
@@ -43,7 +43,7 @@ The permutation array `P` encodes PRESENT's bit permutation: bit at position `j`
 
 ## Objective
 
-The model **minimises** the `objective`, which is the sum of all S-box probability weights across all rounds. A smaller value means a more probable differential characteristic, which corresponds to a potentially stronger attack on the cipher. Conversely, if even the best characteristic has a very high total weight (very low probability), the cipher is considered more resistant to differential attacks.
+The model **minimises** the `objective`, which is the sum of all S-box probability weights across all rounds and is explicitly restricted to `1..64`. A smaller value means a more probable differential characteristic, which corresponds to a potentially stronger attack on the cipher. Conversely, if even the best characteristic has a very high total weight (very low probability), the cipher is considered more resistant to differential attacks.
 
 The model also includes **Matsui-style boundary constraints**: S-boxes in the very first and last rounds are restricted to weights of 0 or 2 only (not 3). This is a pruning technique inspired by Matsui's algorithm for finding optimal linear/differential characteristics, which tightens the search by bounding partial characteristics.
 

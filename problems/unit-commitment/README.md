@@ -47,7 +47,7 @@ These variables are linked so that generation is only possible when committed, a
    - If ON, generation must stay between minimum and maximum output.
 
 2. **Load shedding bound**
-   - Shedding at each load/time cannot exceed that load’s demand.
+   - Shedding at each load/time cannot exceed that load’s demand or the maximum `gen_max` value across all generators and periods (the variable-domain upper bound).
 
 3. **Initial condition**
    - Commitment at time 1 is fixed to the given initial status.

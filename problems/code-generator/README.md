@@ -63,7 +63,7 @@ The input describes a single function to be compiled:
 The model has two optimisation modes, controlled by the Boolean parameter `optimize_cycles`:
 
 - **`optimize_cycles = true`** (the primary goal): minimise the **weighted execution time**, computed as the sum over all basic blocks of _(block frequency) × (issue cycle of the block's last operation)_. This directly reduces the expected runtime of the compiled function.
-- **`optimize_cycles = false`**: minimise total **resource consumption** (a proxy for spill cost / register pressure, used during a preprocessing phase).
+- **`optimize_cycles = false`**: minimise `sum(o in 0..MAXO)(res_con_of_op(1,o))`, the sum of consumption of resource index 1 for the selected instructions.
 
 ---
 
@@ -78,7 +78,7 @@ The model has two optimisation modes, controlled by the Boolean parameter `optim
 - **Resource constraints**: functional units have limited capacity; the `cumulative` constraint ensures no unit is overloaded in any cycle.
 - **Preassignments**: some operands are forced to specific registers (e.g., argument and return-value registers dictated by the calling convention).
 - **Callee-saved register spilling**: a callee-saved register is spilled (saved/restored around calls) if and only if some temporary's live range conflicts with it.
-- **Copy elimination**: an optional copy operation is eliminated (set inactive) when the source and destination temporaries can be assigned the same register.
+- **Copy elimination**: the model marks a constraint requiring each active copy's source and destination operands to use different registers. It does not assert that every copy with potentially equal registers must be inactive.
 
 ---
 

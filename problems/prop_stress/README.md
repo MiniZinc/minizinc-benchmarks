@@ -39,7 +39,7 @@ Both are declared as `var 0..k*n`.
 5. **Closing link back to `y[0]`**  
    `x[m] <= y[0] - 2`.
 
-Together, (3) + monotonicity imply `y[n] <= x[m]`, while (5) implies `x[m] <= y[0]-2`, so `y[n] <= y[0]-2`. Combined with the `y` constraints, this creates a contradiction for the intended benchmark settings, yielding no solution.
+Together, (3) + monotonicity imply `y[n] <= x[m]`, while (5) implies `x[m] <= y[0]-2`, so `y[n] <= y[0]-2`. The `i = n` upper-distance constraint gives `y[0] - y[n] <= 1`, contradicting `y[n] <= y[0] - 2` for `n >= 1`.
 
 ## Objective
 
@@ -51,7 +51,7 @@ So this is a pure feasibility/unsatisfiability test.
 
 ## Notes on uncertainty
 
-- The model comments state unsatisfiable behavior, but strict unsatisfiability still depends on the chosen parameter values (`k`, `n`, `m`) being valid benchmark settings.
+- The contradiction above assumes `n >= 1` and valid nonnegative index/domain parameters.
 - The exact benchmark provenance (paper/competition source) is not stated directly in the file.
 
 ## Possible references

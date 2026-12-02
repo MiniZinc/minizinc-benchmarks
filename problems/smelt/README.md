@@ -32,7 +32,7 @@ The most important variables are:
 - `line[j]`: production line assigned to recipe `j`.
 - `s[i]`, `e[i]`: start and end time of individual order `i`.
 - `l[i]`: line used by order `i`.
-- `followed[q]`: whether soft production rule `q` is respected.
+- `followed[q]`: whether soft production rule `q` is enabled. When true, the rule must hold; when false, the model does not require it to be violated.
 - `makespan`: finishing time of the whole schedule.
 - `violation`: number of production rules that are not followed.
 
@@ -53,7 +53,7 @@ The model enforces three main kinds of constraints:
 3. **Production rules**  
    Each rule compares two recipes and may require one to start or finish before/after another with delay `d`.
    There are four encoded rule types, covering bounds on start times or end times.
-   These rules are **soft**: the schedule may break them, but then `followed[q]` becomes false.
+   These rules are **soft**: the schedule may break them, but then `followed[q]` must be false. A false flag can also accompany a rule that happens to hold.
 
 The model also defines `makespan` as an upper bound on every recipe end time.
 
@@ -65,12 +65,7 @@ $$
 1000 \times \text{violation} + \text{makespan}
 $$
 
-So the solver strongly prefers:
-
-1. **fewer broken production rules**, and then
-2. **a shorter overall completion time**.
-
-Because the penalty weight is `1000`, rule violations are treated as much more important than small makespan improvements.
+The penalty counts false flags, and the model bounds makespan to `0..1000`. A reduction of one false flag is worth 1000 time units; at the extreme a full-range makespan change can tie it, so this is a weighted objective rather than a strict lexicographic objective.
 
 ## Interpretation notes and uncertainty
 

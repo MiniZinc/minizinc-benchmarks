@@ -52,7 +52,7 @@ This is a self-referential (fixed-point) constraint. It enforces:
 
 ### Symmetry breaking
 
-A rotational symmetry-breaking constraint (`rot_sqr_sym`) is applied to the board to reduce the search space. This eliminates solutions that are equivalent under 90°, 180°, and 270° rotations of the board.
+A symmetry constraint (`rot_sqr_sym`) compares the flattened board with transformations derived from four permutations. Despite the name, the fourth permutation is a reflection rather than a 270° rotation; pairwise comparisons also involve compositions of the listed permutations.
 
 > **Note for experts**: The symmetry-breaking predicate uses `var_perm_sym` and `var_perm_sym_pairwise`, which enforce lexicographic ordering between permuted views of the flattened board. This is a relatively advanced technique and may be worth verifying for correctness and tightness.
 

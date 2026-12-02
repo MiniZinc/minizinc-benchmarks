@@ -9,7 +9,7 @@ This model schedules the disassembly of an aircraft by deciding:
 - **When** each task should start, and
 - **Which workers** should be assigned to each task.
 
-The goal is to minimise a combined cost that strongly prioritises finishing all tasks as quickly as possible (minimising _makespan_), while also keeping the total labour cost low.
+The goal is to minimise a combined cost that combines the latest task start time with total labour cost.
 
 This model is inspired by a CP Optimizer model for Aircraft Disassembly Scheduling and the Multi-Skill Project Scheduling Problem (MSPSP) literature. See the references section below.
 
@@ -23,7 +23,7 @@ This model is inspired by a CP Optimizer model for Aircraft Disassembly Scheduli
 | `nResources`                                                            | Number of available workers                                      |
 | `nSkills`                                                               | Number of distinct skill types                                   |
 | `nPrecs`                                                                | Number of precedence relationships between tasks                 |
-| `maxt`                                                                  | Maximum allowed time horizon (latest possible finish time)       |
+| `maxt`                                                                  | Maximum task start time (task end times are not directly bounded by this parameter)       |
 | `dur[a]`                                                                | Duration of task `a`                                             |
 | `sreq[a,s]`                                                             | How many workers with skill `s` are needed for task `a`          |
 | `mastery[r,s]`                                                          | Whether worker `r` has mastered skill `s`                        |
@@ -45,7 +45,7 @@ This model is inspired by a CP Optimizer model for Aircraft Disassembly Scheduli
 | `start[a]`       | The start time of task `a`                                                                   |
 | `assign[a,r]`    | `true` if worker `r` is assigned to task `a`                                                 |
 | `contrib[a,r,s]` | `true` if worker `r` contributes skill `s` to task `a`                                       |
-| `overlap[u]`     | `true` if a pair of unrelated tasks (with no direct precedence between them) overlap in time |
+| `overlap[u]`     | auxiliary ordering/overlap indicator for an input pair of unrelated tasks; its meaning depends on the resource-capacity branch |
 
 ---
 
@@ -57,11 +57,11 @@ This model is inspired by a CP Optimizer model for Aircraft Disassembly Scheduli
 
 3. **Worker availability**: Some workers may be unavailable during certain time windows (e.g., due to shift patterns or other commitments). Tasks assigned to such workers must be scheduled outside those windows.
 
-4. **Location capacity**: Each physical location on the aircraft has a maximum number of workers that can work there at the same time. Tasks at the same location must not collectively exceed this limit.
+4. **Location capacity**: For each location `i`, the model applies `cumulative(start, dur, occupancy, loc_cap[i])` to **all** activities, without filtering them by `loc`. Thus every activity contributes to every location capacity constraint.
 
-5. **Mass balance**: As parts are removed from the aircraft, the left-right (or other axis) weight balance must remain within a safe range at all times. This ensures structural and safety requirements are met throughout the disassembly process. Tasks are ordered implicitly through a constraint on cumulative mass removal.
+5. **Mass balance**: At each relevant activity start, the model sums signed mass contributions from activities whose start times are no later, and bounds the sum by `±maxDiff`. Simultaneous starts are included together; the balance is computed from starts, not activity completion times.
 
-6. **Non-overlap for resource-conflicting tasks**: Two tasks that are unrelated by precedence but compete for the same scarce skill are forced to be sequenced rather than overlapping.
+6. **Non-overlap for resource-conflicting tasks**: For each supplied unrelated pair, the model forces an order if combined skill demand exceeds capacity; otherwise, it prevents overlap when both activities share an assigned useful resource.
 
 ---
 
@@ -69,9 +69,9 @@ This model is inspired by a CP Optimizer model for Aircraft Disassembly Scheduli
 
 The model minimises a **weighted combination**:
 
-$$\text{objective} = 100000 \times \text{makespan} + \sum_{a, r} \text{resource\_cost}[r] \times \text{dur}[a] \times \text{assign}[a, r]$$
+$$\text{objective} = 100000 \times \max_a(\text{start}[a]) + \sum_{a, r} \text{resource\_cost}[r] \times \text{dur}[a] \times \text{assign}[a, r]$$
 
-The large weight on makespan (100,000) means the primary goal is to **finish as early as possible**, while the labour cost term acts as a secondary tie-breaker to prefer cheaper worker assignments among equally fast schedules.
+The first term is the latest **start**, not the latest completion time. The objective is a weighted sum; the model does not establish that 100,000 is sufficient to give the first term strict lexicographic priority over all possible labour-cost differences.
 
 ---
 

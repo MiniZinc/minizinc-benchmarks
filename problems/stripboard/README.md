@@ -31,8 +31,8 @@ $$\text{objective} = \text{board\_w} \times \text{board\_h}$$
 
 1. **No overlap** – Component footprints and jumper wires occupy disjoint rectangles on the board (`diffn`).
 2. **Pin placement** – Each pin's absolute position is derived from its component's position and orientation.
-3. **Connectivity (same net)** – Pads belonging to the same net must be physically adjacent along a strip, forming a connected tree (DAG). Connectivity is maintained through shared row positions and a `disjunctive` scheduling constraint.
-4. **Isolation (different nets)** – Pads belonging to different nets must never be adjacent on the same strip (leaving room for a cut between them).
+3. **Connectivity (same net)** – Each non-root pad has a same-net parent on the same row, and parent links form directed acyclic paths; disjunctive intervals enforce non-overlapping physical connections. Link endpoints are treated as roots, so the model does not state the condition as direct adjacency of every pair of same-net pads. Connectivity is maintained through shared row positions and a `disjunctive` scheduling constraint.
+4. **Isolation (different nets)** – For each ordered-by-enum pair of pads with different `connection` values, the model requires `pad_xy[p] - pad_xy[q] != 1`. This is the exact encoded restriction; it does not explicitly forbid both signs of adjacency.
 5. **Jumper link nets** – The two endpoints of a jumper wire must belong to the same net; unused links are parked off-board.
 
 ## Notes and Uncertainty

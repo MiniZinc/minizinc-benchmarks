@@ -22,7 +22,7 @@ The model has a fixed maximum number of node slots (`n`). Each slot can become:
 - a **leaf node** (predict class true/false), or
 - **unused**.
 
-For each item, the model tracks whether that item is still “valid” at each node position (meaning it is still consistent with the tests so far). If an item reaches a leaf, the leaf prediction should match the item’s class; otherwise the item may be marked as misclassified.
+For each item, the model tracks whether that item is still “valid” at each node position (meaning it is still consistent with the tests so far). Validity resets after each leaf. Every valid leaf whose prediction differs from the item’s class forces that item to be marked misclassified, even if another valid leaf predicts it correctly.
 
 A coverage rule ensures every item is either:
 
@@ -33,7 +33,7 @@ A coverage rule ensures every item is either:
 
 ## Inputs
 
-- `n`: maximum number of node positions.
+- `n = 5`: fixed maximum number of node positions in this model; it is not an input parameter.
 - `FEATURE`: enum of all features.
 - `class`: one distinguished feature in `FEATURE` used as the ground-truth label.
 - `I`: number of items.
@@ -52,7 +52,7 @@ A coverage rule ensures every item is either:
   - at test nodes, this is the required feature value,
   - at leaf nodes, this is the predicted class value.
 - `valid[j,i]`: item `i` is still valid at node `j`.
-- `m[i]`: item `i` is allowed to be misclassified.
+- `m[i]`: item `i` is marked as misclassified; it must be true if any valid leaf predicts the wrong class or no valid leaf covers the item.
 
 Auxiliary:
 

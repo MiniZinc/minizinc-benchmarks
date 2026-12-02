@@ -6,7 +6,7 @@ A **de Bruijn sequence** for an alphabet of size `base` and word length `n` is a
 
 The total length of the sequence is `m = base^n`, which is also the number of distinct n-length words over the alphabet.
 
-This model finds a valid de Bruijn sequence (or verifies that one exists) for given values of `base` and `n`. It also supports generalised (non-classical) variants where `m` is not necessarily equal to `base^n`, though the data files provided use the classical case.
+This model finds a valid de Bruijn sequence (or verifies that one exists) for given values of `base` and `n`. The current model fixes `m` to `ceil(base^n)`, so it encodes the classical-length case; the source comments mention arbitrary variants but do not expose `m` as an input.
 
 ## Parameters
 

@@ -23,15 +23,15 @@ This is a real-world industrial optimisation problem that has appeared in the Mi
 
 `pfc[c]` — the **position** assigned to cavity `c` in the processing sequence. This is a permutation: every cavity gets a distinct position from `1` to `k`.
 
-A redundant auxiliary array `cfp` (the inverse mapping from positions back to cavities) is also declared; it is kept consistent by an `inverse` constraint in spirit, though here it is marked as a `redundant_constraint` for solver performance.
+An auxiliary array `cfp` is declared and constrained to be all different, but the model does not link it to `pfc`; despite a source comment, no inverse constraint is present.
 
 ## Objective
 
-The objective is a **lexicographic minimisation** encoded as a single weighted integer:
+The objective is the following weighted sum:
 
 $$\text{objective} = S \cdot k^3 + M \cdot k^2 + L \cdot k + N$$
 
-Because `k^3 >> k^2 >> k >> 1` (for realistic values of `k`), minimising this scalar is equivalent to minimising the four components in strict priority order:
+The coefficients express the following intended priorities, but the model does not bound the number of soft constraints to ensure that lower-order terms cannot outweigh higher-order terms. Strict lexicographic equivalence is therefore not guaranteed for arbitrary input:
 
 | Component | Priority      | Meaning                                                                                               |
 | --------- | ------------- | ----------------------------------------------------------------------------------------------------- |

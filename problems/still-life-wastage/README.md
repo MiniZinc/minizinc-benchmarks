@@ -18,7 +18,7 @@ A _still life_ is a pattern that does not change at all — every live cell has 
 | `x[i,j]`         | `var 0..1`   | Whether cell $(i,j)$ is alive (1) or dead (0). The grid is $(n+2) \times (n+2)$ with a fixed border of dead cells.       |
 | `w[i,j]`         | `var 0..2`   | _Wastage_ at cell $(i,j)$ — an auxiliary measure of how far the cell sits from the stability boundary (explained below). |
 | `wastage_sum[i]` | `var int`    | Running cumulative sum of all wastage values up to and including row $i$, used to build the objective incrementally.     |
-| `OBJECTIVE`      | `var 0..n*n` | The total number of live cells; this is the value being maximised.                                                       |
+| `OBJECTIVE`      | `var 0..n*n` | An integer constrained by the total-wastage equation and maximised; it is not explicitly equated to the live-cell count.                                                       |
 
 ## Constraints
 
@@ -28,11 +28,11 @@ A _still life_ is a pattern that does not change at all — every live cell has 
 
 **Edge density:** Additional constraints restrict how many live cells can appear in any three consecutive positions along the first and last rows/columns, preventing unstable edge patterns.
 
-**Wastage–objective link:** Total wastage and the number of live cells are related by an algebraic identity derived from counting arguments:
+**Wastage–objective link:** The model constrains `OBJECTIVE` and total wastage by:
 
 $$4 \times \text{OBJECTIVE} = 2n^2 + 4n - \text{wastage\_sum}[n+1]$$
 
-Maximising live cells is therefore equivalent to minimising total wastage.
+Maximising `OBJECTIVE` minimizes total wastage under this equality. The direct equality to live-cell count is commented out; the local wastage constraints provide lower bounds on `w`, rather than fixing every value exactly.
 
 **Redundant cuts:** The model includes dominance constraints of the form $\text{wastage\_sum}[n+1] \geq \text{wastage\_sum}[i] + f(n,i)$, derived from results in Chu et al. (2012), which tighten the lower bound on remaining wastage and speed up search.
 
@@ -42,7 +42,7 @@ Rather than reasoning directly about which cells are alive, this formulation int
 
 ## Objective
 
-**Maximise** `OBJECTIVE` — the number of live cells in the $n \times n$ interior.
+**Maximise** `OBJECTIVE` as defined by the wastage equation. The model does not explicitly equate it to the number of live interior cells.
 
 ## Parameters
 

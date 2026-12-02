@@ -10,7 +10,7 @@ This model combines **two tasks** into one optimization problem:
    - The matching is bijective over selected nodes (via `alldifferent`).
 
 2. **Tree extraction in a graph**
-   - The model selects a set of nodes and edges that form a connected, acyclic structure (a tree).
+   - The model selects nodes and edges subject to a parent-based encoding intended to form a tree. The written constraints do not rule out all disconnected cycles (see below).
    - All matched nodes must appear in that tree.
    - Additional connector nodes can be activated to connect matched nodes.
 
@@ -50,8 +50,8 @@ The final solution balances matching quality and tree cost.
 
 - **Tree shape (`treep`)**
   - If an edge is selected, both its endpoints are selected.
-  - Selected nodes have parent relationships that enforce connectivity.
-  - Acyclicity is enforced (no parent-child 2-cycles).
+  - Selected non-root nodes have selected adjacent parents; the root is selected and is its own parent.
+  - Parent-child 2-cycles are forbidden, but longer parent cycles are not explicitly excluded. A disconnected cycle can satisfy the selected-edge count together with the root component, so connectivity is not guaranteed by these constraints alone.
   - Redundant count constraint: number of selected edges = selected nodes − 1.
 
 - **Matching validity**

@@ -22,7 +22,7 @@ This is an **optimisation** problem from Software-Defined Networking (SDN) resea
 | `domain_constraints` | Per-domain limits on how many VNFs of each type may be used |
 | `proximity_to_source/destination` | Flags requiring certain VNFs to be placed in the source or target domain |
 
-Instance files are named `dXXnYYY.dzn`, where a higher `XX` indicates greater difficulty and, for equal `XX`, a higher `YYY` also indicates a harder instance.
+Instance files are stored as JSON in `data/`. The model does not define an ordering of instance difficulty by filename.
 
 ## Decision Variables
 
@@ -37,12 +37,12 @@ Instance files are named `dXXnYYY.dzn`, where a higher `XX` indicates greater di
 
 ## Key Constraints
 
-- **Type matching**: each position in the VNF chain must be assigned to a node whose type matches the required service (DPI, NAT, VPN, WAN accelerator, shaper, etc.).
+- **Type matching**: each position after the first must be assigned to a node whose type matches the required service (DPI, NAT, VPN, WAN accelerator, shaper, etc.).
 - **Endpoint anchoring**: the chain starts and ends at designated `ENDPOINT` nodes in the source and target domains.
-- **Domain reachability**: selected domains must form a valid, acyclic path from source to target — each intermediate domain has exactly one incoming inter-domain link; loops are forbidden.
+- **Domain reachability**: the model constrains reachability via `domain_path`, forbids reverse gateway-link pairs, requires incoming inter-domain gateway links for selected domains other than the start, and disallows two incoming links from different domains. It does not explicitly enforce a single acyclic path; `domain_path` entries below the diagonal are not defined by the propagation constraint.
 - **Domain-level quotas**: `domain_constraints` limits how many VNFs of a given type may be deployed within each domain.
 - **Proximity**: certain VNFs may be required to be placed in the source or destination domain.
-- **Consistency**: `selected_nodes`, `selected_domain`, and `link_selection` are kept mutually consistent.
+- **Consistency**: a selected link implies selection of its endpoint nodes and domains; the converse is not generally enforced.
 
 ## Objective
 
@@ -54,7 +54,7 @@ Lower cost means the SFC is deployed along cheaper (e.g., shorter or less conges
 
 ## Notes on Uncertainty
 
-The model is parameterised; the actual network topology, VNF placements, service chain specification, and domain constraints all come from the data file. Instance difficulty is encoded in the filename (`dXX` prefix), but the exact mapping to structural properties (number of domains, chain length, density of constraints) is not documented within the model itself.
+The model is parameterised; the actual network topology, VNF placements, service chain specification, and domain constraints all come from the data file. The relationship between filename components and instance difficulty is not specified in the model.
 
 ## Reference
 

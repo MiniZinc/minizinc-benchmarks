@@ -12,7 +12,7 @@ This problem has important applications in:
 
 The edit distance used in this model is the **insertion/deletion (indel) distance**: the minimum number of single-character insertions and deletions required to transform one string into another. Unlike standard Levenshtein distance, substitutions are not allowed as a single atomic operation; a substitution must be performed as a deletion followed by an insertion.
 
-Strings of varying length are represented within fixed-size arrays by padding shorter strings with a special null character (encoded as `0`). The model handles these padding characters correctly when computing distances.
+Strings of varying length are represented within fixed-size arrays by padding shorter strings with a special null character (encoded as `0`). The model uses zero-skipping recurrence branches, but its boundary conditions count all array positions and zeros are not required to be a trailing suffix. The resulting score is therefore not guaranteed to equal ordinary indel distance on unpadded strings.
 
 ## Parameters
 
@@ -23,13 +23,13 @@ Strings of varying length are represented within fixed-size arrays by padding sh
 | `max_char`           | The size of the alphabet; characters are encoded as integers `1..max_char`, with `0` representing a padding/null character                                                   |
 | `max_length_median`  | The maximum permitted length of the median string                                                                                                                            |
 | `strings`            | A 2D array of integers encoding the input strings; `strings[i, j]` is the `j`-th character of the `i`-th string, with `0` used for padding beyond the string's actual length |
-| `str_length`         | The actual (unpadded) length of each input string                                                                                                                            |
+| `str_length`         | The actual (unpadded) length of each input string; this input is not used by the model                                                                                                                            |
 
 ## Variables
 
 | Variable       | Description                                                                                                                                                                                                                                               |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `median`       | An array of decision variables representing the characters of the median string. Each element takes a value in `0..max_char`, where `0` means the position is unused (padding). The model ensures positions beyond `max_length_median` are forced to `0`. |
+| `median`       | An array of decision variables representing the characters of the median string. Each element takes a value in `0..max_char`, where `0` means the position is unused (padding). Positions beyond `max_length_median` are forced to `0`, but zeros are also allowed before that point. |
 | `distances[i]` | The edit distance between the `i`-th input string and the median string candidate                                                                                                                                                                         |
 | `objective`    | The total sum of edit distances from the median string to all input strings                                                                                                                                                                               |
 
@@ -41,14 +41,14 @@ $$\text{minimise} \sum_{i=1}^{\text{num\_strings}} \text{distances}[i]$$
 
 ## Key Constraint: Edit Distance via Dynamic Programming
 
-The `lcs_global` predicate encodes a standard dynamic-programming recurrence for computing the indel edit distance between two strings. A triangular table `T[i,j]` is used where `T[i,j]` represents the minimum edit distance between the first `i` characters of one string and the first `j` characters of the other. The boundary conditions initialise the first row and column to their respective indices, and the recurrence propagates as follows:
+The `lcs_global` predicate uses a dynamic-programming recurrence resembling indel edit distance, with special zero-skipping cases. A triangular table `T[i,j]` is used where `T[i,j]` represents the minimum edit distance between the first `i` characters of one string and the first `j` characters of the other. The boundary conditions initialise the first row and column to their respective indices, and the recurrence propagates as follows:
 
 - If characters match (`S1[i] = S2[j]`): no cost is incurred (`T[i,j] = T[i-1,j-1]`).
 - If the first string has a padding character at position `i` (`S1[i] = 0`): the position is skipped (`T[i,j] = T[i-1,j]`).
 - If the second string has a padding character at position `j` (`S2[j] = 0`): the position is skipped (`T[i,j] = T[i,j-1]`).
 - Otherwise: the best of an insertion or deletion is taken (`T[i,j] = min(T[i-1,j]+1, T[i,j-1]+1)`).
 
-> **Note:** The predicate is named `lcs_global`, which may suggest a relationship to Longest Common Subsequence (LCS). The indel edit distance between two strings is indeed equal to `|S1| + |S2| − 2 × LCS(S1, S2)`, so the two formulations are mathematically equivalent. A reviewer familiar with the original source of this model may be able to clarify the naming choice.
+> **Note:** The predicate is named `lcs_global`, which may suggest a relationship to Longest Common Subsequence (LCS). The indel edit distance between two strings is indeed equal to `|S1| + |S2| − 2 × LCS(S1, S2)`, so the two formulations are mathematically equivalent for ordinary unpadded strings, but the boundary and zero handling here need separate verification. A reviewer familiar with the original source of this model may be able to clarify the naming choice.
 
 ## References
 

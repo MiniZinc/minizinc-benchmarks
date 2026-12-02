@@ -22,7 +22,7 @@ The model uses four main variable groups.
 - `area[r,c]`: identifies **which region** owns cell `(r,c)`.
 - `size[a]`: the number of cells in region `a`.
 - `what[r,c]`: the final number written in cell `(r,c)`.
-- `when[r,c]`: an auxiliary step number showing **how far a cell is from the starting cell of its region**.
+- `when[r,c]`: an auxiliary growth step: each non-root cell has a same-region neighbour with a label one smaller.
 
 The `when` variable is not part of the puzzle itself. It is a helper used to describe each region as growing outward from a single root cell.
 
@@ -60,14 +60,14 @@ This model has **no optimisation objective**. It is a **satisfaction problem**:
 The model prints three arrays:
 
 - `what`: the completed grid of numbers,
-- `when`: the auxiliary distance-from-root labels,
+- `when`: the auxiliary growth-step labels,
 - `area`: the region identifier of each cell.
 
 For a puzzle user, `what` is the main solution. The other two arrays help explain how the solver organized the regions.
 
 ## Notes
 
-- The model assumes clue values are in the range `1..9`, so it is aimed at standard small-number Fillomino instances.
+- Both clue values and final region sizes are limited to 1–9. The growth labels witness paths to a root, but are not constrained to be shortest-path distances.
 - I could confirm the puzzle rules from standard Fillomino sources, but I could not verify the original publication or paper for this **specific MiniZinc encoding** from the model file alone.
 
 ## References

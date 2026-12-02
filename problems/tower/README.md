@@ -1,6 +1,6 @@
 # Tower Assignment and Power Planning (MiniZinc)
 
-This model describes a **mobile network planning** problem: decide which tower each handset connects to, and how much transmission power each tower uses, so that users get acceptable signal while tower capacities are respected.
+This model describes a **mobile network planning** problem: decide which tower each handset connects to, and how much transmission power each tower uses, so that users meet the modeled signal threshold and as many as possible connect to towers that are not overloaded. Capacity overload is penalized in the objective, not forbidden.
 
 ## Problem in plain language
 
@@ -14,7 +14,7 @@ You are given:
 
 The model chooses:
 
-- Which tower each handset should connect to.
+- Each handset connects to a tower attaining the maximum modeled signal strength; this is derived from the chosen powers.
 - A power level for each tower.
 
 The goal is to make as many handset connections “good” as possible, where a connection is considered good when its chosen tower is not overloaded.
@@ -22,7 +22,7 @@ The goal is to make as many handset connections “good” as possible, where a 
 ## Key decision variables
 
 - `power[t]`: transmission power level of tower `t` (bounded integer level).
-- `tower[h]`: tower selected for handset `h`.
+- `tower[h]`: a tower attaining the maximum modeled signal for handset `h`, derived using `arg_max`.
 - `overloaded[t]`: true if assigned handset demand at tower `t` exceeds `capacity[t]`.
 - `connection_quality[h]`: 1 if handset `h` is connected to a non-overloaded tower, else 0.
 
@@ -34,7 +34,7 @@ Signal loss is distance-based: attenuation is proportional to $1 / d^2$ (inverse
 - `signal_strength(t,h)` multiplies effective power at tower `t` by attenuation for handset `h`.
 - For each tower/handset pair, a helper function computes the **minimum power level** needed to meet the minimum signal threshold.
 
-Then each handset must be assigned to a tower whose selected power is high enough for that handset.
+Each handset is assigned to a maximum-signal tower and its power must reach the pair-specific threshold, which is computed from unrounded attenuation. Signal-strength comparisons use rounded attenuation.
 
 ## Constraints (high level)
 

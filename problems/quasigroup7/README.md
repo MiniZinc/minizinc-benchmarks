@@ -39,7 +39,7 @@ Interpretation: `quasiGroup[r,c]` is the table entry at row `r`, column `c`.
    - Every column has all different values.
 3. **Fixed diagonal**
    - `quasiGroup[i,i] = i` for all `i`.
-   - This normalizes the table and reduces symmetry.
+   - This imposes idempotence (`i * i = i`); it is an extra property, not merely a relabelling of every quasigroup.
 4. **Axiom 7 condition**
    - `quasiGroup[i, quasiGroup[j,i]] = quasiGroup[quasiGroup[j,i], j]` for all `i, j`.
 5. **Additional implied/helper inequality**

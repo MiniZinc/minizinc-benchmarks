@@ -72,14 +72,14 @@ The instances are based on real-life data, slightly scaled down to be tractable 
 - **Program compatibility**: A mould can only be used in a job that runs the program it is designed for.
 - **Colour compatibility**: Certain pairs of colours cannot appear together in the same job.
 - **Timing**: Job end times are computed from cycle times and setup times, accounting for whether adjacent jobs use the same program or different programs.
-- **Demand timing**: Each demand is assigned to the earliest job after which its cumulative production first reaches the required total.
+- **Demand timing**: Each demand is assigned to the earliest job after which cumulative production reaches the total quantity for demands of the same mould and colour whose due dates are no later than that demand.
 
 ---
 
 ## Objective
 
-Minimise the weighted sum:
+Minimize the unweighted sum:
 
 $$\text{makespan} + \text{tardiness} + \text{waste}$$
 
-All three components are measured in compatible units and summed directly. A good solution finishes all work quickly, delivers orders on time, and avoids unnecessary overproduction.
+All three components are summed directly; the model does not normalize or establish compatible units. The input `reference_makespan`, `reference_waste` and `reference_tardiness` values are declared but unused. A good solution finishes all work quickly, delivers orders on time, and avoids unnecessary overproduction.

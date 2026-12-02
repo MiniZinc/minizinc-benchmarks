@@ -4,7 +4,7 @@
 
 The **Ethereum Virtual Machine (EVM)** is a stack-based virtual machine that executes smart contract code on the Ethereum blockchain. Programs for the EVM consist of sequences of low-level instructions (opcodes) that manipulate a stack of data values.
 
-This model tackles the **EVM super-compilation** (or superoptimization) problem: given a starting stack configuration and a required ending stack configuration, find the **shortest possible sequence of EVM instructions** that transforms the stack from start to end. The term "super-compilation" refers to finding _globally_ optimal code, rather than just applying local rewrite rules.
+This model tackles the **EVM super-compilation** (or superoptimization) problem: given a starting stack configuration and a required ending stack configuration, find a shortest sequence among those allowed by the supplied symbolic operations, occurrence bounds and model constraints that transforms the stack from start to end. The term "super-compilation" refers to finding _globally_ optimal code, rather than just applying local rewrite rules.
 
 This kind of optimization is practically valuable for Ethereum smart contracts, where shorter and cheaper bytecode directly reduces the gas fees users pay for on-chain execution.
 
@@ -68,13 +68,13 @@ The model enforces:
 6. **Precedence** — memory load/store instructions must appear in the correct relative order.
 7. **Bounds on instruction counts** — upper and lower bounds on how many times each opcode can appear, derived from data dependencies.
 8. **Null propagation** — empty stack slots follow structural rules across steps.
-9. **Dominance / shrinking** — in certain situations, it can be proven that an instruction's arguments should be computed immediately before it; these symmetry-breaking constraints reduce the search space without affecting optimality.
+9. **Dominance / shrinking** — the model enables several shrinking and immediately-pop rules intended to remove dominated programs. Their soundness for arbitrary instances is not established here.
 
 ---
 
 ## Objective
 
-**Minimize `length`** — find the shortest sequence of EVM instructions (fewest non-NOP steps) that correctly transforms the starting stack into the ending stack.
+**Minimize `length`** — find a shortest permitted sequence by non-NOP step count. This optimizes the encoded symbolic operation set under the additional bounds and dominance rules; it does not establish global optimality over all EVM programs.
 
 Alternative objectives (`totalgas`, `totalsize`) are computed and available in the output, representing the total gas cost and total bytecode size of the solution respectively, but the primary optimisation target is instruction count.
 

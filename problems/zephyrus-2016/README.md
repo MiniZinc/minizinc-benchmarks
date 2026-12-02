@@ -31,7 +31,7 @@ locations.
 |------|-------------|
 | `comps` | Set of component types |
 | `ports` | Set of port types (dependency edges) |
-| `multi_provide_ports` | Subset of ports that use multi-provide semantics |
+| `multi_provide_ports` | Set of multi-provide port identifiers; `multi_provides` maps each to supported ports |
 | `locations` | Set of candidate cloud locations |
 | `resources` | Set of resource types (e.g. CPU, RAM) |
 | `requirement_port_nums` | How many bindings each component requires per port |
@@ -70,16 +70,12 @@ $$\text{objective} = \sum_{l \in \text{locations}} \text{used\_locations}[l] \ti
   binding to itself beyond what is numerically feasible.
 - **Resource capacity**: the aggregate resource consumption of all components placed at a
   location must not exceed that location's resources.
-- **Symmetry breaking**: when two locations have identical resource profiles, a
-  lexicographic ordering on component assignments is enforced to reduce symmetric
-  solutions.
+- **Symmetry breaking**: when two locations have identical resource profiles, component assignments are ordered lexicographically in cost-preferred order, with corresponding used-location implications.
 
 ## Notes and Uncertainty
 
 - The model encodes the **Zephyrus** cloud configurator problem, originally developed at
-  INRIA/University of Bologna. Some data files may include hard-wired instance-specific
-  constraints (see the bottom of the model file) that reflect a particular benchmark
-  scenario rather than the general problem.
+  INRIA/University of Bologna. The model requires at least one instance of component type 1 or 2, and at most one instance of each of types 3 and 4 per location. These are hard-coded benchmark-specific constraints.
 - The parameter `provide_port_nums = -1` encodes **infinite capacity** providers; the
   model handles this case separately from bounded providers.
 - The constant `MAX_INT = 4096` acts as a practical upper bound on instance counts and

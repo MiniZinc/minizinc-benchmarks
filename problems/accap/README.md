@@ -5,10 +5,10 @@
 An airport has a shared pool of check-in counters that any airline may use throughout the day. Each flight operated by an airline requires a block of consecutive counters to be open for a fixed period of time before departure. The goal is to assign counter blocks to flights in a way that:
 
 1. **No two flights use the same counter at the same time** — each counter can only serve one flight at any given moment.
-2. **The peak number of counters used is kept as small as possible** — minimising the highest counter ID occupied at any point in the day.
+2. **The highest counter ID used is kept as small as possible** — this bounds the range of counters needed over the day, not the number used simultaneously.
 3. **Flights belonging to the same airline are grouped close together** — passengers of the same airline should not have to walk large distances between adjacent counters.
 
-This is a bi-objective optimisation problem. The two objectives (peak counter use and intra-airline spread) are combined into a single weighted sum that is minimised.
+This is a bi-objective optimisation problem. The two objectives (highest counter ID and intra-airline span) are combined into a single weighted sum that is minimised.
 
 ## Visualising the Problem
 
@@ -18,7 +18,7 @@ The problem can be thought of as packing rectangles into a 2D grid where:
 - The **vertical axis** represents counter IDs.
 - Each flight is a rectangle whose **width** is the check-in duration and whose **height** is the number of consecutive counters required.
 
-Rectangles must not overlap, and the objective is to pack them as low as possible (minimising peak counter use) while keeping same-airline rectangles close together.
+Rectangles must not overlap, and the objective is to pack them as low as possible (minimising the highest counter ID) while keeping same-airline rectangles close together.
 
 ## Parameters
 
@@ -37,14 +37,14 @@ Rectangles must not overlap, and the objective is to pack them as low as possibl
 | Variable   | Description                                                                                                                                                     |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `yCoor[f]` | The ID of the lowest-numbered counter allocated to flight `f` (the counter block occupies counter IDs `yCoor[f]` through `yCoor[f] + cNum[f] - 1`)              |
-| `D`        | The maximum counter ID used across all flights — represents the peak width of counter usage throughout the day                                                  |
-| `S[a]`     | A measure of how spread out airline `a`'s check-in counters are — computed as the maximum positional gap between any two of the airline's flight counter blocks |
+| `D`        | An upper bound on the counter IDs used across all flights — bounds the counter IDs used throughout the day                                                  |
+| `S[a]`     | A measure of how spread out airline `a`'s check-in counters are — bounds, for each ordered pair of distinct flights, the highest counter of the first block minus the lowest counter of the second |
 
 ## Constraints
 
 - **Non-overlapping** (`diffn`): The counter blocks assigned to different flights must not overlap in both the time and counter dimensions simultaneously. This is enforced using the `diffn` global constraint, which treats each check-in as a rectangle and ensures no two rectangles intersect.
 - **Capacity**: All counters used by any flight must lie within the range `1..D`, i.e., `yCoor[f] + cNum[f] - 1 ≤ D` for every flight `f`.
-- **Distance (clustering)**: For each pair of flights `f` and `g` belonging to the same airline, the positional gap between their counter blocks is bounded by `S[a]`.
+- **Distance (clustering)**: For each pair of flights `f` and `g` belonging to the same airline, the highest counter ID of one block minus the lowest counter ID of the other is bounded by `S[a]`; both directions are included. For an airline with fewer than two flights, there is no pairwise bound on `S[a]`; minimization makes it zero in an optimal solution.
 
 ## Objective
 
@@ -56,8 +56,8 @@ objective = D + sum(S[a] for all airlines a)
 
 This balances two goals:
 
-- **D**: reducing peak counter usage (operational efficiency for the airport).
-- **sum(S)**: reducing the spread of same-airline flights across the counter hall (passenger convenience for airlines).
+- **D**: reducing the highest counter ID used.
+- **sum(S)**: reducing the model's pairwise span bound for same-airline flights (passenger convenience for airlines).
 
 ## Instances
 

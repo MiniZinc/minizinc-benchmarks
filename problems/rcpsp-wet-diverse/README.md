@@ -27,7 +27,7 @@ So this is a **bi-objective** variant of RCPSP called **RCPSP/WET** (Weighted Ea
   - desired start time,
   - earliness cost per time unit,
   - tardiness cost per time unit.
-- `t_max`: planning horizon.
+- `t_max`: defines allowed start times `0..t_max-1`; task completion is not separately bounded by `t_max`.
 
 Diversity-related inputs:
 
@@ -59,8 +59,8 @@ For each generated solution:
 
 Across multiple solutions:
 
-- Two solutions are fixed as extreme points (`(emin,tmax)` and `(emax,tmin)`).
-- No solution may be dominated by another generated solution.
+- The first two solutions are fixed to input-provided extreme points (so the model requires at least two solutions) (`(emin,tmax)` and `(emax,tmin)`).
+- No solution may be dominated by another generated solution; this does not prove global Pareto optimality against schedules outside the generated set.
 - The model maximizes how much of the `(earliness, tardiness)` grid is dominated by the set, yielding a **diverse Pareto approximation**.
 
 ---

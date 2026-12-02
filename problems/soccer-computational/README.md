@@ -18,12 +18,7 @@ The main input data are:
 - `games[g,1]`, `games[g,2]`: the two teams involved in remaining game `g`
 - `positionConstraints`: ranking requirements that some teams must satisfy
 
-The exact encoding of `positionConstraints` is not documented inside the model, but from the constraints it appears to represent statements such as:
-
-- team `t` finishes exactly in position `p`
-- team `t` finishes above / at least / below / at most some position `p`
-
-That interpretation is inferred from the arithmetic conditions in the model, so there is a small amount of uncertainty here.
+Each row of `positionConstraints` is `(team, code, position)`. Codes 1, 2, 3 and 4 enforce `=`, `>`, `>=` and `<` respectively; any other code enforces `<=`. The model also imposes corresponding point-count inequalities.
 
 ## Decision variables
 

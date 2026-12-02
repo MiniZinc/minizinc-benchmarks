@@ -13,7 +13,7 @@ In short: find a set of depot-start/depot-end tours that serve all customers at 
 ## Inputs (data parameters)
 - `N`: number of non-depot nodes (customers in the constraints as written).
 - `Capacity`: capacity of each vehicle.
-- `K = N`: maximum number of vehicles (default is very loose; data may override).
+- `K = N`: maximum number of vehicles, defined in the model.
 - `Demand[1..N]`: demand per customer.
 - `Distance[1..N+1, 1..N+1]`: distance/cost matrix.
 
@@ -39,7 +39,7 @@ The model uses internal node indices `0..N` for routing arcs, where node `0` is 
 
 4. **Subtour elimination + capacity progression (MTZ form)**  
    `u[i] - u[j] + Capacity * x[i,j] <= Capacity - Demand[j]` and `Demand[i] <= u[i]`.  
-   This ties route connectivity to load variables so disconnected customer-only cycles are prevented and capacity feasibility is enforced along routes.
+   For strictly positive demands, load increases around selected customer arcs and prevents customer-only cycles. With zero demands, zero-demand cycles or self-loops can satisfy these inequalities; depot self-loops are not forbidden either.
 
 ## Objective
 The model **minimizes total distance**:
@@ -57,7 +57,7 @@ The output prints:
 
 ## Uncertainty / modeling notes
 - The comment says “Node 0 corresponds to the depot,” but `Demand` is defined on `1..N`. This is consistent with “customers are `1..N`, depot is `0`,” though data files should confirm interpretation.
-- `K` defaults to `N`, so unless overridden, the vehicle limit is weak.
+- `K` is defined as `N`, so the vehicle limit is weak.
 - The model does not explicitly forbid self-loops (`x[i,i]`), so feasibility typically relies on distance data/other constraints making them unattractive or impossible.
 - This README explains model intent from `vrp.mzn` only; exact benchmark semantics depend on the accompanying data files.
 

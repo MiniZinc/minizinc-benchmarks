@@ -16,10 +16,10 @@ and with the added twist that some people can directly swap seats with each othe
 | Parameter  | Description                                                                                                          |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- |
 | `S`        | Total number of seats                                                                                                |
-| `P`        | Number of people to be seated (P < S, so at least one seat is always empty)                                          |
+| `P`        | Number of people to be seated (the formula for `MAX_STEP` requires `S - P + 1` to be nonzero; an empty seat is not explicitly required)                                          |
 | `Start`    | Initial occupant of each seat (0 = empty)                                                                            |
 | `Goal`     | Target occupant of each seat (0 = empty)                                                                             |
-| `Can_swap` | Boolean flag per person: whether that person may directly swap seats with a neighbour (e.g. they have light luggage) |
+| `Can_swap` | Boolean flag per person: whether that person may directly swap seats with another person (e.g. they have light luggage) |
 
 ## Decision Variables
 
@@ -27,7 +27,7 @@ and with the added twist that some people can directly swap seats with each othe
 | -------------- | -------------------------------------------------------- |
 | `seat[i, s]`   | Who sits in seat `s` at step `i` (0 = empty)             |
 | `person[i, p]` | Which seat person `p` occupies at step `i`               |
-| `step`         | The actual number of steps required to reach the goal    |
+| `step`         | An index after which all states must equal the goal    |
 | `cost`         | Total number of individual person moves across all steps |
 | `objective`    | Combined optimisation target (see Objective below)       |
 
@@ -39,8 +39,7 @@ which keeps the search space tractable.
 At each step, a person may move only if one of the following holds:
 
 1. **Move to an empty seat** — the destination seat is currently unoccupied.
-2. **Direct swap** — the person has `Can_swap = true` and swaps places with whoever currently
-   occupies their destination seat.
+2. **Direct swap** — the destination is occupied and the two people exchange seats. Since the move constraint applies to both moving people, both must have `Can_swap = true`. Seats need not be adjacent.
 
 Everyone not involved in a move stays in their current seat.
 
@@ -62,7 +61,7 @@ the total number of person movements within those rounds.
 - `seat` and `person` arrays are kept mutually consistent at every step.
 - Each person appears at most once per step (`alldifferent_except_0` on seats;
   `alldifferent` on person positions).
-- Once the goal is reached (after `step` rounds), no further changes are allowed.
+- Every state with index greater than `step` must equal `Goal`. States are numbered from 1, so for a nontrivial schedule `step` is the index of the last state allowed to differ from the goal, rather than the number of states.
 
 ## Notes on Uncertainty
 

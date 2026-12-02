@@ -4,7 +4,7 @@
 
 This model optimises **Australian Capital Gains Tax (CGT)** liability for a portfolio of stock trades. When an investor buys and later sells shares, each sale may produce either a capital gain (sold for more than was paid) or a capital loss (sold for less). Under Australian tax law, gains are taxable, but a **50% discount** applies to gains on assets held for 12 months or more. Losses can be used to offset gains.
 
-Because shares of the same stock are **fungible** (individual units are indistinguishable), the investor has a choice: when selling units, they can decide which previously purchased units to treat as the ones being sold. Different choices lead to different tax outcomes. This model finds the assignment that **minimises the total taxable capital gain**.
+Because shares of the same stock are **fungible** (individual units are indistinguishable), the investor has a choice: when selling units, they can decide which previously purchased units to treat as the ones being sold. Different choices lead to different tax outcomes. This model minimizes its expression for taxable capital gains. Its matching constraints do not require the sold and bought units to have the same stock, so the resulting assignment may not represent a valid stock trade.
 
 ---
 
@@ -18,9 +18,9 @@ An investor holds a portfolio of stocks and makes a series of buy and sell trade
 - The number of **units** bought or sold
 - The **price per unit**
 
-At tax time, every sold unit must be matched back to exactly one previously purchased unit of the same stock. The difference in price determines whether that pair produces a gain or a loss, and how long the unit was held determines whether the gain qualifies for the discount.
+The intended assignment matches each sold unit to a previously purchased unit of the same stock. The actual model requires only that the purchase precede the sale; it does not enforce matching stock identifiers. The difference in price determines whether that pair produces a gain or a loss, and how long the unit was held determines whether the gain qualifies for the discount.
 
-The model searches over all valid matchings of sold units to bought units and finds the one that results in the smallest tax liability.
+The model searches over distinct, earlier bought units; because stock identity is not constrained, its assignments can pair different stocks.
 
 ---
 
@@ -51,7 +51,7 @@ This is the core of the model: deciding which buy lot each sold unit "came from"
 ## Constraints
 
 1. **No double-selling**: Each bought unit can only be matched to one sold unit (`all_different` on `origin`).
-2. **Buy before sell**: The buy date of the matched unit must be strictly earlier than the sell date.
+2. **Buy before sell**: The buy date of the matched unit must be strictly earlier than the sell date. There is no same-stock constraint.
 3. **Symmetry breaking**: Units of the same stock sold in the same trade at the same price are interchangeable, so their origins are forced into increasing order to avoid exploring equivalent duplicate solutions.
 
 ---
@@ -64,9 +64,9 @@ The model minimises taxable capital gains, computed as follows:
 - **Undiscountable gains**: Gains on units held for **fewer than 12 months** (no discount applies).
 - **Capital losses**: Losses on any sold unit (regardless of holding period). Losses first offset undiscountable gains, then discountable gains.
 
-The final objective is `double_capital_gains`, which represents twice the actual taxable gain. Doubling avoids the need for fractional arithmetic when applying the 50% discount. Minimising this value is equivalent to minimising the actual tax liability.
+The final objective is `double_capital_gains`, which represents twice the actual taxable gain. Doubling avoids the need for fractional arithmetic when applying the 50% discount. The model minimizes this expression; it does not model a tax rate or establish actual tax liability.
 
-The loss-offsetting logic follows Australian Tax Office (ATO) rules: capital losses are applied first against undiscountable gains (to maximise the benefit of the discount on any remaining gains).
+The expression first offsets undiscountable gains and then discountable gains. If losses exceed all gains, its final branch returns twice the negative net amount rather than clamping taxable gains to zero. This README describes the model, not a validation of tax law.
 
 ---
 

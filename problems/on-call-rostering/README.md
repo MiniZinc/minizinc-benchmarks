@@ -35,11 +35,11 @@ Staff members may have days on which they are **unavailable** (e.g. holidays, le
 | `roster[d]`             | The staff member assigned to be on-call on day `d`. This is the primary output of the model.                                                               |
 | `week_days_oc[s]`       | The total number of weekdays staff member `s` is rostered on-call.                                                                                         |
 | `weekend_days_oc[s]`    | The total number of weekends staff member `s` is rostered on-call.                                                                                         |
-| `week_day_bt`           | A balance tolerance variable: how much the weekday workload distribution is allowed to deviate from perfectly proportional (relative to contracted hours). |
+| `week_day_bt`           | A nonnegative tolerance bounding pairwise cross-multiplied workload differences: `abs(work_load[i]*week_days_oc[j] - work_load[j]*week_days_oc[i]) <= 100*week_day_bt`. |
 | `weekend_bt`            | Same as above but for weekends.                                                                                                                            |
 | `adj_days[i]`           | A penalty incurred when the same staff member is rostered on consecutive days `i` and `i+1`.                                                               |
 | `wed_before_weekend[i]` | A penalty incurred when the same staff member is rostered on the Wednesday before weekend `i` and also on that weekend.                                    |
-| `objective`             | The total penalty score to be minimised (sum of all individual penalties and balance tolerances).                                                          |
+| `objective`             | The total penalty score to be minimised (sum of all individual penalties and balance tolerances), restricted to `0..4*num_days`.                                                          |
 
 ---
 
@@ -54,13 +54,13 @@ Staff members may have days on which they are **unavailable** (e.g. holidays, le
 - Unavailability is strictly respected: a staff member is never rostered on a day they are unavailable.
 - Pre-fixed assignments are enforced exactly.
 - A staff member cannot be rostered on-call for **three or more consecutive days** (unless all those days are pre-fixed in the input).
-- A staff member on-call over a weekend cannot also be on-call on the adjacent weekday immediately before or after that weekend (i.e. Thursday before or Monday after), unless those assignments are pre-fixed.
+- A staff member on-call over a weekend cannot also be on-call on either adjacent slot. For an interior weekend the model waives both restrictions only if the weekend and both neighboring slots are fixed; at a boundary it checks the two available slots.
 - A staff member cannot be on-call for two consecutive weekends, unless both are pre-fixed.
 
 ### Soft Constraints (penalised in the objective)
 
 - **Workload balance**: The number of weekdays (and weekends) each staff member is on-call should be proportional to their contracted work load. Deviations are penalised via `week_day_bt` and `weekend_bt`.
-- **Consecutive days**: Rostering the same staff member on back-to-back days is discouraged and penalised via `adj_days`.
+- **Consecutive days**: Rostering the same staff member on consecutive slots is penalised via `adj_days` only for pairs starting at `1..num_days-2`. The final pair is not constrained by this penalty rule.
 - **Wednesday before weekend**: If a staff member is on-call over a weekend, they should ideally not also be on-call the Wednesday immediately preceding it. Violations are penalised via `wed_before_weekend`.
 
 ---

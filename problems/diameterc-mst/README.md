@@ -18,7 +18,7 @@ This problem arises naturally in network design, where a communications or distr
 | `adj`      | For each node, a boolean array indicating which edges are incident to it                                         |
 | `ws`       | Non-negative integer weight of each edge                                                                         |
 | `diameter` | The maximum allowed diameter $D$ of the spanning tree                                                            |
-| `radius`   | Derived from the diameter as $\lfloor D/2 \rfloor$; the maximum allowed depth of any node from the tree's centre |
+| `radius`   | Input maximum depth of a node from the tree centre; it is intended to be $\lfloor D/2 \rfloor$ but the model does not derive or enforce that relation |
 
 ## Decision Variables
 
@@ -40,11 +40,11 @@ $$\text{objective} = \sum_{e \in \text{edges}} es[e] \times ws[e]$$
 The model enforces the constraints of a valid spanning tree and the diameter bound through a **rooted tree** representation:
 
 1. **Spanning tree structure** — exactly $n - 1$ edges are selected.
-2. **Diameter enforcement** — the tree is rooted at its centre and every node is assigned a depth. The depth of every node must not exceed the radius $\lfloor D/2 \rfloor$.
+2. **Diameter enforcement** — the tree is rooted at its centre and every node is assigned a depth at most the supplied `radius`. The stated diameter interpretation assumes `radius = floor(diameter/2)`.
 3. **Even vs. odd diameter** — the model handles the two cases differently:
    - **Even diameter**: a single root node exists at depth 0; all other nodes are strictly deeper.
    - **Odd diameter**: the centre is a single edge whose two endpoints are both at depth 0; all other nodes are strictly deeper. This correctly captures the fact that the longest path has an edge at its centre rather than a node.
-4. **Parent–child linking** — the edge variables `es` are linked to the parent array `p` and depth array `h`: an edge is in the tree if and only if one of its endpoints is the parent of the other.
+4. **Parent–child linking** — the edge variables `es` are linked to the parent array `p` and depth array `h`: selected edges link parent and child, except that the odd-diameter centre edge connects the two roots; additional marked redundant constraints link parent choices back to edge selection.
 5. **Redundant constraints** — additional implied constraints are included to help the solver prune the search space. These encode dominance relationships between edges sharing an endpoint (a cheaper edge incident on the same node is preferred when the depth ordering allows it).
 
 ## Instance File Naming Convention

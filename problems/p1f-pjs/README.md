@@ -43,7 +43,7 @@ The model includes an optimization objective:
 - `objective = sum(i in 1..n)(i * p[1,i])`
 - It **minimizes** this value.
 
-This does not change which structures are valid perfect 1-factorizations; it imposes a consistent ordering so one canonical solution is preferred.
+This does not change which structures are valid perfect 1-factorizations; it ranks valid factorizations by a weighted sum of their first matching; multiple solutions can have the same objective.
 
 ## Inputs and outputs
 

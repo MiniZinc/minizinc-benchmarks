@@ -6,7 +6,7 @@ A company needs to staff a workplace around the clock, every day of the week.
 Each day has a fixed number of workers required on each of three shifts: **Day**, **Evening**, and **Night**.
 Employees who are not working on a given day are simply marked as **Off**.
 
-The twist is that the schedule is _rotating_: every employee follows the same weekly pattern, but each employee starts at a different point in the cycle.
+The twist is that the schedule is _rotating_: every employee follows the same multiweek cycle, but each employee starts at a different point in the cycle.
 Concretely, if there are `N` employees then the cycle length is `N` weeks, and employee `k` works the pattern that week `k` defines.
 This means designing the schedule for one complete cycle automatically produces a fair, repeating rota for all staff.
 
@@ -37,11 +37,11 @@ A helper array `repeated_schedule` appends the first two weeks of the schedule t
 
 4. **Weekend rest** — At least one out of every three consecutive weekends (Saturday + Sunday) must be fully off (`sliding_sum` over a Boolean weekend-free indicator).
 
-5. **Night-shift limit** — No employee may work more than two night shifts in a row; after any night shift block, a rest day is required before any other work. This is modelled as a finite automaton with five states using the `regular` constraint.
+5. **Night-shift limit** — The automaton allows at most three consecutive night shifts. A rest day separates night shifts from day/evening shifts in either direction. This is modelled as a finite automaton with five states using the `regular` constraint.
 
 ## No Objective Function
 
-This model is a pure **feasibility** problem. The solver simply searches for a schedule that satisfies all constraints. All generated instances are known to have at least one solution.
+This model is a pure **feasibility** problem. The solver simply searches for a schedule that satisfies all constraints.
 
 ## Notes and Uncertainty
 

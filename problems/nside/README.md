@@ -47,10 +47,10 @@ The challenge is to select and schedule worksheets so that:
 ## Constraints
 
 1. **Time windows**: Every worksheet must start no earlier than its earliest start time and no later than its latest start time.
-2. **Schedule fit**: Every worksheet must finish within the planning horizon.
+2. **Schedule fit**: Every worksheet has `e = d + duration` in `0..days-1`; hence the model requires `e <= days-1`, including for unexecuted worksheets.
 3. **Mandatory worksheets**: Worksheets marked as mandatory must be executed.
 4. **Precedence**: If two worksheets are both executed and a precedence rule exists between them, the first must finish before the second begins.
-5. **Road blocking limits**: For each defined group of roads, the number of roads in that group being worked on simultaneously on any given day must not exceed a specified maximum. This prevents too much of the network being disrupted at once.
+5. **Road blocking limits**: For each defined group of roads, the number of worksheet activities on roads in that group on any day must not exceed a specified maximum. Multiple activities on the same road are counted separately. This prevents too much of the network being disrupted at once.
 6. **Work center capacity**: On every day, for each work center, the total number of workers in use across all worksheets from that center must not exceed the center's available workforce.
 
 ## Objective
@@ -68,5 +68,5 @@ The objective therefore rewards completing high-importance worksheets while pena
 
 ## Notes
 
-- The variable `g[w] = 0` (not executed) is coupled to `d[w] = est[w]` as a modelling convention to fix unused start times to a canonical value.
+- The model enforces `g[w] = 0 <-> d[w] = est[w]`. Thus an executed worksheet cannot start at its earliest start day, while an unexecuted worksheet must start there. This is stronger than fixing unused start times alone.
 - The problem originates from real-world road maintenance scheduling (the name "N-SITE" suggests an industry or government project context). An exact academic reference has not been confirmed; if you are aware of a publication describing this problem, please add a citation here.

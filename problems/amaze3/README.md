@@ -12,7 +12,7 @@ The puzzle is sometimes known as **Numberlink** or **Flow Free** in its commerci
 
 - The grid has columns numbered `1..X` and rows numbered `1..Y`.
 - There are `N` pairs of endpoints. For each pair `i`, one start cell and one end cell are given.
-- A **path** for pair `i` is a sequence of adjacent (horizontally or vertically connected) cells, all labelled `i`, that forms an unbroken chain from the start endpoint to the end endpoint.
+- The intended path for pair `i` joins its endpoints using horizontally or vertically adjacent cells labelled `i`. The model also permits disconnected same-labelled cycles.
 - Two paths may not share a cell — the labelling on the board uniquely identifies which path (if any) occupies each cell.
 
 ## Parameters
@@ -39,9 +39,9 @@ The puzzle is sometimes known as **Numberlink** or **Flow Free** in its commerci
 
 2. **Endpoints have exactly one path-neighbour** — Each endpoint cell has exactly one adjacent cell (horizontally or vertically) that carries the same label. This ensures the path enters (or leaves) the endpoint in only one direction, keeping the path a clean chain rather than a branching tree.
 
-3. **Interior path cells have exactly two path-neighbours** — Any non-endpoint cell that carries a label `i > 0` must have exactly two adjacent cells with the same label. This forces every labelled non-endpoint cell to sit in the middle of a path (one predecessor, one successor), preventing loops or dead ends.
+3. **Interior path cells have exactly two path-neighbours** — Any non-endpoint cell that carries a label `i > 0` must have exactly two adjacent cells with the same label. This enforces local degree two, preventing dead ends and branches but allowing disconnected cycles.
 
-4. **Redundant bounding constraints** — For each pair `i`, if the two endpoints span multiple columns (or rows), then every intermediate column (or row) between them must contain at least one cell belonging to path `i`. This is a redundant constraint added to help the solver prune infeasible branches early; it does not change the set of solutions.
+4. **Redundant bounding constraints** — For each pair `i`, if the two endpoints span multiple columns (or rows), then every intermediate column (or row) between them must contain at least one cell belonging to path `i`. The model marks these constraints redundant. They are implied by an actual endpoint-to-endpoint path, but local degree constraints alone also permit disconnected cycles; the effect on all encoded solutions has not been established.
 
 ## Objective
 

@@ -28,7 +28,7 @@ For each industry `i` and time `j`:
 - `c[i,j]`: direct flow from industry `i` to the plant at time `j`.
 - `buf[i,j]`: amount stored in industry `i`’s tank at end of time `j`.
 - `bout[i,j]`: flow released from tank `i` toward the plant at time `j`.
-- `d[i,j]`: wastewater produced (declared as `var int` in this model).
+- `d[i,j]`: wastewater produced (declared as `var int` in this model, so it is not intrinsically fixed unless supplied by data). Neither `d` nor `c` has an explicit nonnegative domain.
 
 ## Core constraints (intuitive view)
 1. **Plant capacity:**
@@ -64,4 +64,4 @@ Because this single file has limited comments and no explicit narrative for all 
 Identifiable in-file reference:
 - Author comment in model header: **Miquel Bofill** (`mbofill@ima.udg.edu`).
 
-If you want, I can also add a short “How to run” section (MiniZinc CLI/example command) once you confirm the intended `.dzn` instance file(s).
+The model hard-codes indices for 10 industries and 26 steps, so smaller dimensions are invalid; step 26 is not necessarily the final step if `TIMESTEPS` is larger.

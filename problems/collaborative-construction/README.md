@@ -4,7 +4,7 @@
 
 The **Multi-Agent Collective Construction (MACC)** problem asks a team of autonomous agents to build a given three-dimensional structure on a grid. The agents work by picking up and placing individual blocks, one at a time, to construct the target building.
 
-A key challenge is that the structure may have upper levels that agents cannot yet reach. To access higher levels, agents must first build **ramps** — temporary staircases made of blocks leading up to the required height — and then dismantle those ramps once construction of the intended structure is complete. At the start and end of the planning horizon, all agents are off the grid and the grid is flat (empty). The goal is to arrive at the target structure by the end.
+A key challenge is that the structure may have upper levels that agents cannot yet reach. To access higher levels, agents must first build **ramps** — temporary staircases made of blocks leading up to the required height — and then dismantle those ramps once construction of the intended structure is complete. All agents are off the grid at the start and end. The grid starts empty and must match the target structure at the end.
 
 This problem is related to work in autonomous robotics, multi-agent planning, and combinatorial optimization.
 
@@ -48,11 +48,11 @@ Each grid cell can hold at most one active agent at any time. The following vari
 
 The model enforces a number of physical and logical rules:
 
-- **Movement rules**: Agents can only move to horizontally adjacent cells, and can only climb or descend by at most one block height per step. Border cells and off-grid positions are fixed to height 0.
+- **Movement rules**: Agents can move to a horizontally adjacent cell or stay in place, and can only climb or descend by at most one block height per step. Border cells and off-grid positions are fixed to height 0.
 - **Block operations**: An agent can only pick up a block from an adjacent cell that is exactly one level higher than the agent's current position. An agent can only place a block on an adjacent cell at the same height as the agent.
 - **Collision avoidance**: No two agents can occupy the same cell at the same time, and agents cannot swap positions in a single step.
 - **Agent count**: The number of active agents on the grid at any time step cannot exceed `A`.
-- **Start and end conditions**: All agents begin and end off the grid; the grid starts flat and must end matching the target `building` structure.
+- **Start and end conditions**: All agents begin and end off the grid; the grid is flat for the first two time steps and must match the target `building` for the last two.
 - **Height change consistency**: The height at each cell changes by exactly +1 or −1 only when an adjacent agent delivers or picks up a block there, respectively.
 
 ## Objective

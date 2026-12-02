@@ -12,7 +12,7 @@ The question is: starting from a given set of donor gametes, what is the fewest 
 
 ## Model Structure
 
-The breeding plan is represented as a **binary tree**:
+The model calls its structure a binary tree, with two child references for each node:
 
 - **Leaves** correspond to donor gametes from the available pool.
 - **Internal nodes** represent a single crossing event between two child gametes, producing a new gamete at that node.
@@ -26,7 +26,7 @@ The tree is stored as a flat array of `nTreeCells` cells. Each cell can be one o
 | `Node` | An internal crossing between two child cells         |
 | `Null` | An unused (empty) slot in the tree                   |
 
-The model enforces that the tree is well-formed: children always have larger indices than their parent, and the root must produce the target.
+Children always have larger indices than their parent and the root must produce the target. The model does not require each non-root cell to have exactly one parent, so child cells may be shared and disconnected non-null cells are not explicitly forbidden.
 
 ## Parameters
 
@@ -52,10 +52,10 @@ The model enforces that the tree is well-formed: children always have larger ind
 ## Constraints
 
 - **Tree validity**: Parent cells have smaller indices than their children; every internal node has two non-null children.
-- **Leaf assignment**: Each leaf is assigned a unique donor gamete, and its allele values match that gamete exactly.
+- **Leaf assignment**: Each leaf is assigned a unique donor gamete, and its allele values match that gamete exactly. All-zero `xs` is equivalent to `Null`, so a leaf or node cannot be all-zero.
 - **Crossing rule**: At each internal node, the offspring gamete is assembled from the two parent gametes by selecting alleles locus by locus, with the number of switches between parents limited to `maxCrossovers`.
 - **Target**: The gamete at the root (cell 1) must be all `1`s.
-- **Symmetry breaking**: Redundant solutions that are equivalent under tree symmetry are excluded.
+- **Dominance constraints**: Each internal node must have a 1 where each child has 0, and each child must have a 1 where the other has 0. These componentwise relations are marked as symmetry breaking in the model.
 
 ## Objective
 

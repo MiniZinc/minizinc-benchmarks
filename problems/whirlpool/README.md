@@ -61,6 +61,6 @@ which is easy to post-process or inspect.
 - The model assumes square grids (`m = n`), so any broader rectangular variant (if it exists in literature) is not represented here.
 
 ## Identifiable references
-- Model source in this repository: `todo/working/whirlpool/whirlpool-x.mzn`.
-- Repository metadata (classification/challenge info): `todo/working/whirlpool/metadata.json` (type: puzzle, kind: sat, challenge year listed as 2020).
+- Model source in this repository: [whirlpool-x.mzn](whirlpool-x.mzn).
+- Repository metadata (classification/challenge info): [metadata.json](metadata.json) (type: puzzle, kind: sat, challenge year listed as 2020).
 - No external paper/URL reference is explicitly embedded in the model file or metadata.

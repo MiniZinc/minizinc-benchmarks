@@ -8,9 +8,7 @@ each of which must visit a set of *locations* (trays, fixtures, cameras, output 
 perform assembly sub-tasks. The goal is to minimise the **cycle time**: the time it takes for
 both arms together to complete one full repetition of the assembly.
 
-The schedule is *static* in the sense that a single fixed ordering (a cyclic schedule) is
-computed offline and then repeated indefinitely on the real robot. "Static" distinguishes this
-from a reactive or online scheduling setting.
+The static variant uses a time-independent workspace partition for non-fixture tasks. The model comments note that this can rule out physically feasible schedules.
 
 ## Key Concepts
 
@@ -45,7 +43,7 @@ from a reactive or online scheduling setting.
 6. **Travel time depends on arm and locations** — separate travel-time matrices are provided for left and right arms.
 7. **Ordering within sequences** — fixture sub-tasks, suction pick-and-place, and gripper pick-and-place must follow a prescribed ordering.
 8. **Tool capacity** — gripper load is tracked (≤ 1 object held) and suction cups are counted (≤ `no_suction_cups`); some tasks require an empty gripper on arrival.
-9. **Collision avoidance** — the workspace is linearly ordered; the left arm only accesses locations to its side and the right arm to its side, preventing the two arms from physically colliding.
+9. **Collision avoidance** — the workspace is linearly ordered; a time-independent partition restricts the arms to different sides for non-fixture locations. The model comments caution that this can be overly restrictive; physical collision-freedom for every movement is not established solely by this description.
 10. **Cyclic feasibility** — each fixture assembly must be finished before the next cycle begins; both arms' cycle lengths equal `period`.
 
 ## Objective
@@ -59,7 +57,7 @@ the robot's throughput.
   The author is **Johan Ludde Wessén** (2021). The paper is likely associated with CPAIOR 2021
   or a related venue; the exact citation is not embedded in the model file.
 - Several implied constraints (`implied_cumulative`, `implied_diffn`, `implied_value_precede`)
-  are optional flags that can be toggled via Boolean parameters in the data file. Their effect
+  are Boolean flags defined in the model. Their effect
   on solver performance may vary by instance.
 - Travel times use the value `-1` to indicate that a location is *unreachable* by a given arm,
   encoding the physical workspace limits of each arm.

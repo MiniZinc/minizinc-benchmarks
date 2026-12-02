@@ -4,7 +4,7 @@
 
 This MiniZinc model encodes a classic **rectangle packing** benchmark.
 
-Given an integer `n`, you must place one square of each size:
+Given an integer `n`, the model considers one square of each size:
 
 - `1x1`, `2x2`, `3x3`, …, `n x n`
 
@@ -12,7 +12,7 @@ inside a larger enclosing rectangle so that:
 
 - squares do **not overlap**,
 - every square is fully inside the enclosing rectangle,
-- and the rectangle dimensions are consistent with all placements.
+- and the rectangle dimensions are consistent with the squares included in the placement constraints. When `Consider_Unit_Square` is false, the 1×1 square is excluded from those constraints and its reported coordinates are fixed at `(0,0)`; they do not necessarily describe a non-overlapping placement.
 
 The model enforces `Height <= Width` to avoid counting symmetric rotations of the same container.
 
@@ -76,7 +76,7 @@ The model ends with `solve satisfy;`, meaning it searches for any feasible packi
 
 - The comments describe an “optimized variant” (smallest area), but the current solve item is `satisfy`; this may indicate a benchmark variant, a staged solve process, or intentional feasibility testing.
 - The fixed `fgaps` table and dominance rules are specialized; without the accompanying paper/code history, their exact derivation cannot be fully reconstructed from this file alone.
-- `Consider_Unit_Square = false` pins square `1x1` at `(0,0)` and removes it from most placement constraints; this likely serves performance experiments.
+- `Consider_Unit_Square = false` pins square `1x1` at `(0,0)` and removes it from most placement constraints; the remaining packing is modeled without explicitly locating the unit square.
 
 ## References identifiable from the model
 

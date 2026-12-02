@@ -20,11 +20,11 @@ In short, the model is solving a geometric optimization puzzle:
 - `N = 1..n`: row/column index set.
 - `is_present[i]` (boolean): whether penny `i` is used.
 - `x[i]`, `y[i]` (optional coordinates): row/column of penny `i` when present.
-- `xy[i]` (optional linearized cell index): single-number board position for penny `i`.
+- `xy[i]` (optional linearized cell index): `(x[i] - 1) * n + (y[i] - 1)` for a present penny, constrained to `1..n*n`. This excludes board cell `(1,1)`, whose computed index is 0.
 - `pennies`: total number of pennies placed.
 - `distances`: list of squared distances between all pairs `(i, j)` with `i < j`; entries are absent if either penny is absent.
 
-The model allows up to `n` candidate pennies and decides how many of them to actually place.
+The model allows up to `n` candidate pennies and decides how many of them to actually place; `pennies` itself has domain `1..n`.
 
 ## Core constraints (high level)
 
@@ -35,7 +35,7 @@ The model allows up to `n` candidate pennies and decides how many of them to act
    All computed pair distances must be different (`all_different(distances)`).
 
 3. **Coordinate consistency**  
-   `x[i]`, `y[i]`, and `xy[i]` represent the same location.
+   `xy[i]` is computed from `x[i]` and `y[i]` as above. Its domain excludes `(1,1)` even though the coordinate domains include it.
 
 4. **Presence consistency**  
    A penny is marked present exactly when its coordinates and position exist.

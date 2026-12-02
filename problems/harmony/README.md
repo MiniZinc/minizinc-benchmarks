@@ -29,24 +29,24 @@ The five included instances correspond to well-known melodies: _Twinkle Twinkle 
 
 The constraints encode the classical rules of four-part writing:
 
-- **Correct chord tones**: At each time step, every voice must play a note that belongs to the chosen chord.
+- **Correct chord tones**: At each time step, the set of pitch classes played by the voices must equal the chosen chord’s pitch-class set, so every chord tone must also appear.
 - **Voice ranges**: Each voice is restricted to its traditional range (e.g., Soprano: C4–G5, Bass: F2–C4).
 - **No voice crossing**: Voices must be strictly ordered from highest (Soprano) to lowest (Bass) at every time step — they must not cross over one another.
-- **Spacing**: The interval between adjacent upper voices (Soprano–Alto and Alto–Tenor) must not exceed one octave.
+- **Spacing**: The interval between adjacent upper voices (Soprano–Alto and Alto–Tenor) must not exceed 13 semitones (one octave plus a semitone).
 - **No consecutive perfect fifths**: Two voices must not move in parallel to a perfect fifth (a well-known rule of counterpoint).
 - **No consecutive octaves**: Two voices must not move in parallel to an octave (or unison).
 - **Chord variety**: Chords must change at every time step; a four-chord phrase must not immediately repeat.
-- **Cadences**: At the end of every four-chord phrase, the chord progression must form a recognized cadence (perfect, plagal, imperfect, or interrupted). The final cadence must be a perfect or plagal cadence. Minimum counts for each cadence type are also enforced.
-- **Leading-note resolution**: On odd beats, if a voice is playing the leading note (the seventh degree of the scale), it must rise to the tonic on the next beat.
+- **Cadences**: When `enforce_cadences` is true, the last two chords of every complete four-chord phrase must form a recognized cadence, and the last such cadence must be V–I or IV–I. Minimum counts for each cadence type are enforced regardless of that flag.
+- **Leading-note resolution**: When `enforce_cadences` is true, on odd beats, if a voice is playing the leading note (the seventh degree of the scale), it must rise to the tonic on the next beat.
 - **Voice movement**: No non-soprano voice may remain stationary for more than `max_stationary` consecutive steps. Each voice must also span a meaningful range within every eight-step phrase.
 
 ## Objective
 
-The model **minimizes** a weighted combination of three penalty terms:
+The model **minimizes** a sum of three penalty terms:
 
 1. **Total melodic movement** (`sum(max_jump)`): The sum of the largest single-step interval leap made by each voice. Smaller jumps are preferred as they produce smoother voice leading.
-2. **Non-root-position chords** (`non_root`): The number of time steps where the Bass is not playing the root (lowest note) of the chord. Root position is generally preferred in traditional harmony.
-3. **Non-doubled-root chords** (`non_doubled_root`): The number of time steps where the root of the chord is not present in at least two voices. Doubling the root gives a chord a fuller, more stable sound.
+2. **Non-root-position chords** (`non_root`): The number of time steps where the bass pitch class differs from the numerically smallest pitch class in the chord. That minimum is not necessarily the harmonic root after transposition modulo 12.
+3. **Non-doubled-root chords** (`non_doubled_root`): The number of time steps where the numerically smallest chord pitch class occurs in exactly one voice. This is not necessarily the harmonic root.
 
 ## Notes
 

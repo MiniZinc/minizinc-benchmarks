@@ -53,7 +53,7 @@ A passenger can only be assigned to services that:
 - run on a line common to both stations,
 - and satisfy a time-compatibility rule around the requested time.
 
-If no service is available inside the time window, the model allows assignment to the **next available compatible service after the requested time**.
+The model always adds one fallback service: the lowest-index compatible service departing no earlier than the requested time. It is allowed in addition to the window candidates, even when those exist, and lowest index is not necessarily earliest time.
 
 ### 2) Onboard passenger counting
 
@@ -89,9 +89,9 @@ Then the solver minimizes `objective`.
 Some semantics are inferred from code structure rather than explicit comments/specification:
 
 - Station order appears to be numeric (`trips[i,2] <= st < trips[i,3]`) and likely represents direction along a corridor; this may not cover bidirectional or branching paths unless encoded consistently in data.
-- The fallback rule picks the first future compatible service in a generated set; this assumes deterministic ordering of service indices and that at least one such service exists.
+- The fallback selects the lowest service index in a generated set and assumes the set is nonempty; it selects the earliest by time only if indices are ordered accordingly.
 - Crowding thresholds (`265`, `529`, `663`, `800`) are hard-coded; their operational meaning (seated capacity, comfort level, safety threshold, etc.) is not documented in the model.
-- `MAX_PAX` is a variable bound, but there is no explicit hard capacity violation constraint beyond the objective penalty.
+- `pax` has domain `0..MAX_PAX`, so counts above `MAX_PAX` are infeasible; this is a hard bound in addition to the crowding penalty.
 
 ---
 

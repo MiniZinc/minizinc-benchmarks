@@ -55,7 +55,7 @@ The central decision is the `assign_to` array — once players are assigned to g
 1. **Group size** — Every group contains either `n_persons_in_group` or `n_persons_in_group − 1` players, ensuring a balanced partition.
 2. **Ranking spread** — `rank_diff[g]` is computed as the difference between the maximum and minimum ranking within each group.
 3. **Country counting** — `countries_in_group[g]` counts how many distinct countries appear in group `g` using the auxiliary binary array `countries_in_group_tmp`.
-4. **Symmetry breaking** — Groups are ordered by their minimum and maximum rankings to avoid counting equivalent solutions multiple times.
+4. **Group ordering** — Both the minimum ranks and maximum ranks must be nondecreasing across groups. For groups with crossing rank ranges, no permutation satisfies both orderings; this rule can exclude groupings beyond simply removing symmetric copies.
 
 ---
 
@@ -65,10 +65,10 @@ The model **minimises** the following combined objective:
 
 $$\text{objective} = 100 \times \sum_{g} \text{rank\_diff}[g] \;-\; \sum_{g} \text{countries\_in\_group}[g]$$
 
-- The **first term** (weighted by 100) drives the solver to find groups where players have similar skill levels. The large weight makes this the dominant priority.
+- The **first term** (weighted by 100) drives the solver to find groups where players have similar skill levels. The coefficient favors reducing the total spread, but the model does not establish that it dominates every possible difference in country counts.
 - The **second term** (subtracted, so maximised) rewards diversity by favouring assignments where each group contains players from many different countries.
 
-The factor of 100 means that reducing the total ranking spread by 1 is considered far more valuable than adding one extra country to a group.
+The objective also has domain `1..100000`, so assignments with scores outside that range are excluded.
 
 ---
 

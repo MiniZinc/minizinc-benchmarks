@@ -32,7 +32,7 @@ The central decision variable is:
 
 4. **Interior path cells have exactly two same-valued neighbours** — any non-empty, non-endpoint cell must have exactly two horizontal or vertical neighbours with the same value. This enforces that the path passes through such a cell (entering from one side and exiting from another), forming a continuous, non-branching route.
 
-Together, constraints 3 and 4 ensure that each path forms a simple (non-branching, non-looping) chain from one endpoint to the other.
+These local degree constraints connect the two endpoints through a non-branching chain, but do not forbid disconnected cycles with the same label. Since every nonzero cell has positive cost, removing such a cycle improves the objective, so an optimal solution has no unnecessary disconnected cycles.
 
 ## Objective
 
@@ -56,7 +56,7 @@ On a 5×5 grid with two pairs:
 . . . . .
 ```
 
-A valid solution connects each `1` to the other `1` and each `2` to the other `2` without the paths touching.
+A valid solution connects each `1` to the other `1` and each `2` to the other `2` without the paths crossing or sharing cells. Differently labelled paths may touch along an edge.
 
 ## References
 

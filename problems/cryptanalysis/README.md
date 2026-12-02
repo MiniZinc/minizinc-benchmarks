@@ -18,10 +18,7 @@ This model was introduced in the paper:
 
 AES operates on a 128-bit block of data, organised as a 4×4 matrix of bytes. Each round of AES applies four operations in sequence:
 
-1. **AddRoundKey (ARK)** — XOR the data with a round-specific key.
-2. **SubBytes (SB)** — Apply a non-linear substitution to each byte.
-3. **ShiftRows (SR)** — Cyclically shift each row of the matrix.
-4. **MixColumns (MC)** — Multiply each column by a fixed matrix (providing diffusion).
+The model tracks AddRoundKey, ShiftRows and MixColumns relationships on activity indicators. In an AES round, SubBytes and ShiftRows precede MixColumns and AddRoundKey; the model does not represent full byte values.
 
 In **differential cryptanalysis**, instead of tracking the actual byte values, we track binary _difference indicators_: for each byte position, does a difference exist (1) or not (0)? The attacker also controls differences in the key (chosen-key setting).
 
@@ -71,7 +68,7 @@ A permutation of bytes: byte `(i,j)` after ShiftRows corresponds to byte `(i, (j
 
 ### MixColumns (MC)
 
-MixColumns is an **MDS (Maximum Distance Separable)** transformation. This means: if a column entering MixColumns has between 1 and 3 active bytes, then together the column before and after MixColumns must have at least 5 active bytes in total. This MDS property is enforced as a linear constraint on the column byte counts.
+MixColumns is an **MDS (Maximum Distance Separable)** transformation. This means: the total number of active input and output bytes for a column must be either zero or at least five. This MDS property is enforced as a linear constraint on the column byte counts.
 
 ### Key Schedule (KS)
 
@@ -89,7 +86,7 @@ An additional propagation rule: if two distinct column positions produce differe
 
 ## Objective / Solve Goal
 
-The model is a **satisfaction** problem: it checks whether a valid differential characteristic exists for **exactly** the given `objective` value, where `objective` is the sum of:
+The model is a **satisfaction** problem: it checks whether the activity-indicator constraints admit a pattern for **exactly** the given `objective` value, where `objective` is the sum of:
 
 - All active bytes in the ShiftRows output across all rounds and columns, plus
 - Active bytes in selected key schedule columns.
@@ -101,7 +98,7 @@ To find the _minimum_ possible `objective` value (the hardest-to-achieve charact
 ## Notes and Uncertainties
 
 - The naming convention `step1_aes.mzn` suggests this is the first phase of a two-step process. The second step likely uses the output differential pattern found here to verify or extend the attack. The exact pipeline is not documented within this file.
-- The `objective` parameter is provided externally (via a data file), meaning the model does not minimise directly — it tests feasibility at a given bound.
+- The `objective` parameter is provided externally (via a data file), meaning the model does not minimise directly — it tests feasibility at a given exact value.
 - The `Kcomp` representation (decomposing key differences into their originating key material components) is a novel encoding introduced in the referenced CP 2016 paper to track key equality relationships that would otherwise be lost.
 - An expert familiar with the full benchmark suite may wish to confirm which data files (`.dzn`) correspond to which AES variant (AES-128, AES-192, AES-256) and number of rounds.
 

@@ -54,13 +54,11 @@ This problem appeared in the **MiniZinc Challenge 2015**.
 
 ## Objective
 
-The model **minimises** a weighted combination of two goals:
+The intended weighted combination is:
 
 $$\text{objective} = 100 \times \texttt{deadLinePenalty} + \texttt{nGroups}$$
 
-The large weight on `deadLinePenalty` means the primary goal is to process items on
-or before their deadlines. Minimising `nGroups` is a secondary goal, encouraging the
-solver to batch items into as few groups (facility bookings) as possible.
+However, the model never constrains `objective` to equal that expression. It declares only a domain using its lower and upper bounds and then minimizes `objective` independently of the schedule. Consequently the current solve item does not optimize deadline penalty or group count. Compare the separate `gfd-schedule2` model, which adds the missing equality.
 
 ## Instance Naming Convention
 

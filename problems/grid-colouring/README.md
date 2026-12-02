@@ -19,12 +19,12 @@ The goal is to find a valid colouring that uses as few colours as possible.
 
 | Variable    | Description                                                                                                                       |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `x[i, k]`   | The colour assigned to the cell at row `i`, column `k`. Each colour is represented by an integer in the range `1` to `min(n, m)`. |
-| `objective` | The total number of distinct colours used in the colouring. This is the value being minimised.                                    |
+| `x[i, k]`   | The colour assigned to cell `i` along the `n` dimension and `k` along the `m` dimension. Each colour is represented by an integer in the range `1` to `min(n, m)`. |
+| `objective` | An upper bound on the colour labels used. This is the value being minimised.                                    |
 
 ## Constraints
 
-1. **Colour bound**: Every cell's colour must be at most `objective`, ensuring `objective` correctly tracks the number of colours in use.
+1. **Colour bound**: Every cell's colour must be at most `objective`, so `objective` is an upper bound on the labels, not an explicit count of distinct colours. Minimization and interchangeable colour labels make the optimal value equal to the minimum number of colours.
 
 2. **No monochromatic rectangle**: For every set of four cells forming the corners of an axis-aligned rectangle, it is forbidden for all four corners to share the same colour. Equivalently, at least one pair of adjacent corners of every such rectangle must have different colours.
 
