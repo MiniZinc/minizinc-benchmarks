@@ -77,5 +77,3 @@ Unused patterns (with `len = 0`) contribute nothing to the objective.
 This model appeared in the **MiniZinc Challenge 2024** with five benchmark instances ranging from short binary sequences to a snippet of Lorem Ipsum text.
 
 The formulation is an original constraint programming model of combined dictionary + prefix-code compression. It is closely related to the concepts underlying classical algorithms such as LZ77/LZ78 and Huffman coding, but frames the joint optimisation as a single CP problem rather than applying the two stages independently.
-
-> **Note for experts:** It is unclear whether this model is directly derived from a specific academic publication. If you are aware of a reference, please update this README accordingly.

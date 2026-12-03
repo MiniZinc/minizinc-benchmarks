@@ -60,5 +60,3 @@ Four-part harmonization is a classic problem in music AI. Relevant background ca
 
 - Ozgur, A. et al. (2020). _Constraint-based Music Harmonization_. Various constraint programming workshops and proceedings have addressed this problem over many years.
 - Tsang, E., & Marsden, A. (1997). _Harmony in Constraint Satisfaction_. Proceedings of the IJCAI Workshop on Music and AI.
-
-> **Note for experts**: The exact provenance of this specific model is uncertain. If you recognise it as originating from a particular paper or competition, please update this reference section.

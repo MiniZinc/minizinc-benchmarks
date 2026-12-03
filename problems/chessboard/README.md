@@ -53,5 +53,3 @@ The non-attacking placement of chess pieces is a classical topic in combinatoric
 
 - I. P. Gent, C. Jefferson, I. Miguel, P. Nightingale. _Variance to Order_. In Proceedings of CP, 2008. (Discusses independent-set and non-attacking piece placement benchmarks.)
 - The single-piece case (non-attacking queens) is the well-known $n$-Queens problem; see: E. Sosič and J. Gu, _Efficient Local Search With Conflict Minimization: A Case Study of the n-Queens Problem_, IEEE TKDE, 1994.
-
-> **Note for experts:** The model's auxiliary variable `y` and the `svalue` array (which ranks pieces by descending value) are used purely as a search hint and do not add any constraints beyond those already encoded in `x`.
