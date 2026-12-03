@@ -184,8 +184,14 @@
 /* Problem page */
 .details dl {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: 0.6rem 1rem;
+}
+
+/* File names have <wbr> break points after separators; break anywhere only as a last resort. */
+.details dd code,
+.instance-list code {
+    overflow-wrap: anywhere;
 }
 
 .details dt {

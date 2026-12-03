@@ -29,6 +29,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
 from markdown_it import MarkdownIt
 from mdit_py_plugins.dollarmath import dollarmath_plugin
 
@@ -149,6 +150,11 @@ def split_readme(text):
     elif summary.endswith(":"):  # introduces a list that the summary leaves out
         summary = summary[:-1] + "…"
     return title, body, summary
+
+
+def breakable(name):
+    """Escape a file name, allowing line breaks after separators so long names wrap cleanly."""
+    return Markup(re.sub(r"([_.\-])", r"\1<wbr>", str(escape(name))))
 
 
 def human_size(n):
@@ -344,6 +350,7 @@ def main():
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["breakable"] = breakable
     site = {
         "repo_url": f"https://github.com/{links.repo}",
         "commit_url": links.commit(),

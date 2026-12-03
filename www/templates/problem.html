@@ -52,7 +52,7 @@
                             <dt>Objective</dt>
                             <dd><a href="{{ root }}?kind={{ p.kind }}">{{ p.kind_label }}</a></dd>
                             <dt>Model</dt>
-                            <dd><a href="#model"><code>{{ p.model }}</code></a> <span class="has-text-grey">({{ p.model_size }})</span></dd>
+                            <dd><a href="#model"><code>{{ p.model | breakable }}</code></a> <span class="has-text-grey">({{ p.model_size }})</span></dd>
                             <dt>Challenges</dt>
                             <dd>
                                 {% for c in p.challenges %}<a href="{{ root }}challenges/{{ c.year }}/">{{ c.year }}</a>{% if not loop.last %}, {% endif %}{% else %}<span class="has-text-grey">none</span>{% endfor %}
@@ -81,7 +81,7 @@
             <h3 class="title is-6 mb-2 mt-4">{{ c.year }}</h3>
             <ul class="instance-list">
                 {% for i in c.instances %}
-                <li><a href="{{ i.url }}"><code>{{ i.file }}</code></a> <span class="has-text-grey is-size-7">{{ i.size }}</span></li>
+                <li><a href="{{ i.url }}"><code>{{ i.file | breakable }}</code></a> <span class="has-text-grey is-size-7">{{ i.size }}</span></li>
                 {% endfor %}
             </ul>
             {% endfor %}
@@ -93,7 +93,7 @@
                 <ul class="instance-list mt-2">
                     {% for d in p.data_files %}
                     <li>
-                        <a href="{{ d.url }}"><code>{{ d.file }}</code></a>
+                        <a href="{{ d.url }}"><code>{{ d.file | breakable }}</code></a>
                         <span class="has-text-grey is-size-7">{{ d.size }}{% if d.years %} · {{ d.years | join(", ") }}{% endif %}</span>
                     </li>
                     {% endfor %}
@@ -103,7 +103,7 @@
 
             <h2 class="title is-4 mt-6" id="model">Model</h2>
             <p class="mb-3">
-                <code>{{ p.model }}</code> <span class="has-text-grey">({{ p.model_size }})</span>.
+                <code>{{ p.model | breakable }}</code> <span class="has-text-grey">({{ p.model_size }})</span>.
                 Open it in the Playground to read, edit and run it with any of the instances, or view the
                 source on GitHub.
             </p>
