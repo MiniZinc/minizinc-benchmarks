@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>MiniZinc Benchmark</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/split.js@1.6.5/dist/split.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it-mathjax@2.0.0/markdown-it-mathjax.js"></script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <style>
+        .split {
+            display: flex;
+            flex-direction: row;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #split-0,
+        #split-1 {
+            overflow: auto;
+        }
+
+        .gutter {
+            background-color: var(--bulma-scheme-main-bis);
+            background-repeat: no-repeat;
+            background-position: 50%;
+        }
+
+        .gutter.gutter-horizontal {
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAeCAYAAADkftS9AAAAIklEQVQoU2M4c+bMfxAGAgYYmwGrIIiDjrELjpo5aiZeMwF+yNnOs5KSvgAAAABJRU5ErkJggg==');
+            cursor: col-resize;
+        }
+
+        #benchmark:invalid {
+            border-color: var(--bulma-danger);
+        }
+
+        #benchmark:valid:not(:placeholder-shown) {
+            border-color: var(--bulma-success);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="split">
+        <div id="split-0">
+            <div class="section">
+                <form id="benchmark-form">
+                    <div class="field has-addons mb-4">
+                        <div class="control is-expanded">
+                            <input class="input" list="benchmarks" id="benchmark" name="benchmark"
+                                placeholder="Choose benchmark" required>
+                        </div>
+                        <div class="control">
+                            <button class="button is-info">Go</button>
+                        </div>
+                    </div>
+					<div class="field mb-4">
+						<div class="control">
+							<a id="edit-link" target="_blank" class="button is-info" href="#">Edit</a>
+						</div>
+					</div>
+                </form>
+                <div class="container">
+                    <div id="readme" class="content"></div>
+                </div>
+            </div>
+        </div>
+        <div id="split-1">
+            <iframe id="playground" width="100%" height="100%"></iframe>
+        </div>
+    </div>
+    <datalist id="benchmarks"></datalist>
+    <script>
+        Split(['#split-0', '#split-1']);
+
+        const md = window.markdownit();
+        md.use(markdownitMathjax());
+        const playground = document.getElementById('playground');
+        const readme = document.getElementById('readme');
+
+        const benchmarkForm = document.getElementById('benchmark-form');
+        const benchmarkInput = document.getElementById('benchmark');
+        const benchmarksDataList = document.getElementById('benchmarks');
+		const editLink = document.getElementById('edit-link');
+
+        async function getBenchmarks() {
+            const response = await fetch(
+                'https://api.github.com/repos/minizinc/minizinc-benchmarks/contents/problems?ref=main'
+            );
+            const json = await response.json();
+            const valid = json.map(benchmark => benchmark.name);
+            for (const benchmark of valid) {
+                const option = document.createElement('option');
+                option.value = benchmark;
+                benchmarksDataList.appendChild(option);
+            }
+            benchmarkInput.pattern = valid.join('|');
+        }
+
+        getBenchmarks();
+
+        benchmarkForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const benchmark = benchmarkInput.value;
+            if (benchmark) {
+                setBenchmark(benchmark);
+            }
+        });
+
+        async function setBenchmark(benchmark) {
+            const projectURL = `https://raw.githubusercontent.com/MiniZinc/minizinc-benchmarks/refs/heads/main/problems/${benchmark}/${benchmark}.mzp`;
+            const readmeURL = `https://raw.githubusercontent.com/MiniZinc/minizinc-benchmarks/refs/heads/main/problems/${benchmark}/README.md`;
+            const playgroundURL = `https://play.minizinc.dev/#url=${encodeURIComponent(projectURL)}`;
+			editLink.href = `https://github.com/MiniZinc/minizinc-benchmarks/edit/revamp/problems/${benchmark}/README.md`;
+
+            playground.src = playgroundURL;
+
+            const response = await fetch(readmeURL);
+            const markdown = await response.text();
+            readme.innerHTML = md.render(markdown);
+            await MathJax.typesetPromise(['#readme']);
+        }
+
+        function loadFromHash() {
+            const benchmark = window.location.hash.substring(1);
+            if (benchmark) {
+                benchmarkInput.value = benchmark;
+                setBenchmark(benchmark);
+            }
+        }
+        window.addEventListener('hashchange', loadFromHash);
+        loadFromHash();
+    </script>
+</body>
+
+</html>
