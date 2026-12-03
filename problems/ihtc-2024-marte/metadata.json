@@ -13,8 +13,6 @@
     {
       "year": 2025,
       "instances": [
-        "LICENSE.txt",
-        "README.txt",
         "i01.json",
         "i03.json",
         "i06.json",

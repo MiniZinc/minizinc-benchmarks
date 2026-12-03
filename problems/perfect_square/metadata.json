@@ -9,12 +9,11 @@
     {
       "year": 2021,
       "instances": [
-        "LICENSE",
-        "data\\102.json",
-        "data\\195.json",
-        "data\\205.json",
-        "data\\57.json",
-        "data\\92.json"
+        "102.json",
+        "195.json",
+        "205.json",
+        "57.json",
+        "92.json"
       ]
     }
   ]

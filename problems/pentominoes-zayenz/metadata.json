@@ -1,6 +1,6 @@
 {
   "name": "pentominoes-zayenz",
-  "type": "",
+  "type": "puzzle",
   "kind": "sat",
   "rc": false,
   "sbc": false,
@@ -11,7 +11,6 @@
     {
       "year": 2021,
       "instances": [
-        "LICENSE",
         "size_10_tiles_10_seed_17_strategy_target.json",
         "size_15_tiles_15_seed_17_strategy_source.json",
         "size_20_tiles_10_seed_42_strategy_far.json",

@@ -9,7 +9,6 @@
     {
       "year": 2021,
       "instances": [
-        "LICENSE",
         "steiner_t2_k7_N21.json",
         "steiner_t3_k3_N11.json",
         "steiner_t3_k4_N8.json",

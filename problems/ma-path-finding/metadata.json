@@ -9,7 +9,6 @@
     {
       "year": 2017,
       "instances": [
-        "LICENSE",
         "ins_g16_p10_a10.json",
         "ins_g16_p10_a20.json",
         "ins_g16_p20_a20.json",
@@ -20,7 +19,6 @@
     {
       "year": 2022,
       "instances": [
-        "LICENSE",
         "ins_g16_p10_a20.json",
         "ins_g16_p10_a30.json",
         "ins_g16_p20_a30.json",
