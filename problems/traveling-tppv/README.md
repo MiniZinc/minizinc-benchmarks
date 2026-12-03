@@ -51,9 +51,9 @@ Distance is specialized to **circular instances** (teams arranged on a circle), 
 
 The model **minimizes**:
 
-\[
+$$
 \text{objective} = \sum_{i \in Teams} \sum_{k \in Travels} travel[i,k]
-\]
+$$
 
 So the solver seeks the feasible tournament schedule with minimum total team travel.
 

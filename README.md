@@ -17,7 +17,7 @@ They are derived from models used in the MiniZinc Challenge.
 - [x] Check that models run with current MiniZinc
 - [ ] Update models to use best current MiniZinc practices
 - [x] Generate metadata for models
-- [ ] Generate a searchable website as a catalogue of the benchmarks.
+- [x] Generate a searchable website as a catalogue of the benchmarks.
 
 ## Structure
 
@@ -25,6 +25,20 @@ They are derived from models used in the MiniZinc Challenge.
 - `problems/<problem>/<model>.mzn` The model file for the problem
 - `problems/<problem>/data/<data>.json` The data files in JSON format
 - `problems/<problem>/metadata.json` Metadata for the problem
+
+## Website
+
+The catalogue at <https://benchmarks.minizinc.org> is generated from this repository by `scripts/build-site.py`, using the templates and static files in `www/`. The [Website workflow](.github/workflows/pages.yml) builds it for every pull request that touches `problems/`, `scripts/build-site.py` or `www/`, and deploys it to GitHub Pages on pushes to `main`. The build fails if a problem's `metadata.json`, `.mzp` project or `README.md` is inconsistent, for example when a challenge instance is not in `data/`.
+
+To preview it locally:
+
+```sh
+pip install -r www/requirements.txt
+python scripts/build-site.py
+python -m http.server -d _site
+```
+
+Data files are not copied into the site: problem pages link to them on GitHub at the commit that was built. READMEs are rendered as CommonMark with tables; write math as `$...$` or `$$...$$`, which also renders on GitHub.
 
 ## Quality criteria
 

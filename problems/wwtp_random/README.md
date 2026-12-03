@@ -32,9 +32,9 @@ For each industry `i` and time `j`:
 
 ## Core constraints (intuitive view)
 1. **Plant capacity:**
-   \[
+   $$
    \sum_i (c[i,j] + bout[i,j]) \le max\_capacitat \quad \forall j
-   \]
+   $$
 2. **Tank balance over time:** storage evolves as
    `previous storage - released + produced - direct sent`.
 3. **Tank limits:** storage is nonnegative and within `TankCapacity`; release is nonnegative and within `TankFlow`.

@@ -44,9 +44,9 @@ The model uses internal node indices `0..N` for routing arcs, where node `0` is 
 ## Objective
 The model **minimizes total distance**:
 
-\[
+$$
 \text{objective} = \sum_{i=0}^{N}\sum_{j=0}^{N} Distance[i+1,j+1] \cdot x[i,j]
-\]
+$$
 
 (Offset `+1` appears because MiniZinc arrays are 1-based while route nodes are modeled as `0..N`.)
 

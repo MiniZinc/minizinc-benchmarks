@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}{{ p.title }} · {% endblock %}
+
+{% block meta %}
+<meta name="description" content="{{ p.summary or p.title }}">
+{% endblock %}
+
+{% block head %}
+{% if p.has_math %}
+<script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+<div class="problem-layout" id="layout">
+    <main class="section problem-main" id="main">
+        <div class="container is-max-widescreen">
+            <nav class="breadcrumb" aria-label="breadcrumbs">
+                <ul>
+                    <li><a href="{{ root }}">Problems</a></li>
+                    <li class="is-active"><a href="#" aria-current="page">{{ p.name }}</a></li>
+                </ul>
+            </nav>
+
+            <h1 class="title">{{ p.title }}</h1>
+            <p class="subtitle is-6 has-text-grey"><code>{{ p.name }}</code></p>
+
+            <div class="buttons">
+                <button class="button is-primary playground-toggle" type="button"
+                    aria-controls="playground-pane" aria-expanded="false">Open in Playground</button>
+                <a class="button" href="{{ p.urls.playground }}" target="_blank" rel="noopener">Playground in new tab</a>
+                <a class="button" href="{{ p.urls.files }}">Files on GitHub</a>
+                <a class="button is-text" href="{{ p.urls.edit_readme }}">Edit description</a>
+            </div>
+
+            <div class="columns is-desktop problem-columns">
+                <div class="column">
+                    <div class="content readme">
+                        {{ p.readme_html | safe }}
+                    </div>
+                </div>
+
+                <aside class="column is-4-desktop">
+                    <div class="box details">
+                        <dl>
+                            <dt>Type</dt>
+                            <dd><a href="{{ root }}?type={{ p.type }}">{{ p.type_label }}</a></dd>
+                            <dt>Objective</dt>
+                            <dd><a href="{{ root }}?kind={{ p.kind }}">{{ p.kind_label }}</a></dd>
+                            <dt>Model</dt>
+                            <dd><a href="#model"><code>{{ p.model }}</code></a> <span class="has-text-grey">({{ p.model_size }})</span></dd>
+                            <dt>Challenges</dt>
+                            <dd>
+                                {% for c in p.challenges %}<a href="{{ root }}challenges/{{ c.year }}/">{{ c.year }}</a>{% if not loop.last %}, {% endif %}{% else %}<span class="has-text-grey">none</span>{% endfor %}
+                            </dd>
+                            <dt>Global constraints</dt>
+                            <dd>
+                                <div class="tags">
+                                    {% for g in p.globals %}<a class="tag is-link is-light" href="{{ root }}globals/{{ g }}/">{{ g }}</a>{% else %}<span class="has-text-grey">none</span>{% endfor %}
+                                </div>
+                            </dd>
+                            {% if p.sbc or p.rc %}
+                            <dt>Model features</dt>
+                            <dd>
+                                {% if p.sbc %}<div>Symmetry-breaking constraints</div>{% endif %}
+                                {% if p.rc %}<div>Redundant constraints</div>{% endif %}
+                            </dd>
+                            {% endif %}
+                        </dl>
+                    </div>
+                </aside>
+            </div>
+
+            {% if p.challenges %}
+            <h2 class="title is-4 mt-5" id="instances">Challenge instances</h2>
+            {% for c in p.challenges %}
+            <h3 class="title is-6 mb-2 mt-4">{{ c.year }}</h3>
+            <ul class="instance-list">
+                {% for i in c.instances %}
+                <li><a href="{{ i.url }}"><code>{{ i.file }}</code></a> <span class="has-text-grey is-size-7">{{ i.size }}</span></li>
+                {% endfor %}
+            </ul>
+            {% endfor %}
+            {% endif %}
+
+            {% if p.data_files | length > p.instance_count %}
+            <details class="mt-5">
+                <summary class="has-text-weight-semibold">All {{ p.data_files | length }} data files</summary>
+                <ul class="instance-list mt-2">
+                    {% for d in p.data_files %}
+                    <li>
+                        <a href="{{ d.url }}"><code>{{ d.file }}</code></a>
+                        <span class="has-text-grey is-size-7">{{ d.size }}{% if d.years %} · {{ d.years | join(", ") }}{% endif %}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+
+            <h2 class="title is-4 mt-6" id="model">Model</h2>
+            <p class="mb-3">
+                <code>{{ p.model }}</code> <span class="has-text-grey">({{ p.model_size }})</span>.
+                Open it in the Playground to read, edit and run it with any of the instances, or view the
+                source on GitHub.
+            </p>
+            <div class="buttons">
+                <button class="button is-primary playground-toggle" type="button"
+                    aria-controls="playground-pane" aria-expanded="false">Open in Playground</button>
+                <a class="button" href="{{ p.urls.playground }}" target="_blank" rel="noopener">Playground in new tab</a>
+                <a class="button" href="{{ p.urls.model }}">View source on GitHub</a>
+            </div>
+        </div>
+    </main>
+    <aside class="playground-pane" id="playground-pane" data-src="{{ p.urls.playground }}" hidden>
+        <div class="playground-bar">
+            <span class="has-text-weight-semibold">MiniZinc Playground</span>
+            <button class="delete" id="playground-close" type="button" aria-label="Close playground"></button>
+        </div>
+        <iframe id="playground" title="MiniZinc Playground" allow="clipboard-write"></iframe>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/split.js@1.6.5/dist/split.min.js"></script>
+<script src="{{ root }}static/problem.js"></script>
+{% endblock %}

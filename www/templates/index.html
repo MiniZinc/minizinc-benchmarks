@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "_table.html" import problem_table %}
+
+{% macro check(facet, value, label, count) %}
+<label class="checkbox facet-option">
+    <input type="checkbox" data-facet="{{ facet }}" value="{{ value }}">
+    <span class="facet-label">{{ label }}</span>
+    <span class="facet-count" data-facet-count="{{ facet }}:{{ value }}">{{ count }}</span>
+</label>
+{% endmacro %}
+
+{% block content %}
+<div class="columns">
+    <aside class="column is-3-desktop is-4-tablet filters" id="filters">
+        <div class="field">
+            <label class="label" for="search">Search</label>
+            <div class="control">
+                <input class="input" type="search" id="search" placeholder="Name, title or description" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="facet">
+            <div class="facet-heading">
+                <span class="label">Challenge year</span>
+            </div>
+            <div class="year-grid">
+                {% for y in years %}
+                <label class="year-option">
+                    <input type="checkbox" data-facet="year" value="{{ y }}">
+                    <span>{{ y }} <small data-facet-count="year:{{ y }}">{{ year_counts[y] }}</small></span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="facet">
+            <div class="facet-heading">
+                <span class="label">Global constraints</span>
+                <div class="select is-small">
+                    <select id="global-mode" aria-label="How to combine selected global constraints">
+                        <option value="any">match any</option>
+                        <option value="all">match all</option>
+                    </select>
+                </div>
+            </div>
+            <input class="input is-small mb-2" type="search" id="global-search" placeholder="Filter global constraints" autocomplete="off">
+            <div class="facet-scroll" id="global-options">
+                {% for g in globals %}{{ check("global", g, g, global_counts[g]) }}{% endfor %}
+            </div>
+        </div>
+
+        <div class="facet">
+            <div class="facet-heading"><span class="label">Type</span></div>
+            {% for t, label in types.items() %}{{ check("type", t, label, type_counts[t]) }}{% endfor %}
+        </div>
+
+        <div class="facet">
+            <div class="facet-heading"><span class="label">Objective</span></div>
+            {% for k, label in kinds.items() %}{{ check("kind", k, label, kind_counts[k]) }}{% endfor %}
+        </div>
+
+        <div class="facet">
+            <div class="facet-heading"><span class="label">Model features</span></div>
+            {{ check("flag", "sbc", "Symmetry-breaking constraints", sbc_count) }}
+            {{ check("flag", "rc", "Redundant constraints", rc_count) }}
+        </div>
+
+        <button class="button is-small is-fullwidth" id="reset" type="button">Clear all filters</button>
+    </aside>
+
+    <section class="column">
+        <div class="level is-mobile mb-3">
+            <div class="level-left">
+                <h1 class="title is-4 mb-0">Problems</h1>
+            </div>
+            <div class="level-right">
+                <p class="has-text-grey" id="result-count" aria-live="polite">{{ problems | length }} problems</p>
+            </div>
+        </div>
+        <p class="mb-4">
+            {{ site.problem_count }} problems and {{ site.instance_count }} instances from the MiniZinc Challenge, {{ site.first_year }}–{{ site.last_year }}.
+            Each problem can be opened in the MiniZinc Playground or downloaded from GitHub.
+        </p>
+        {{ problem_table(problems, root, filterable=true) }}
+        <p class="has-text-grey has-text-centered py-6 is-hidden" id="no-results">No problems match these filters.</p>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ root }}static/list.js"></script>
+{% endblock %}

@@ -56,9 +56,9 @@ The solver chooses:
 
 The model minimizes:
 
-\[
-\text{objective} = \sum\_{r \in Res} cost[r] \cdot rcap[r]
-\]
+$$
+\text{objective} = \sum_{r \in Res} cost[r] \cdot rcap[r]
+$$
 
 Important modeling detail: cost is charged for **available capacity**, not actual realized utilization over time.
 

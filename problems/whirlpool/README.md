@@ -1,10 +1,10 @@
 # Whirlpool (extended, perfect diagonal) — beginner-friendly model guide
 
 ## What problem is this model solving?
-This MiniZinc model encodes a **number arrangement puzzle** on an \(n \times n\) grid.
+This MiniZinc model encodes a **number arrangement puzzle** on an $n \times n$ grid.
 
-You must place all numbers from \(1\) to \(n^2\), each exactly once, so that:
-- every local \(2 \times 2\) block has a consistent clockwise or counterclockwise “whirlpool” order,
+You must place all numbers from $1$ to $n^2$, each exactly once, so that:
+- every local $2 \times 2$ block has a consistent clockwise or counterclockwise “whirlpool” order,
 - each concentric ring (outer border, then next inner border, etc.) also follows that whirlpool ordering,
 - and both main diagonals have a prescribed “perfect diagonal” sum.
 
@@ -20,9 +20,9 @@ The model is a **satisfaction problem** (`solve ... satisfy`): it looks for any 
 ## Key modeling idea: the `whirlpool(...)` predicate
 The predicate takes a sequence and counts how many adjacent pairs are increasing:
 
-\[
+$$
 \sum_{i=1}^{k} [x_i < x_{i+1}] \in \{1, k-1\}
-\]
+$$
 (with wrap-around from last back to first).
 
 Interpretation:

@@ -47,9 +47,9 @@ The model expects the following inputs:
 
 The objective is:
 
-\[
+$$
 \text{objective} = \sum_{city} \text{travelCost}[city] + \sum_{product} \text{purchaseCost}[product]
-\]
+$$
 
 So the solver balances cheaper product prices against extra travel, and vice versa.
 

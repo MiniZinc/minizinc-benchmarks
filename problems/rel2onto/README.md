@@ -69,9 +69,9 @@ The final solution balances matching quality and tree cost.
 
 The model **minimizes**:
 
-\[
+$$
 \texttt{objective} = \texttt{w} + \texttt{wm}
-\]
+$$
 
 where:
 

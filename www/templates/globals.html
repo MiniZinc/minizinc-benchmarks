@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Global constraints · {% endblock %}
+
+{% block content %}
+<h1 class="title">Global constraints</h1>
+<p class="mb-5">
+    The global constraints each model uses, as reported by MiniZinc's model interface.
+    Select one to see the problems that use it.
+</p>
+<div class="global-list">
+    {% for g in globals %}
+    <a class="global-item" href="{{ g }}/">
+        <code>{{ g }}</code>
+        <span class="tag is-rounded">{{ global_counts[g] }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

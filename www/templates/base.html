@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}MiniZinc Benchmarks</title>
+    {% block meta %}
+    <meta name="description" content="Browse the MiniZinc benchmark models and instances from the MiniZinc Challenge, by challenge year and global constraint.">
+    {% endblock %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="{{ root }}static/site.css">
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <nav class="navbar has-shadow" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item has-text-weight-semibold" href="{{ root }}">MiniZinc Benchmarks</a>
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="nav-menu">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div id="nav-menu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item{% if nav == 'problems' %} is-active{% endif %}" href="{{ root }}">Problems</a>
+                <a class="navbar-item{% if nav == 'globals' %} is-active{% endif %}" href="{{ root }}globals/">Global constraints</a>
+                <a class="navbar-item{% if nav == 'challenges' %} is-active{% endif %}" href="{{ root }}challenges/">Challenges</a>
+            </div>
+            <div class="navbar-end">
+                <a class="navbar-item" href="https://www.minizinc.org/">MiniZinc</a>
+                <a class="navbar-item" href="https://play.minizinc.dev/">Playground</a>
+                <a class="navbar-item" href="{{ site.repo_url }}">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    {% block body %}
+    <main class="section">
+        <div class="container is-fluid">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    {% endblock %}
+
+    <footer class="footer site-footer">
+        <div class="content has-text-centered is-size-7">
+            Models and data used in the MiniZinc Challenge {{ site.first_year }}–{{ site.last_year }}.
+            Built from <a href="{{ site.commit_url }}"><code>{{ site.commit }}</code></a> on {{ site.built }}.
+            Metadata for all problems: <a href="{{ root }}problems.json">problems.json</a>.
+        </div>
+    </footer>
+    <script src="{{ root }}static/nav.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

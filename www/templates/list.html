@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_table.html" import problem_table %}
+
+{% block title %}{{ heading }} · {% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="breadcrumbs">
+    <ul>
+        {% if nav == "globals" %}
+        <li><a href="{{ root }}globals/">Global constraints</a></li>
+        {% else %}
+        <li><a href="{{ root }}challenges/">Challenges</a></li>
+        {% endif %}
+        <li class="is-active"><a href="#" aria-current="page">{{ heading }}</a></li>
+    </ul>
+</nav>
+<p class="is-size-7 has-text-grey is-uppercase">{{ kicker }}</p>
+<h1 class="title">{% if nav == "globals" %}<code>{{ heading }}</code>{% else %}{{ heading }}{% endif %}</h1>
+<p class="mb-4">
+    {{ problems | length }} problem{{ "s" if problems | length != 1 }},
+    {{ problems | sum(attribute="instance_count") }} instances across all challenges.
+    <a href="{{ root }}{{ filter_url }}">Combine with other filters</a>
+</p>
+{{ problem_table(problems, root) }}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Challenges · {% endblock %}
+
+{% block content %}
+<h1 class="title">MiniZinc Challenge</h1>
+<p class="mb-5">The problems and instances used in each year of the MiniZinc Challenge.</p>
+<table class="table is-hoverable">
+    <thead>
+        <tr>
+            <th>Year</th>
+            <th class="has-text-right">Problems</th>
+            <th class="has-text-right">Instances</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for y in years %}
+        <tr>
+            <td><a href="{{ y }}/">{{ y }}</a></td>
+            <td class="has-text-right">{{ year_counts[y] }}</td>
+            <td class="has-text-right">{{ year_instances[y] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if excluded %}
+<div class="notification mt-5 excluded-note" id="excluded">
+    <h2 class="title is-5">Excluded problems</h2>
+    <p>
+        Some Challenge problems are not included in the benchmarks, so the counts above are lower than the
+        number of problems and instances that ran in those years. Their instances are machine generated: each
+        is a complete, self-contained model rather than a model with separate data, and they have no
+        descriptions. They are kept in the <a href="{{ site.repo_url }}/tree/{{ site.ref }}/excluded"><code>excluded</code></a>
+        directory of the repository.
+    </p>
+    <table class="table is-narrow mt-3">
+        <thead>
+            <tr>
+                <th>Problem</th>
+                <th>Challenges</th>
+                <th class="has-text-right">Instances</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in excluded %}
+            <tr>
+                <td><a href="{{ e.url }}"><code>{{ e.name }}</code></a></td>
+                <td>{{ e.years | reverse | join(", ") }}</td>
+                <td class="has-text-right">{{ e.instance_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

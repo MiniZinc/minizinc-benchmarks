@@ -1,0 +1,41 @@
+{% macro problem_table(problems, root, filterable=false) %}
+<div class="table-container">
+    <table class="table is-fullwidth is-hoverable problem-table" id="problem-table">
+        <thead>
+            <tr>
+                <th{% if filterable %} data-sort="name" class="sortable" aria-sort="ascending"{% endif %}>Problem</th>
+                <th{% if filterable %} data-sort="type" class="sortable"{% endif %}>Type</th>
+                <th{% if filterable %} data-sort="kind" class="sortable"{% endif %}>Objective</th>
+                <th{% if filterable %} data-sort="latest" class="sortable"{% endif %}>Challenges</th>
+                <th>Global constraints</th>
+                <th{% if filterable %} data-sort="instances" class="sortable has-text-right"{% else %} class="has-text-right"{% endif %}>Instances</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in problems %}
+            <tr data-name="{{ p.name }}" data-type="{{ p.type }}" data-kind="{{ p.kind }}"
+                data-years="{{ p.years | join(' ') }}" data-globals="{{ p.globals | join(' ') }}"
+                data-rc="{{ p.rc | int }}" data-sbc="{{ p.sbc | int }}" data-instances="{{ p.instance_count }}"
+                data-search="{{ (p.name ~ ' ' ~ p.title ~ ' ' ~ p.summary ~ ' ' ~ (p.globals | join(' '))) | lower }}">
+                <td class="problem-cell">
+                    <a class="has-text-weight-semibold" href="{{ root }}problems/{{ p.name }}/">{{ p.title }}</a>
+                    <div class="is-size-7 has-text-grey"><code>{{ p.name }}</code></div>
+                    {% if p.summary %}<p class="summary is-size-7">{{ p.summary }}</p>{% endif %}
+                </td>
+                <td>{{ p.type_label }}</td>
+                <td>{{ p.kind_label }}</td>
+                <td class="years-cell">
+                    {% for y in p.years | reverse %}<a class="year" href="{{ root }}challenges/{{ y }}/">{{ y }}</a>{% if not loop.last %} {% endif %}{% endfor %}
+                </td>
+                <td>
+                    <div class="tags">
+                        {% for g in p.globals %}<a class="tag is-link is-light" href="{{ root }}globals/{{ g }}/">{{ g }}</a>{% endfor %}
+                    </div>
+                </td>
+                <td class="has-text-right">{{ p.instance_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endmacro %}

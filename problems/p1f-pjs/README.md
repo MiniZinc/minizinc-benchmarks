@@ -2,7 +2,7 @@
 
 ## Overview
 
-This MiniZinc model looks for a **perfect 1-factorization** of the complete graph \(K_n\).
+This MiniZinc model looks for a **perfect 1-factorization** of the complete graph $K_n$.
 
 In simple terms:
 

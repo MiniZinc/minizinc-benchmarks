@@ -48,9 +48,9 @@ The model also contains many assertions to validate data consistency (for exampl
 ## Objective
 Yes, this model has an objective. It minimizes:
 
-\[
+$$
 \texttt{objective} = \texttt{delay\_obj} + \texttt{skip\_obj}
-\]
+$$
 
 Where:
 - `delay_obj` is total absolute deviation from each service’s ideal end time.

@@ -2,9 +2,9 @@
 
 ## Overview
 
-The **Peaceable Queens** problem asks: on an \(n \times n\) chessboard, how many queens of two colors (black and white) can be placed so that queens of opposite colors never attack each other?
+The **Peaceable Queens** problem asks: on an $n \times n$ chessboard, how many queens of two colors (black and white) can be placed so that queens of opposite colors never attack each other?
 
-This model maximizes the number of black queens, with the rule that the number of black and white queens must be equal. So if the objective is \(k\), the board contains \(k\) black queens and \(k\) white queens.
+This model maximizes the number of black queens, with the rule that the number of black and white queens must be equal. So if the objective is $k$, the board contains $k$ black queens and $k$ white queens.
 
 ## What the model represents
 

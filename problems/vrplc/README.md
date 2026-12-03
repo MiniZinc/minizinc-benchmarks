@@ -53,9 +53,9 @@ The model builds feasible routes for `V` vehicles over `P` pickup-delivery pairs
 
 The model **minimizes total travel time**:
 
-\[
+$$
 \text{objective} = \sum_{i \in \text{RSNODES}} time[i, succ[i]]
-\]
+$$
 
 So it seeks the lowest route travel-time cost while satisfying all routing, timing, capacity, and congestion constraints.
 
