@@ -12,7 +12,7 @@ This problem has important applications in:
 
 The edit distance used in this model is the **insertion/deletion (indel) distance**: the minimum number of single-character insertions and deletions required to transform one string into another. Unlike standard Levenshtein distance, substitutions are not allowed as a single atomic operation; a substitution must be performed as a deletion followed by an insertion.
 
-Strings of varying length are represented within fixed-size arrays by padding shorter strings with a special null character (encoded as `0`). The model uses zero-skipping recurrence branches, but its boundary conditions count all array positions and zeros are not required to be a trailing suffix. The resulting score is therefore not guaranteed to equal ordinary indel distance on unpadded strings.
+Strings of varying length are represented within fixed-size arrays by padding shorter strings with a special null character (encoded as `0`). The model uses zero-skipping recurrence branches, but its boundary conditions count all array positions and zeros are not required to be a trailing suffix. When both arrays have the same length, the input string is non-empty and all zeros are trailing (true of every supplied input string), the recurrence gives exactly the indel distance of the unpadded strings. A median with interior zeros can be scored above its true indel distance (never below, in exhaustive tests up to length 6 and 200,000 random tests up to length 12), so the optimal objective is still the true median-string optimum.
 
 ## Parameters
 
@@ -48,7 +48,7 @@ The `lcs_global` predicate uses a dynamic-programming recurrence resembling inde
 - If the second string has a padding character at position `j` (`S2[j] = 0`): the position is skipped (`T[i,j] = T[i,j-1]`).
 - Otherwise: the best of an insertion or deletion is taken (`T[i,j] = min(T[i-1,j]+1, T[i,j-1]+1)`).
 
-> **Note:** The predicate is named `lcs_global`, which may suggest a relationship to Longest Common Subsequence (LCS). The indel edit distance between two strings is indeed equal to `|S1| + |S2| − 2 × LCS(S1, S2)`, so the two formulations are mathematically equivalent for ordinary unpadded strings, but the boundary and zero handling here need separate verification. A reviewer familiar with the original source of this model may be able to clarify the naming choice.
+> **Note:** The predicate is named `lcs_global`, which may suggest a relationship to Longest Common Subsequence (LCS). The indel edit distance between two strings is indeed equal to `|S1| + |S2| − 2 × LCS(S1, S2)`, so the two formulations are mathematically equivalent for ordinary unpadded strings. With trailing padding the zero-skipping branches reduce `T[u1,u2]` to `T[l1,l2]` for the unpadded lengths `l1`, `l2`, so the result is the ordinary indel distance (see the note on interior zeros above). A reviewer familiar with the original source of this model may be able to clarify the naming choice.
 
 ## References
 

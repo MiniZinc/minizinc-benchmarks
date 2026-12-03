@@ -43,7 +43,7 @@ This problem is related to the **Prize-Collecting Traveling Salesman Problem (PC
 
 The route is represented using **successor variables**: `succ[i]` gives the house Mario visits immediately after house `i`. Houses that Mario does not visit are given a self-loop (`succ[i] = i`), effectively removing them from the route.
 
-The global constraint `subcircuit(succ)` ensures that the visited houses form a single valid path (no branching, no disconnected segments). By additionally fixing `succ[LuigiHouse] = MarioHouse`, the circuit corresponds to a directed path from Mario to Luigi plus the closing arc. The closing arc remains included in the fuel sum, as do self-loop costs.
+The global constraint `subcircuit(succ)` ensures that the visited houses form a single valid path (no branching, no disconnected segments). By additionally fixing `succ[LuigiHouse] = MarioHouse`, the circuit corresponds to a directed path from Mario to Luigi plus the closing arc. The closing arc remains included in the fuel sum, as do self-loop costs; in every supplied instance `conso[LuigiHouse,MarioHouse] = 0` and the diagonal of `conso` is all zero, so `fuel` equals the cost of the Mario-to-Luigi path alone.
 
 ## Objective
 

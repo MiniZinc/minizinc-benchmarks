@@ -49,7 +49,7 @@ This model addresses the problem of finding a matching that minimises the number
 1. **Preference list channeling**: Each resident (single or couple) is assigned to exactly one position on their preference list, or is left unmatched.
 2. **Consistency**: Resident assignments and hospital assignments are mutually consistent — if a resident is assigned to a hospital, that hospital also records the assignment.
 3. **Capacity**: No hospital is assigned more residents than its capacity.
-4. **Blocking pair counting**: The sum of blocking-pair flags across valid preference positions equals `num_bp`. Each encoded blocking condition implies its flag, but the converse is not enforced, so the actual number of blocking pairs can be lower.
+4. **Blocking pair counting**: The sum of blocking-pair flags across valid preference positions equals `num_bp`. Each encoded blocking condition implies its flag, but the converse is not enforced, so the actual number of blocking pairs can be lower. Because unforced flags may be set freely, the constraint is equivalent to "at most `num_bp` encoded blocking pairs" whenever the number of flag positions is at least `num_bp`; every supplied instance has `num_bp = 1` and at least 243 flag positions.
 5. **Blocking pair definitions**: Four types of blocking pairs are modelled (Types 1, 2a/2b, 3a, 3bcd), covering all combinations where a resident (or couple) and hospital(s) would mutually prefer each other, accounting for the special case where both members of a couple apply to the same hospital.
 
 ## Objective

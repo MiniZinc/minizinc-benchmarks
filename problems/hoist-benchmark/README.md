@@ -20,7 +20,7 @@ This model is an optimisation model. Key challenges include:
 | ------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `Multiplier` | A scaling factor used to create larger instances by repeating the tank sequence; `Multiplier=1` is the base problem |
 | `Hoists`     | The number of hoists (cranes) available on the track                                                                |
-| `Capacity`   | Upper bound on each cycle-offset variable `B[i]`   |
+| `Capacity`   | Upper bound on each cycle-offset variable `B[i]`; together with constraint 6 this limits each tank to holding at most `Capacity` parts at once |
 | `J`          | The total number of parts (jobs) simultaneously in the system                                                       |
 | `Ninner`     | The number of treatment tanks in the base instance                                                                  |
 | `tmin[i]`    | Minimum soaking time for a part in tank `i`                                                                         |
@@ -52,7 +52,7 @@ Minimise `objective`, the cycle period. A shorter cycle period means parts are p
 3. **Capacity limit**: The model constrains `0 <= B[i] <= Capacity` and `sum(B) <= J`, where `J` is the input number of simultaneous jobs.
 4. **No-clash — ordering**: For each `i > j`, if `hoist[i] <= hoist[j]`, the actions must be separated by loaded and empty travel times. If `hoist[i] > hoist[j]`, this particular disjunction is automatically satisfied.
 5. **No-clash — across cycle boundaries**: For the same pairs with `hoist[i] <= hoist[j]`, two inequalities impose separation across the cycle boundary.
-6. **Same-tank delay**: When two consecutive tank positions are served, the timing must respect the travel-up and travel-down delays of the hoist at shared positions.
+6. **Tank occupancy**: `r[i] <= r[i-1]+f(i-1) + p_ub*(Capacity-B[i])`. Tank `i` holds at most `B[i]+1` parts at once, and at most `B[i]` if the removal from it happens no later in the cycle than the drop-off into it. So when `B[i] = Capacity` the removal from tank `i` must occur no later than the drop-off into tank `i` in the same cycle; this keeps the tank occupancy at most `Capacity`. Despite the source comment ("add delays while hoists go up and down"), no extra up/down delay is modelled: the removal may coincide with the drop-off.
 7. **Symmetry breaking**: The first hoist assignment is fixed to hoist 1, reducing equivalent solutions.
 
 ## References
@@ -67,4 +67,4 @@ This model accompanies the following publications by M. Wallace and N. Yorke-Smi
 
 ## Instance Naming Convention
 
-Data files are named `PU_M_H_X.json`, where `M` is the `Multiplier`, `H` is the number of `Hoists`, and `X` is an instance index. For example, `PU_2_4_3.json` is instance 3 with multiplier 2 and 4 hoists.
+Data files are named `PU_M_H_X.json`, where `M` is the `Multiplier`, `H` is the number of `Hoists`, and `X` is the `Capacity` (this holds for every supplied instance). For example, `PU_2_4_3.json` has multiplier 2, 4 hoists and capacity 3.

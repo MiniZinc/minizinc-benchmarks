@@ -53,7 +53,9 @@ So it tries to maximize the number of handsets connected through non-overloaded 
 ## Notes and uncertainty
 
 - This explanation is based on the model structure in `tower.mzn` only; no external problem statement was found in this folder.
-- The model includes custom helper logic (`arg_max`, `min_transmit_power`) whose intent appears to be selecting towers/power thresholds from boolean conditions; this interpretation is inferred from code patterns.
+- `power` is declared over `0..maxpower`, but `effective_power` is indexed `1..10`. Because `signal_strength(t,h)` is evaluated for every tower when `tower` is defined, the out-of-range index removes 0: the compiled FlatZinc gives every `power[t]` the domain `1..10`. Level 1 has `effective_power = 0`, so in effect it switches the tower off.
+- `tower[h]` uses the standard-library `arg_max` over variable signal strengths, which returns the least tower index on ties. For example, if every tower gives a handset zero signal, the handset is assigned to the first tower.
+- The custom par `arg_max` over Booleans returns the first `true` index. `min_transmit_power` therefore returns the smallest power level that meets `min_signal_strength`, or 11 (unreachable, so the tower cannot serve that handset) if no level does. In all 15 supplied instances `min_signal_strength = 5`, all distances are positive, and every handset can be served by at least one tower at some power level.
 - Some implementation details (e.g., scaling/rounding choices and nonlinear power curve) may represent modeling trade-offs rather than physical radio realism.
 
 ## References identifiable from the model

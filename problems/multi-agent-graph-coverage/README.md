@@ -38,7 +38,8 @@ A derived parameter `makespan` provides an upper bound on the total time, calcul
 - **Scanning requires traversal**: A drone can only scan an edge it actually visits (not self-looped).
 - **Complete coverage**: Every undirected connection must be scanned — at least one drone must scan either direction of every edge pair.
 - **No double scanning**: A drone cannot scan both an edge and its reverse. It may traverse both directions.
-- **Traversal time bound**: The combined time for a drone to traverse an edge and its reverse is bounded, preventing redundant back-and-forth travel.
+- **Traversal time bound**: `traverse[d,e] + traverse[d,reverse[e]] <= (scanmultiplier+1)*length[e]`. With symmetric lengths and `scanmultiplier > 1` this only forbids scanning both directions, so it is redundant with the previous constraint; it does not limit travel.
+- **No unscanned U-turns**: A drone may move from an edge directly onto its reverse only if it scans the edge.
 
 ## Objective
 
@@ -46,9 +47,9 @@ Minimise `endtime` — the time at which the last drone in the fleet completes i
 
 ## Notes and Uncertainties
 
-- The model uses `alldifferent` on each drone's `next` array, together with time propagation, to constrain route structure; zero-duration edges deserve special care. A commented-out alternative using `subcircuit` is also present; the current formulation differs slightly and its exact behaviour in edge cases may warrant review by an expert.
+- The model uses `alldifferent` on each drone's `next` array, together with time propagation, to constrain route structure. Each drone traverses each directed edge at most once. A zero-length edge would allow disconnected zero-duration cycles, but every supplied instance has `scanmultiplier = 2` and minimum edge length at least 5, so routes are simple paths from `end` back to `end`. A commented-out alternative using `subcircuit` is also present; the current formulation differs slightly and its exact behaviour in edge cases may warrant review by an expert.
 - Several ideas and alternative constraints appear commented out in the source, indicating the model is under active development. In particular, a constraint that would prevent drones from scanning the same undirected connection (i.e. more than one drone scanning the same pair) is commented out, meaning redundant scanning by different drones is currently permitted.
-- The `makespan` upper bound is a heuristic estimate and may not always be tight.
+- The `makespan` upper bound is not guaranteed to admit a solution for `n > 2`. Every supplied instance has `n = 2`, symmetric edge lengths, and a connected edge graph. There, `makespan` equals the time for one drone to traverse every directed edge once and scan one direction of each pair, so the bound admits a feasible solution. It is far from tight: the smallest instance has optimum 147 against a bound of 405.
 
 ## Possible Literature
 

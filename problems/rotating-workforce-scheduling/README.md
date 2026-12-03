@@ -37,7 +37,7 @@ A helper array `repeated_schedule` appends the first two weeks of the schedule t
 
 4. **Weekend rest** — At least one out of every three consecutive weekends (Saturday + Sunday) must be fully off (`sliding_sum` over a Boolean weekend-free indicator).
 
-5. **Night-shift limit** — The automaton allows at most three consecutive night shifts. A rest day separates night shifts from day/evening shifts in either direction. This is modelled as a finite automaton with five states using the `regular` constraint.
+5. **Night-shift limit** — The automaton allows at most three consecutive night shifts. A rest day separates night shifts from day/evening shifts in either direction. This is modelled as a finite automaton with five states using the `regular` constraint. The model's comment ("At most 2 night-shifts in a row") and its per-state comments disagree with the transition table, which accepts three consecutive nights. With a two-night automaton, CP-SAT still found solutions for `e-25-s-7`, `e-30-s-9` and `e-90-s-2` within 60 s but none for `e-80-s-1` or `e-100-s-2`; the original model solves all five.
 
 ## No Objective Function
 

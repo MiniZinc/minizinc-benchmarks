@@ -35,7 +35,7 @@ The model allows up to `n` candidate pennies and decides how many of them to act
    All computed pair distances must be different (`all_different(distances)`).
 
 3. **Coordinate consistency**  
-   `xy[i]` is computed from `x[i]` and `y[i]` as above. Its domain excludes `(1,1)` even though the coordinate domains include it.
+   `xy[i]` is computed from `x[i]` and `y[i]` as above. Its domain excludes `(1,1)` even though the coordinate domains include it. This does not change the optimum: at most two corners can be occupied (three corners give two equal distances), so a rotation or reflection of any solution leaves `(1,1)` empty.
 
 4. **Presence consistency**  
    A penny is marked present exactly when its coordinates and position exist.

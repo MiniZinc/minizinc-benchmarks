@@ -45,7 +45,7 @@ From these, two derived quantities are computed:
 
 ## Constraints
 
-1. **Generalised Precedence Constraints**: For each precedence relation, the model computes whether the raw start times meet the latency, then uses that Boolean in an inequality on the iteration indices and supplied distance.
+1. **Generalised Precedence Constraints**: For each precedence relation, the model computes whether the raw start times meet the latency, then uses that Boolean in an inequality on the iteration indices and supplied distance. Reading the absolute start of task `i` as `s[i] + k[i]*period`, this encoding is exact for latencies 0 and 1, but for larger latencies it is a relaxation: it allows `k` to differ by one iteration where two are needed. All supplied instances have latencies 0, 1 and 3.
 
 2. **Non-overlapping (Redundant)**: If two tasks together require more of some resource than is available, they cannot run at the same time. This constraint is redundant (implied by the cumulative constraint) but is included to help the solver.
 

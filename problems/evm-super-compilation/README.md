@@ -68,7 +68,7 @@ The model enforces:
 6. **Precedence** — memory load/store instructions must appear in the correct relative order.
 7. **Bounds on instruction counts** — upper and lower bounds on how many times each opcode can appear, derived from data dependencies.
 8. **Null propagation** — empty stack slots follow structural rules across steps.
-9. **Dominance / shrinking** — the model enables several shrinking and immediately-pop rules intended to remove dominated programs. Their soundness for arbitrary instances is not established here.
+9. **Dominance / shrinking** — the model enables several shrinking and immediately-pop rules intended to remove dominated programs. Their soundness for arbitrary instances is not established here. Disabling `unary_shrink`, `binary_shrink` and `pop_unused` and dropping `maxdupassumption` (which sets the DUP/POP occurrence bounds) left the proven optimum unchanged on the two small supplied instances: `BDARUMA_..._284_170_0` (11) and `isolated_block_6_0` (13), with cp-sat. On the three larger instances the relaxed model found no solution within 60 s, so they could not be compared.
 
 ---
 

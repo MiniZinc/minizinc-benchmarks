@@ -49,6 +49,6 @@ $$\min \sum_{i=1}^{n} x_i$$
 
 ## Notes
 
-- The comments call the leaf-node and biconnected-component constraints redundant. They are enforced unconditionally, and their validity as implied constraints depends on the input route and component data.
+- The comments call the leaf-node and biconnected-component constraints redundant. They are enforced unconditionally, so their validity as implied constraints depends on the input data. Both are implied for every supplied instance: each `leaf_nodes` entry is exactly a node that is never a route interior (the lists match exactly), so coverage forces it to be a monitor. The single `bi_comp` entry (in `rocketfuel_rf1755`) has only nodes whose every covering route has an endpoint inside the component. The other four instances have `b = 0`.
 - This problem is related to the broader literature on **network tomography** and **identifying codes** in graphs. The 1-identifiability condition is closely connected to work on monitor placement for end-to-end network measurement (see, e.g., Bejerano & Rastogi, _Robust Monitoring of Link States in MPLS/IP Networks_, IEEE INFOCOM 2003, and later work on identifying codes for network monitoring).
 - If you are familiar with the specific paper or dataset this instance originates from, please update this README with the appropriate citation.

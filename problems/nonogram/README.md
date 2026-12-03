@@ -18,4 +18,4 @@ Each row and column must be accepted by a `regular` constraint whose automaton i
 
 ## Objective and output
 
-The model seeks any satisfying grid; it has no optimization objective. Its output uses `.` for empty cells and `x` for filled cells. The output loop indexes `A` as `A[r,c]` with `r in 1..X` and `c in 1..Y`, although the grid is declared with dimensions `Y × X`. Consequently, the output loop can access an invalid index for a rectangular instance; it is not merely a display transpose.
+The model seeks any satisfying grid; it has no optimization objective. Its output uses `.` for empty cells and `x` for filled cells. The output prints `Y` lines of `X` cells, one line per row of `A`.

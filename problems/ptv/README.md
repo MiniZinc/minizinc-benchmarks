@@ -88,8 +88,8 @@ Then the solver minimizes `objective`.
 
 Some semantics are inferred from code structure rather than explicit comments/specification:
 
-- Station order appears to be numeric (`trips[i,2] <= st < trips[i,3]`) and likely represents direction along a corridor; this may not cover bidirectional or branching paths unless encoded consistently in data.
-- The fallback selects the lowest service index in a generated set and assumes the set is nonempty; it selects the earliest by time only if indices are ordered accordingly.
+- Station order appears to be numeric (`trips[i,2] <= st < trips[i,3]`) and likely represents direction along a corridor; this may not cover bidirectional or branching paths unless encoded consistently in data. In every supplied instance, every trip has origin index < destination index.
+- The fallback selects the lowest service index in a generated set and assumes the set is nonempty. In all five supplied instances the set is nonempty for every passenger. Service indices follow departure order within each line at every station, but not across lines, so for about 116–120 passengers per instance the fallback is not the earliest departure. In all of those cases the earliest compatible departure is still allowed because it lies in the time window.
 - Crowding thresholds (`265`, `529`, `663`, `800`) are hard-coded; their operational meaning (seated capacity, comfort level, safety threshold, etc.) is not documented in the model.
 - `pax` has domain `0..MAX_PAX`, so counts above `MAX_PAX` are infeasible; this is a hard bound in addition to the crowding penalty.
 

@@ -51,12 +51,12 @@ $$\text{minimise} \quad \sum_{p=1}^{T-1} \texttt{change\_cost\_for\_period}[p] \
 - No order may be produced after its due date.
 - The `production_period` variables are consistent with the `production_by_order` schedule.
 - Inventory periods are derived from the difference between an order's due date and its actual production period.
-- The model charges `change_cost[production_order[p], production_order[p+1]]` for every adjacent pair of periods. Idle periods repeat the previous order, so diagonal and zero-index costs must have suitable values if idle time is meant to incur no change cost.
-- **Symmetry breaking**: among multiple orders for the same item type, the model fixes them to be produced in a predefined order (earlier orders produced first), which assumes the input order grouping and ordering are appropriate for the instance, including its due dates.
+- The model charges `change_cost[production_order[p], production_order[p+1]]` for every adjacent pair of periods. Idle periods repeat the previous order, so diagonal and zero-index costs must have suitable values if idle time is meant to incur no change cost. In every supplied instance, row 0 and column 0 of `change_cost` are zero, `change_cost[i,j]` depends only on the item types of `i` and `j`, and it is zero for orders of the same type (including the diagonal), so idle periods add no cost.
+- **Symmetry breaking**: among multiple orders for the same item type, the model fixes them to be produced in a predefined order (earlier orders produced first), which assumes the input order grouping and ordering are appropriate for the instance, including its due dates. Every supplied instance lists orders grouped by item type in the sequence used by `order_number`, with nondecreasing due dates within each type; together with type-dependent change costs, a swap argument shows that this ordering removes no optimal solutions on these instances.
 
 ## Instance Data
 
-The included data files (`pigment15a–d`, `pigment20a–c`, `pigment30a–c`) are instances involving pigment manufacturing, a motivating application for this problem class. The numeric suffix indicates the number of orders in the instance.
+The included data files (`pigment15a–d`, `pigment20a–c`, `pigment30a–c`) are instances involving pigment manufacturing, a motivating application for this problem class. The numeric suffix indicates the number of periods (`nb_periods`); the number of orders is between 11 and 19.
 
 ## References
 

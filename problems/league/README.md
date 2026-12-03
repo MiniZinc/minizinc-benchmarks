@@ -55,7 +55,7 @@ The central decision is the `assign_to` array — once players are assigned to g
 1. **Group size** — Every group contains either `n_persons_in_group` or `n_persons_in_group − 1` players, ensuring a balanced partition.
 2. **Ranking spread** — `rank_diff[g]` is computed as the difference between the maximum and minimum ranking within each group.
 3. **Country counting** — `countries_in_group[g]` counts how many distinct countries appear in group `g` using the auxiliary binary array `countries_in_group_tmp`.
-4. **Group ordering** — Both the minimum ranks and maximum ranks must be nondecreasing across groups. For groups with crossing rank ranges, no permutation satisfies both orderings; this rule can exclude groupings beyond simply removing symmetric copies.
+4. **Group ordering** — Both the minimum ranks and maximum ranks must be nondecreasing across groups. If one group's rank range lies strictly inside another's (smaller minimum and larger maximum), no permutation of the groups satisfies both orderings, so this rule can exclude groupings beyond simply removing symmetric copies. Such nested groupings can always be rearranged without increasing the total rank spread, but country counts may change. On the five smallest instances (`model15-4-3`, `model20-3-5`, `model20-5-4`, `model30-4-6`, `model30-8-4`), CP-SAT proves the same optimum with and without this rule; this is evidence, not a proof, for the other instances.
 
 ---
 
@@ -65,16 +65,16 @@ The model **minimises** the following combined objective:
 
 $$\text{objective} = 100 \times \sum_{g} \text{rank\_diff}[g] \;-\; \sum_{g} \text{countries\_in\_group}[g]$$
 
-- The **first term** (weighted by 100) drives the solver to find groups where players have similar skill levels. The coefficient favors reducing the total spread, but the model does not establish that it dominates every possible difference in country counts.
+- The **first term** (weighted by 100) drives the solver to find groups where players have similar skill levels. The total country count lies between `n_groups` and `n`, so it can vary by at most `n - n_groups`. This is below 100 (at most 66) in every supplied instance, so for these instances the objective is lexicographic: ranking spread first, then country diversity.
 - The **second term** (subtracted, so maximised) rewards diversity by favouring assignments where each group contains players from many different countries.
 
-The objective also has domain `1..100000`, so assignments with scores outside that range are excluded.
+The objective also has domain `1..100000`, so assignments with scores outside that range are excluded. For every supplied instance this bound excludes no assignment: the group sizes rule out a total spread of 0 in every instance (and of 1 for `model100-21-12`), so the objective is always positive, and `100 × n_groups × (max(ranking) − min(ranking))` is at most 68000.
 
 ---
 
 ## Instance Naming
 
-The provided data instances follow the naming convention `model{n}-{a}-{b}`, where `n` is the total number of players. The meaning of `{a}` and `{b}` in the filename is not entirely clear from the model alone — they may encode the number of ranking tiers or countries present in that instance. Expert clarification on the instance naming convention would be welcome.
+The provided data instances follow the naming convention `model{n}-{a}-{b}`, where `n` is the total number of players, `{a}` is the number of distinct ranking values (rankings are `1..a`) and `{b}` is the number of countries (countries are `1..b`). This holds for all supplied instances.
 
 ---
 

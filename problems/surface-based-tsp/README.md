@@ -16,7 +16,7 @@ This model selects triangles from a preprocessed triangulation. The selected tri
 
 ## Constraints
 
-A dual edge is active exactly when both incident triangles are selected. Active triangles and dual edges must form a rooted tree with `N-2` nodes and `N-3` edges. Every city has at least one selected incident triangle, and its selected local node and edge counts differ by one. For primal edges with more than two incident triangles, at most two of them may be selected.
+A dual edge is active exactly when both incident triangles are selected. Active triangles and dual edges must form a rooted tree with `N-2` nodes and `N-3` edges. Every city has at least one selected incident triangle, and its selected local node and edge counts differ by one. For primal edges with more than two incident triangles, at most two of them may be selected. In all five supplied instances every primal edge has at most two incident triangles, so that constraint is vacuous, and the triangulations are disks (`N - P + T = 1`). Each city's local dual graph is a fan: a path for a hull city and a cycle for an interior city. The local equality "selected nodes minus selected edges = 1" therefore requires the selected triangles around each city to form exactly one contiguous wedge that is not a full cycle, which puts every city on the boundary exactly once. Together with the `N-2`-triangle tree, this makes the boundary a Hamiltonian cycle. Optimal solutions for `burma14` (3323) and `ulysses16` (6900) were checked to have a 14- and 16-edge Hamiltonian boundary.
 
 ## Objective
 

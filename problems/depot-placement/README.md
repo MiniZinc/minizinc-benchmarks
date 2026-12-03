@@ -48,7 +48,7 @@ Locations are numbered 1 to `TSize`, where `TSize = 2 × (PSize + 1)`:
 - Every customer (from both warehouses) must be visited by at least one of the two trucks.
 - Each truck's tour visits distinct locations (no repeated visits to non-warehouse locations).
 - Each truck starts its tour at its own warehouse.
-- A foreign customer must be preceded by the depot unless that customer is itself the depot. The model does not explicitly require both trucks to visit the depot or model the timing of goods transfer.
+- A foreign customer must be preceded by the depot unless that customer is itself the depot. The model does not explicitly require both trucks to visit the depot or model the timing of goods transfer. For example, with the depot at warehouse A, truck A could serve B's customers without truck B ever dropping goods off. Adding the rule "if a truck visits any foreign customer, the other truck visits the depot" did not change the proven optimal objective on any of the 18 supplied instances (cp-sat). The optimal solutions found never use this loophole.
 - Neither truck is permitted to visit the other warehouse location directly.
 
 ## Objective
@@ -61,5 +61,6 @@ The data files in this benchmark are derived from well-known **TSPLIB** instance
 
 ## Notes
 
-- Each truck has `PSize+2` tour positions including its starting warehouse; the model does not explicitly impose a one-foreign-customer limit.
+- Each truck has `PSize+2` tour positions including its starting warehouse; the model does not explicitly impose a one-foreign-customer limit. A truck may stay at its warehouse in position 2 and then visit `PSize` distinct locations, or visit `PSize+1`. Coverage only requires that the two tours together visit all `2*PSize` customers, so a truck can serve several foreign customers, and some optimal solutions do. For example, truck A serves B's customers 10–12 in the st70_5 solution found.
+- The second symmetry-breaking constraint is written `TourALoc[BSize] != BWHouse`, which is already implied (truck A never visits `BWHouse`). It was presumably meant to be `TourBLoc[BSize] != BWHouse`, so tour B may still end with a redundant return to its warehouse in its last position.
 - The `AllDist` array is fixed at 14×14. The model indexes it up to `TSize = 2*(PSize+1)`, so it requires `PSize <= 6`; the supplied instances use values 4–6.

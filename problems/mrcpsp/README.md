@@ -63,7 +63,9 @@ certain others can begin (e.g. you must lay foundations before building walls).
 - **Non-overlapping constraints** (redundant): Additional constraints are posted between pairs
   of activities that cannot run simultaneously (due to resource conflicts), to help the solver
   find solutions faster. These are logically implied by the resource constraints but make
-  solving more efficient.
+  solving more efficient. For a zero-duration activity they would be stronger than `cumulative`,
+  which ignores such activities. However, every mode in all ten supplied instances has
+  duration at least 1, so this case never arises.
 
 ## Objective
 

@@ -73,8 +73,8 @@ You can reshape it into `height x width` to view row-by-row structure.
 
 ## Notes and uncertainty
 
-- The file name suggests pentominoes, but from this model alone we cannot prove the exact tile geometry (e.g., classic 12 free pentominoes) without inspecting the associated `.dzn`/project data.
-- The meaning of `filled` is inferred from bounds; it may represent a first valid tile index or pre-filled labeling convention in the dataset.
+- The tile geometry comes from the `dfa` data. Every one of the 76 tile automata in the seven supplied instances was enumerated over its board. Each accepts exactly the placements of one connected polyomino in all rotations and reflections, with the end-of-row column fixed, and treats all other tile labels the same. In every instance the tile areas sum to the board area, so a solution is an exact tiling. Instances 05–07 use the 12 free pentominoes on 6×10, 5×12 and 4×15 boards. Instances 01–02 use mixed polyominoes of sizes 1–8, and instances 03–04 pack squares (2×2 to 6×6 into 10×10, and 1×1 to 9×9 into 20×20).
+- The meaning of `filled` is inferred from bounds; it may represent a first valid tile index or pre-filled labeling convention in the dataset. `filled = 1` in every supplied instance.
 - The unusual use of multiple `regular` constraints over the same `board` likely encodes a compact intersection of automata; exact semantics depend on how `tiles`/`dfa` are generated.
 
 ## References

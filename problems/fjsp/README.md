@@ -61,7 +61,7 @@ In practical terms, it tries to finish the full set of jobs as early as possible
 
 ## Notes and assumptions
 
-This model is clear and compact, but it appears to assume that the tasks of each job are numbered in execution order, since the precedence rule links task `i` to task `i + 1`. If an instance uses a different numbering scheme, that part should be checked by another expert.
+The model assumes that each job's tasks are numbered consecutively in execution order, since the precedence rule links task `i` to task `i + 1`. The derived start-time bounds make the same assumption. All five supplied instances satisfy it: each `tasks[j]` is a contiguous range, the ranges partition `1..no_task`, and the `optts` sets partition `1..no_optt`.
 
 ## Background and possible references
 

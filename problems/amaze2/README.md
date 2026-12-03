@@ -32,9 +32,9 @@ This type of puzzle is closely related to the well-known **Numberlink** pencil p
 | Variable     | Domain | Description                                                                                                                                         |
 | ------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `path[0..M]` | `0..N` | For each cell, which pair's path passes through it. A value of `0` means the cell is not used by any path. `path[0]` is a dummy entry fixed to `0`. |
-| `next[1..M]` | `0..M` | A cell ID or 0. Intended as a successor, but not constrained to be adjacent; active cells may also point to themselves or other non-neighbour cells.                    |
+| `next[1..M]` | `0..M` | Successor cell of an active cell, or 0 for an unused cell. An end cell points to itself.                                                                                  |
 
-The intended interpretation is directed paths, but the model does not constrain `next[i]` to be a neighbour of `i`. Consequently the constraints do not by themselves guarantee a connected routing between each endpoint pair.
+Adjacency of `next` is not stated directly, but it is implied when all 2N endpoints are distinct, as in every supplied instance. Each of the `A - N` active non-start cells (where `A` is the number of active cells) needs exactly one neighbour pointing to it. Only the `A - N` active non-end cells can supply such pointers, and each points to exactly one cell. So every such pointer goes to an adjacent cell and each active non-start cell has exactly one predecessor. Following `next` from each start therefore gives an adjacent, non-repeating path to the matching end. The constraints do not exclude extra closed cycles of active cells (including two cells pointing at each other) that are labelled with a pair number but are disconnected from that pair's path. Such cycles do not change satisfiability: setting `path` and `next` to `0` on a cycle's cells leaves all constraints satisfied.
 
 ## Constraints
 
@@ -47,7 +47,7 @@ The intended interpretation is directed paths, but the model does not constrain 
 
 ## Objective
 
-This is a **satisfaction** problem — there is no objective function to minimise or maximise. The solver searches for any assignment satisfying these constraints; because successors need not be adjacent, this need not describe valid paths.
+This is a **satisfaction** problem — there is no objective function to minimise or maximise. The solver searches for any assignment satisfying these constraints. Every solution contains a valid path for each pair, but it may also contain the detached cycles described above.
 
 ## Output
 

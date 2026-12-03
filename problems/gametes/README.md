@@ -26,7 +26,7 @@ The tree is stored as a flat array of `nTreeCells` cells. Each cell can be one o
 | `Node` | An internal crossing between two child cells         |
 | `Null` | An unused (empty) slot in the tree                   |
 
-Children always have larger indices than their parent and the root must produce the target. The model does not require each non-root cell to have exactly one parent, so child cells may be shared and disconnected non-null cells are not explicitly forbidden.
+Children always have larger indices than their parent and the root must produce the target. The model does not require each non-root cell to have exactly one parent, so child cells may be shared and disconnected non-null cells are not explicitly forbidden. On the supplied instances this does not change the optimum. Each has `maxCrossovers >= nLoci - 1`, so a crossing can take any locus-wise combination of its parents, including their union. A binary DAG reaching `L` leaves needs at least `L - 1` internal nodes. The optimum is therefore the minimum number of donors covering every locus, minus one, and a plain tree attains it. Those trees also satisfy the dominance constraints, because each donor in a minimum cover contributes a locus that no other donor in the cover has. CP-SAT reached this value on the three smaller instances (3, 5 and 3).
 
 ## Parameters
 

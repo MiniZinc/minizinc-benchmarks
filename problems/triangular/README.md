@@ -49,7 +49,7 @@ The main `forall(...)` constraint enumerates triples of positions that form equi
 
 - `heart[a] + heart[b] + heart[c] <= 2`
 
-This means at least one corner of every possible equilateral triangle must be empty.
+This means at least one corner of every possible equilateral triangle must be empty. The enumeration is complete and exact. For every `n` from 1 to 15, a brute-force search over all point triples gives exactly the model's triples: all sizes and all tilted orientations, with no duplicates or out-of-grid points. For every supplied `n`, the model generates C(n+2,4) distinct valid triangles, the known total for a side-`n` triangular grid.
 
 ### 2) Ignore cells outside the triangular region
 
@@ -85,7 +85,7 @@ This makes it easier to read the selected grid points visually.
 
 - The model comment says this puzzle is “Taken from Daily Telegraph and Sunday Times.” That suggests a puzzle-style origin rather than a formally cited research benchmark in this file.
 - The variable comment says “Grid of equilateral triangulars,” which appears to mean “triangles / triangular grid points”; exact wording is slightly ambiguous but the model behavior is clear from constraints.
-- This explanation is based only on `triangular.mzn`; no accompanying data file or publication metadata was provided in the same folder at the time of writing.
+- The supplied instances (`data/n9.json` … `data/n39.json`) only set `n`; no publication metadata accompanies the model.
 
 ---
 

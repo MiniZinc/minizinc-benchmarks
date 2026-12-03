@@ -56,8 +56,8 @@ Then it prints:
 This gives both the selected per-cell dimensions and the final minimized total table height.
 
 ## Uncertainty / caveats
-- The comments say invalid padded configurations are marked with `0`, but some helper bounds filter with `>= 0` (which still includes zero). There is no constraint explicitly excluding zero-width or zero-height configurations; the model can select them whenever the variable domains permit.
-- If padding uses `0`, the model may still allow selecting those entries unless data or bounds prevent it.
+- The model comments say invalid padded configurations are marked with `0`, but all ten supplied instances pad with `-1` in both `width` and `height`. The padding always sits after the valid configurations, and no instance contains a zero width or height. Because `mincellwidth` and `mincellheight` are computed only over entries `>= 0`, the `cellwidth`/`cellheight` domains exclude `-1`, so padded configurations cannot be selected.
+- There is no constraint explicitly excluding zero-width or zero-height configurations. With `0` padding as the comment describes, those entries would be selectable. This does not arise with the supplied data.
 - The intended meaning of `mincellarea` is clear (a per-cell lower-bound idea), but that related constraint is currently disabled.
 
 ## References

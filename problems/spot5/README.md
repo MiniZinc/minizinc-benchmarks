@@ -51,7 +51,7 @@ From the objective, it appears that:
 - `p[j] = 0` means the corresponding request/choice is **not selected** (or is rejected),
 - a nonzero value means a **selected operational choice** for that request.
 
-Because the model is table-based, the exact interpretation of each nonzero value is not written explicitly in the model file. It is likely to represent things such as an instrument, mode, or feasible acquisition option.
+Because the model is table-based, the exact interpretation of each nonzero value is not written explicitly in the model file. It is likely to represent things such as an instrument, mode, or feasible acquisition option. In every supplied instance, each domain is `0..3`, `{0, 2}`, `{0, 13}` or `{0, 3}`, and the tables only use the values 0, 1, 2, 3 and 13. All costs are positive, and every table permits 0: changing any variable in an allowed tuple to 0 gives another allowed tuple. So rejecting requests never violates a table constraint, and the all-zero assignment is always feasible.
 
 ## Main constraints
 

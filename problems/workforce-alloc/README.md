@@ -20,4 +20,4 @@ Tasks in each same-allocation group share a team, and incompatible team-task ass
 
 ## Objective
 
-Minimize `sum(duration) * card(UsedTeams) + max(TimeWorked) - min(TimeWorked)`. This prioritizes fewer teams and then smaller workload dispersion among used teams, with the sum of task durations as the weight on team count.
+Minimize `sum(duration) * card(UsedTeams) + max(TimeWorked) - min(TimeWorked)`. This prioritizes fewer teams and then smaller workload dispersion among used teams, with the sum of task durations as the weight on team count. When every task has positive duration, a solution with at least two used teams has dispersion at most `sum(duration) - 1`, so the weight gives strict lexicographic priority to team count. Every supplied instance has all durations at least 15. With zero-duration tasks the priority can become a tie, and with zero total duration the team count is not optimized at all.

@@ -60,7 +60,7 @@ Staff members may have days on which they are **unavailable** (e.g. holidays, le
 ### Soft Constraints (penalised in the objective)
 
 - **Workload balance**: The number of weekdays (and weekends) each staff member is on-call should be proportional to their contracted work load. Deviations are penalised via `week_day_bt` and `weekend_bt`.
-- **Consecutive days**: Rostering the same staff member on consecutive slots is penalised via `adj_days` only for pairs starting at `1..num_days-2`. The final pair is not constrained by this penalty rule.
+- **Consecutive days**: Rostering the same staff member on consecutive slots is penalised via `adj_days` only for pairs starting at `1..num_days-2`. The final pair is not constrained by this penalty rule (`adj_days[num_days-1]` is left free and is 0 at the optimum).
 - **Wednesday before weekend**: If a staff member is on-call over a weekend, they should ideally not also be on-call the Wednesday immediately preceding it. Violations are penalised via `wed_before_weekend`.
 
 ---
@@ -75,6 +75,8 @@ The model **minimises** the `objective` variable, which is the sum of:
 - The weekend balance tolerance (`weekend_bt`).
 
 A lower objective value means a more balanced and comfortable roster.
+
+The objective domain `0..4*num_days` is not binding in the supplied instances: all use `adj_days_str = wed_before_weekend_str = 1`, so the largest possible value is at most `(num_days - 2) + ceil(num_days/5) + 2*num_days < 4*num_days`. With larger strengths the cap could cut off feasible rosters.
 
 ---
 

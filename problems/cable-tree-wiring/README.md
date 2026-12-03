@@ -31,7 +31,7 @@ The objective is the following weighted sum:
 
 $$\text{objective} = S \cdot k^3 + M \cdot k^2 + L \cdot k + N$$
 
-The coefficients express the following intended priorities, but the model does not bound the number of soft constraints to ensure that lower-order terms cannot outweigh higher-order terms. Strict lexicographic equivalence is therefore not guaranteed for arbitrary input:
+The coefficients express the following priorities. Since `0 <= M <= b-1`, `0 <= L <= k-2` and `0 <= N <= |SoftAtomicConstraints|`, the weighted sum is strictly lexicographic whenever `2*b <= k` and there are fewer than `k` soft constraints. The model does not enforce these bounds, but every supplied instance satisfies them (all cavity indices also lie in `1..k`), and the largest objective value stays below `2^31`:
 
 | Component | Priority      | Meaning                                                                                               |
 | --------- | ------------- | ----------------------------------------------------------------------------------------------------- |

@@ -50,7 +50,11 @@ Derived sets include:
    For each dimension: `placement + size <= shelf_size`.
 
 4. **Symmetry breaking**  
-   Extra constraints reduce equivalent duplicate solutions (for shelf order and identical products) to speed solving. They do not change the set of valid packings.
+   Extra constraints reduce equivalent duplicate solutions (for shelf order and identical products) to speed solving. They keep at least one representative of every packing, up to relabelling shelves and swapping identical items:
+   - Label shelves by their product counts in descending lexicographic order, and give each product's items to shelves in increasing order. This satisfies both `seq_precede_chain` and the per-product `increasing`.
+   - On each shelf, the identical items placed there form a contiguous block that can be sorted. Lower-numbered items not on that shelf can take placement `(0,0,0)` there and higher-numbered ones the shelf's far corner, so `lex_chain_lesseq` (which orders the columns, i.e. items) holds.
+
+   As a check, removing the lex constraint (or all symmetry breaking, on `toy`) gave the same optimum on `toy` (6) and `ps-25-01` (5).
 
 ## Objective
 

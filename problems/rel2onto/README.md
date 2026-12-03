@@ -51,7 +51,7 @@ The final solution balances matching quality and tree cost.
 - **Tree shape (`treep`)**
   - If an edge is selected, both its endpoints are selected.
   - Selected non-root nodes have selected adjacent parents; the root is selected and is its own parent.
-  - Parent-child 2-cycles are forbidden, but longer parent cycles are not explicitly excluded. A disconnected cycle can satisfy the selected-edge count together with the root component, so connectivity is not guaranteed by these constraints alone.
+  - Parent-child 2-cycles are forbidden, but longer parent cycles are not explicitly excluded. A disconnected cycle can satisfy the selected-edge count together with the root component, so connectivity is not guaranteed by these constraints alone. The input graph does not rule this out: in every supplied instance the subgraph on `cnodes` contains cycles (cycle rank 27). However, the proven optimal solutions found by CP-SAT for all five supplied instances are connected trees, so the optimal objective values are unaffected; non-optimal solutions may still be disconnected.
   - Redundant count constraint: number of selected edges = selected nodes − 1.
 
 - **Matching validity**

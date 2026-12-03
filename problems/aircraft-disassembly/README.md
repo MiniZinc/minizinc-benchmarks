@@ -57,7 +57,7 @@ This model is inspired by a CP Optimizer model for Aircraft Disassembly Scheduli
 
 3. **Worker availability**: Some workers may be unavailable during certain time windows (e.g., due to shift patterns or other commitments). Tasks assigned to such workers must be scheduled outside those windows.
 
-4. **Location capacity**: For each location `i`, the model applies `cumulative(start, dur, occupancy, loc_cap[i])` to **all** activities, without filtering them by `loc`. Thus every activity contributes to every location capacity constraint.
+4. **Location capacity**: For each location `i`, the model applies `cumulative(start, dur, occupancy, loc_cap[i])` to **all** activities, without filtering them by `loc`. Thus every activity contributes to every location capacity constraint, and in effect only the smallest capacity matters. It is 2 in every supplied instance, so at most 2 occupancy units can be in use at any time across the whole aircraft.
 
 5. **Mass balance**: At each relevant activity start, the model sums signed mass contributions from activities whose start times are no later, and bounds the sum by `±maxDiff`. Simultaneous starts are included together; the balance is computed from starts, not activity completion times.
 
@@ -71,7 +71,7 @@ The model minimises a **weighted combination**:
 
 $$\text{objective} = 100000 \times \max_a(\text{start}[a]) + \sum_{a, r} \text{resource\_cost}[r] \times \text{dur}[a] \times \text{assign}[a, r]$$
 
-The first term is the latest **start**, not the latest completion time. The objective is a weighted sum; the model does not establish that 100,000 is sufficient to give the first term strict lexicographic priority over all possible labour-cost differences.
+The first term is the latest **start**, not the latest completion time. The objective is a weighted sum. In any solution without unnecessary assignments, the labour term lies between 750 and 1250 times `sum(dur[a] * sum(sreq[a, ..]))`, because costs range from 750 to 1250 in all supplied instances. The width of that interval is below 100,000 for instances 01 and 02 (65,000 and 78,000), so there the first term has strict priority. For instances 04, 06 and 09 it is 127,500, 418,500 and 443,500, so this bound does not guarantee priority.
 
 ---
 

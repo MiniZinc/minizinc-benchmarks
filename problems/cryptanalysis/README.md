@@ -100,7 +100,8 @@ To find the _minimum_ possible `objective` value (the hardest-to-achieve charact
 - The naming convention `step1_aes.mzn` suggests this is the first phase of a two-step process. The second step likely uses the output differential pattern found here to verify or extend the attack. The exact pipeline is not documented within this file.
 - The `objective` parameter is provided externally (via a data file), meaning the model does not minimise directly — it tests feasibility at a given exact value.
 - The `Kcomp` representation (decomposing key differences into their originating key material components) is a novel encoding introduced in the referenced CP 2016 paper to track key equality relationships that would otherwise be lost.
-- An expert familiar with the full benchmark suite may wish to confirm which data files (`.dzn`) correspond to which AES variant (AES-128, AES-192, AES-256) and number of rounds.
+- The supplied instances are four AES-128, 5-round instances (`objective` = 11, 14, 16, 17) and one AES-192, 7-round instance (`objective` = 10), as given by `KEY_BITS`, `n` and `objective` in each JSON file.
+- The model works only on byte-activity indicators. It does not encode byte values, S-box transition probabilities, or exact XOR and MixColumns arithmetic, so a feasible pattern is not necessarily byte-consistent. Turning it into an actual differential characteristic requires a separate byte-level search, which this repository does not include.
 
 ---
 

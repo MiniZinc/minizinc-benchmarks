@@ -32,7 +32,7 @@ A _still life_ is a pattern that does not change at all — every live cell has 
 
 $$4 \times \text{OBJECTIVE} = 2n^2 + 4n - \text{wastage\_sum}[n+1]$$
 
-Maximising `OBJECTIVE` minimizes total wastage under this equality. The direct equality to live-cell count is commented out; the local wastage constraints provide lower bounds on `w`, rather than fixing every value exactly.
+Maximising `OBJECTIVE` minimizes total wastage under this equality. The direct equality to live-cell count is commented out; the local wastage constraints provide lower bounds on `w`, rather than fixing every value exactly. On `n = 9` and `n = 10` the optimum `OBJECTIVE` (43 and 54) equals the live-cell count of the returned solution. Re-enabling the commented-out equality gives the same optimum. Larger instances were not solved within 60 s.
 
 **Redundant cuts:** The model includes dominance constraints of the form $\text{wastage\_sum}[n+1] \geq \text{wastage\_sum}[i] + f(n,i)$, derived from results in Chu et al. (2012), which tighten the lower bound on remaining wastage and speed up search.
 

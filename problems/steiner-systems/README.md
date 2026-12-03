@@ -24,7 +24,7 @@ The number of required blocks is determined by combinatorics and is not a free v
 
 $$m = \left\lfloor \binom{N}{t} / \binom{k}{t} \right\rfloor$$
 
-The model uses integer division and does not separately require the ratio to be integral.
+The model uses integer division and does not separately require the ratio to be integral. The ratio is integral for every supplied instance, so the non-integral case does not arise in the benchmark.
 
 ## Decision Variables
 
@@ -66,10 +66,10 @@ The benchmark includes five instances used in the MiniZinc Challenge 2021:
 | `steiner_t2_k7_N21.json` | 2   | 7   | 21  | 10         |
 | `steiner_t3_k3_N11.json` | 3   | 3   | 11  | 165        |
 | `steiner_t3_k4_N8.json`  | 3   | 4   | 8   | 14         |
-| `steiner_t4_k4_N10.json` | 4   | 4   | 10  | 45         |
+| `steiner_t4_k4_N10.json` | 4   | 4   | 10  | 210        |
 | `steiner_t6_k6_N7.json`  | 6   | 6   | 7   | 7          |
 
-> **Note on existence:** Not every combination of `(t, k, N)` admits a valid Steiner system. Whether a solution exists for a given set of parameters is a deep open question in combinatorics for many cases. Some instances in this benchmark may therefore be unsatisfiable.
+> **Note on existence:** Not every combination of `(t, k, N)` admits a valid Steiner system. Whether a solution exists for a given set of parameters is a deep open question in combinatorics for many cases. Some instances in this benchmark may therefore be unsatisfiable. For example, `steiner_t2_k7_N21` fails the standard divisibility condition: `(N-1)/(k-1) = 20/6` is not an integer, so no `S(2, 7, 21)` exists.
 
 ## References
 

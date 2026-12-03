@@ -81,7 +81,7 @@ A few details are worth reading with care:
 - The model uses `>=` for demand, so it allows **overproduction** if that helps satisfy the other constraints.
 - The open-stack behavior is encoded indirectly through `first`, `last`, and `dur`, rather than through an explicit time or sequence variable.
 - The exact industrial source of this formulation is **not identified in the model file**.
-- Because the active interval is modeled via `cumulative(first, dur, ...)` with `dur[p] = last[p] - first[p]`, the intended interpretation seems to be that a product occupies stack space between its first and last relevant patterns. The interval excludes the last index, and `dur[p]` is bounded by `n`; those details can restrict or change the intended stack accounting. The formula for `first` also uses `n` as a penalty for nonappearance, which may be too small when `k` exceeds `n`.
+- Because the active interval is modeled via `cumulative(first, dur, ...)` with `dur[p] = last[p] - first[p]`, the intended interpretation seems to be that a product occupies stack space between its first and last relevant patterns. The interval excludes the last index, and this matters: counting `[first, last]` inclusively raises the optimum of `d3` from 16 to 17. The formula for `first` uses `n` as a penalty for nonappearance, and `dur[p]` is bounded by `n`. Both would be wrong if `k` exceeded `n`, but every supplied instance has `k <= n` and positive demand for every product, so `first` and `dur` are computed correctly there.
 
 Also, the model file contains an explicit search annotation, but that is solver guidance rather than part of the problem definition, so it is intentionally not explained here.
 

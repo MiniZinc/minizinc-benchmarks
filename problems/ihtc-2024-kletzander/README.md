@@ -100,7 +100,7 @@ The constraints are numbered following the IHTC 2024 problem specification:
    (i.e., `selection[p]` must be `true`).
 6. **H6 – Admission Window**: Every patient's `admission` variable is at most its due day, including when unselected. For selected patients, the nonnegative `admission_delay` domain also enforces admission no earlier than release.
 7. **H7 – Room Capacity**: At any point during the planning horizon, the number of
-   patients in a room are represented in a `cumulative` constraint, but the constraint contains every patient with demand 1 in every room, including unselected patients. Only a selected patient’s assigned room start is linked to its admission; all other auxiliary starts remain free. This can impose extra capacity restrictions.
+   patients in a room are represented in a `cumulative` constraint, but the constraint contains every patient with demand 1 in every room, including unselected patients. Only a selected patient’s assigned room start is linked to its admission; all other auxiliary starts remain free. They can impose extra capacity restrictions only if they cannot be moved clear of the real stays. In every supplied instance they can: the real occupancy of any room ends by day `horizon - 1 + max(max(length_of_stay), max(oc_length_of_stay))`, and from there all unlinked entries fit one after another within the `room_admission` domain `0..max(length_of_stay)*num_patients`. For example, i09 needs at most 13 + 12 + 462 = 487 against an upper bound of 1152. So the extra entries do not restrict the supplied benchmark instances.
 
 ---
 

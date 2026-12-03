@@ -82,7 +82,7 @@ selection using constraint programming.
   which registers particular values may use, whether two values must share the
   same register, and where particular matches must be placed.
 - **Dominated match elimination**: Matches that are provably never better than
-  another available match are excluded from selection.
+  another available match are excluded from selection. A match is dominated by another with no greater latency (ties broken by index) that has identical operations, defined/used data, entry block, spanned and consumed blocks and def-dom-use flag, no stronger `locDomain` restrictions, and neither match appears in `sameLoc`, `inBlock` or `inBlockSucc`. Removing the elimination left the optimal objective unchanged on six supplied instances tested with CP-SAT.
 
 ## Objective
 

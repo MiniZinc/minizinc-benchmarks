@@ -83,5 +83,6 @@ where:
 ## Notes
 
 - The model uses symmetry-breaking constraints to reduce equivalent assignments: user 1 is always placed in group 1 for both phases, and a prefix of users has an index-based upper bound on group labels. This does not require each chosen label to have appeared previously.
+- Start times are per user. The model does not require members of a subgroup to start their shared activity together. The objective does not depend on start times, which only affect feasibility. In the six single-group (`g1`) instances, every user has the same activities and travel distance, so per-user times can always be made equal. On `u6g3pref0`, adding a same-start equality for both phases left the optimum unchanged (167). Larger multi-group instances were not solved within 100 s either way.
 - The problem is marked as a combinatorial optimisation problem (`combi`) with a maximisation objective.
 - A specific academic paper describing this model could not be confirmed. The authors listed in the model header are Jacopo Mauro (University of Bologna / INRIA) and Tong Liu (University of Bologna). An expert familiar with their publications may be able to provide a precise citation.

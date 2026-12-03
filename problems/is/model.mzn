@@ -445,6 +445,7 @@ constraint redundant_constraint (
 % - dataUsedByMatch      is the same for both matches
 % - entryBlockOfMatch        is the same for both matches
 % - spannedBlocksInMatch    is the same for both matches
+% - consumedBlocksInMatch   is the same for both matches
 % - applyDefDomUseConstraintForMatch    is the same for both matches
 % - if m1 defines any side-constraints in locDomain,
 %   then m2 defines side-constraints that are at least as strong
@@ -460,6 +461,7 @@ test is_dominated(int: m2) =
     dataUsedByMatch[m1] = dataUsedByMatch[m2] /\
     entryBlockOfMatch[m1] = entryBlockOfMatch[m2] /\
     spannedBlocksInMatch[m1] = spannedBlocksInMatch[m2] /\
+    consumedBlocksInMatch[m1] = consumedBlocksInMatch[m2] /\
     applyDefDomUseConstraintForMatch[m1] = applyDefDomUseConstraintForMatch[m2] /\
     forall(i in index_set_1of2(locDomain) where locDomain[i,1] = m1)(
       exists(j in index_set_1of2(locDomain)

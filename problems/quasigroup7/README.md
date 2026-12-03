@@ -42,9 +42,10 @@ Interpretation: `quasiGroup[r,c]` is the table entry at row `r`, column `c`.
    - This imposes idempotence (`i * i = i`); it is an extra property, not merely a relabelling of every quasigroup.
 4. **Axiom 7 condition**
    - `quasiGroup[i, quasiGroup[j,i]] = quasiGroup[quasiGroup[j,i], j]` for all `i, j`.
-5. **Additional implied/helper inequality**
+5. **Symmetry-breaking inequality**
    - `quasiGroup[i,n-1] + 2 >= i` for all `i`.
-   - This appears to be an extra strengthening constraint to prune invalid structures.
+   - This is not implied by the other constraints: for `n = 5` there are 8 solutions with it and 12 without it.
+   - It is an isomorphism (symmetry-breaking) constraint that preserves existence. Column `n-1` is a permutation that fixes `n-1` and has no other fixed point (row all-different plus idempotence). Relabelling the elements of each cycle of this permutation with consecutive numbers, so that it maps `k` to `k-1` except at the bottom of the cycle, gives an isomorphic QG7 quasigroup with `quasiGroup[i,n-1] >= i-1`. Empirically, satisfiability is the same with and without it for `n = 5..9`.
 
 ## Objective
 
@@ -54,7 +55,7 @@ There is **no optimization objective** in this model.
 
 ## Notes on uncertainty / interpretation
 
-- The model comments call one inequality “some implied? constraint”, suggesting uncertainty about whether it is logically implied by other axioms or simply added as a helpful strengthening condition.
+- The model comments call one inequality “some implied? constraint”. It is not implied; it is a symmetry-breaking restriction that preserves existence (see above).
 - The comments also discuss quasigroup existence/non-existence for several sizes; this README does not independently verify those claims.
 - The model uses domain `0..n-1`, while some literature states quasigroups over `1..m`; this is a standard indexing shift.
 

@@ -37,7 +37,7 @@ The model finds a nonzero steady-state flux vector with the fewest active reacti
 
 ## Objective
 
-**Minimise** the number of active reactions — i.e., minimise `sum(Zs)`. This minimizes support among vectors with integer fluxes in `0..50` satisfying the encoded restrictions. The bound can exclude valid modes that require larger integer coefficients.
+**Minimise** the number of active reactions — i.e., minimise `sum(Zs)`. This minimizes support among vectors with integer fluxes in `0..50` satisfying the encoded restrictions. The bound can exclude valid modes that require larger integer coefficients. On all five supplied instances, raising the bound from 50 to 100000 gives the same proven optimum with CP-SAT (2 or 3 active reactions). A minimum-cardinality support is also support-minimal, so an optimal solution is an elementary flux mode.
 
 ## Instances
 

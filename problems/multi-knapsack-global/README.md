@@ -52,7 +52,7 @@ $$\text{objective} = \sum_{j=1}^{N} c_j \cdot x_j$$
 
 The parameter `z` is labelled as "normally the optimal value" and placed under "Ignored parameters" in the model. However, it is actually passed as the _total profit_ argument to each call of the `knapsack` global constraint. The global defines total profit as the sum of `c[j] * x[j]`, so passing fixed `z` enforces `objective = z`.
 
-Therefore every feasible solution has profit `z`; the maximize statement cannot distinguish feasible solutions. Feasibility establishes that `z` is achievable, not that it is optimal.
+Therefore every feasible solution has profit `z`; the maximize statement cannot distinguish feasible solutions. Feasibility establishes that `z` is achievable, not that it is optimal. In every supplied instance, `z` equals the true optimum: a copy of the model with `z` replaced by `objective` in the `knapsack` calls, solved by CP-SAT, proved the same optimal value for all 8 instances. So every solution of the benchmark model is optimal, but solving it does not require proving optimality. This construction is already present in the original 2015 MiniZinc Challenge version of the model.
 
 ## Benchmark Instances
 

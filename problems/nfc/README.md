@@ -26,7 +26,7 @@ For example, in the instance `12_2_10`, there are 12 periods per cycle and shift
 | Variable    | Description                                                                  |
 | ----------- | ---------------------------------------------------------------------------- |
 | `w[t]`      | Actual number of workers working during period `t`                           |
-| `f[t]`      | Number of workers beginning a shift at (or around) period `t`                |
+| `f[t]`      | Number of shifts that cover periods `t - shift_periods` .. `t - 1` (mod `n_periods`), i.e. shifts ending immediately before period `t` |
 | `objective` | Total worker-periods scheduled across all periods (the quantity to minimise) |
 
 The relationship between `f` and `w` is captured by the constraint:
@@ -52,13 +52,13 @@ This ensures the number of workers present in any given period equals the sum of
 The constraint problem is encoded as a **minimum-cost circulation** on a directed graph with `2 × n_periods` arcs:
 
 - **First `n_periods` arcs**: Each arc carries flow `w[t]` (workers on duty at period `t`) and has unit cost, so they contribute directly to the objective.
-- **Last `n_periods` arcs**: Each arc carries flow `f[t]` (shift starts at period `t`) with zero cost.
+- **Last `n_periods` arcs**: Each arc carries flow `f[t]` from period `t` back to period `t - shift_periods`, with zero cost.
 
 The arc topology encodes both the period-to-period progression and the shift-length wrap-around, ensuring the cyclic structure is respected.
 
 ## Notes / Uncertainties
 
-- The exact indexing convention relating `f[t]` to shift _start_ periods versus shift _end_ periods may differ from what is described above; an expert familiar with the original formulation should verify this.
+- The model fixes the indexing of `f`: since `w[t]` sums `f[t+1] .. f[t+shift_periods]`, `f[u]` counts the shifts covering periods `u - shift_periods` .. `u - 1` (mod `n_periods`). Equivalently, `f[u]` counts the shifts that start in period `u - shift_periods` and end just before period `u`. This labelling is a cyclic shift of the shift-start counts and does not affect the objective. The circulation arcs are consistent with it: flow conservation at each period node gives `w[t] - w[t-1] = f[t+shift_periods] - f[t]`.
 - The name "NFC" most likely stands for **Network Flow Cyclic** (staffing), reflecting the solution technique used.
 - This problem appeared in the **MiniZinc Challenge 2016** and **2022**.
 

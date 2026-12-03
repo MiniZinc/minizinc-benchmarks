@@ -28,7 +28,7 @@ For each industry `i` and time `j`:
 - `c[i,j]`: direct flow from industry `i` to the plant at time `j`.
 - `buf[i,j]`: amount stored in industry `i`’s tank at end of time `j`.
 - `bout[i,j]`: flow released from tank `i` toward the plant at time `j`.
-- `d[i,j]`: wastewater produced (declared as `var int` in this model, so it is not intrinsically fixed unless supplied by data). Neither `d` nor `c` has an explicit nonnegative domain.
+- `d[i,j]`: wastewater produced. It is declared as `var int`, but every supplied instance assigns the full 10×26 `d` array, so it is fixed input data; all supplied values are nonnegative. Neither `d` nor `c` has an explicit nonnegative domain, but every `c[i,j]` (all 260 entries) is constrained to be either `0` or `d[i,j]`, so `c` is nonnegative whenever `d` is.
 
 ## Core constraints (intuitive view)
 1. **Plant capacity:**
@@ -57,7 +57,7 @@ So the solver returns any schedule that satisfies all constraints.
 
 ## Uncertainty and assumptions
 Because this single file has limited comments and no explicit narrative for all symbols, a few semantics are inferred:
-- `d[i,j]` likely represents generated wastewater demand/production; it is unusual that it is a decision variable rather than fixed input, so additional data/model context may specialize this.
+- `d[i,j]` represents generated wastewater; although declared as a variable, it is fixed by every supplied data file.
 - The long block constraints for `c[i,j]` look like predefined admissible discharge windows (possibly from random instance generation), but exact business interpretation is not fully documented in-file.
 
 ## References

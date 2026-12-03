@@ -64,7 +64,7 @@ The objective is to **minimise** a weighted sum of the following penalty terms:
 | **S7** | `patient_delay`            | For each patient admitted within the planning period, the number of days between release and admission. Patients assigned after the period contribute zero to this term.                             |
 | **S8** | `unscheduled_optional`     | The number of optional patients who are not admitted within the current scheduling period.                                                                |
 
-Each penalty is multiplied by a problem-instance-specific weight before being summed into the overall objective. Patients assigned outside the planning period still have room and operating-theater variables; the model imposes compatibility and some capacity/eligibility restrictions on these assignments as well.
+Each penalty is multiplied by a problem-instance-specific weight before being summed into the overall objective. Patients assigned outside the planning period still have room and operating-theater variables. The surgeon, OT and room-capacity cumulatives and the gender-mix rule only bind on days inside the planning period, and all cost terms are summed over those days, so for such patients only two domain restrictions remain: the room must be compatible, and the OT must have enough availability for the surgery on some day the patient could be operated on. Every patient in every supplied instance has at least one compatible room and one such OT, so these restrictions never prevent leaving an optional patient unscheduled.
 
 ## Reference
 

@@ -101,10 +101,11 @@ The output arrays such as `Q`, `T_plus`, and `T_minus` are also useful because t
 
 ## Notes and uncertainty
 
-From the model alone, it is clear that this is an optimization problem about constructing a special integer design with strong uniqueness properties. However, the exact expansion of the acronym **FBD1** and the original application domain are **not stated in the model file**, so that part should be checked by someone with domain knowledge or by consulting the original source of the benchmark.
+From the model alone, it is clear that this is an optimization problem about constructing a special integer design with strong uniqueness properties. However, the exact expansion of the acronym **FBD1** and the original application domain are **not stated in the model file**. The only hint is that a model comment calls the derived values "indicator frequencies" (and `k` "the number of factors"), which suggests a frequency-based factor-screening design, but this should be confirmed by someone with domain knowledge or from the original source of the benchmark.
 
 ## References
 
 - The model header describes this as **“FBD1 design construction.”**
+- The model is copyright 2025 Andrew Gill (MIT licence), with search-annotation and objective-naming changes by the MiniZinc Challenge organisers; it was used in the 2025 MiniZinc Challenge.
 - No paper or bibliographic citation is included in the model or local metadata.
 - If a literature reference is needed, the safest next step is to trace the original benchmark submission or contact the benchmark maintainers for the source publication.

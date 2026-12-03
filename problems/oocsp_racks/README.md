@@ -96,7 +96,7 @@ The instance data file must supply bounds on how many objects of each class may 
 
 - The OOCSP encoding technique is described in the context of the MiniZinc Challenge 2016. A broader description of the OOCSP approach can likely be found in work by Schenner and Taupe from Siemens AG Österreich, though a specific published paper has not been confirmed.
 - The `leafclass_min` / `leafclass_max` arrays encode the class hierarchy using a depth-first traversal order. This is an internal encoding detail; adding new subclasses would require updating these arrays.
-- The meaning of the `Configuration.configtype` attribute (values 1–100) is not specified in the model; it may be an application-specific type identifier whose semantics are defined externally.
+- The meaning of the `Configuration.configtype` attribute (values 1–100) is not specified in the model. No constraint uses it beyond its domain (1–100 for the configuration object, 0 for all other objects), so it does not affect feasibility; the comment `% constraint for configtype1` above the problem-specific constraints suggests they are the rule set for one configuration type.
 
 ---
 

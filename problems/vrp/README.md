@@ -39,7 +39,7 @@ The model uses internal node indices `0..N` for routing arcs, where node `0` is 
 
 4. **Subtour elimination + capacity progression (MTZ form)**  
    `u[i] - u[j] + Capacity * x[i,j] <= Capacity - Demand[j]` and `Demand[i] <= u[i]`.  
-   For strictly positive demands, load increases around selected customer arcs and prevents customer-only cycles. With zero demands, zero-demand cycles or self-loops can satisfy these inequalities; depot self-loops are not forbidden either.
+   For strictly positive demands, load increases around selected customer arcs and prevents customer-only cycles and customer self-loops. Every supplied instance has strictly positive demands (minimum 1), each at most `Capacity`. Depot self-loops are not forbidden; `x[0,0]` only uses one unit of the depot degree limit and costs `Distance[1,1]`, which is 0 in every supplied instance, so it does not affect the optimal objective.
 
 ## Objective
 The model **minimizes total distance**:
@@ -58,7 +58,7 @@ The output prints:
 ## Uncertainty / modeling notes
 - The comment says “Node 0 corresponds to the depot,” but `Demand` is defined on `1..N`. This is consistent with “customers are `1..N`, depot is `0`,” though data files should confirm interpretation.
 - `K` is defined as `N`, so the vehicle limit is weak.
-- The model does not explicitly forbid self-loops (`x[i,i]`), so feasibility typically relies on distance data/other constraints making them unattractive or impossible.
+- The model does not explicitly forbid self-loops (`x[i,i]`). Customer self-loops are excluded by the MTZ constraint when demand is positive; the depot self-loop `x[0,0]` is free at zero cost in the supplied data (all distance matrices have a zero diagonal), so it only duplicates otherwise identical solutions.
 - This README explains model intent from `vrp.mzn` only; exact benchmark semantics depend on the accompanying data files.
 
 ## References (identifiable)

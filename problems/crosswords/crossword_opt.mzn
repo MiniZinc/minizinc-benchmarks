@@ -271,7 +271,7 @@ constraint forall(clue in CLUE)(
            elseif len = 21 then table_row(clueword, dict21, ww[clue])
            elseif len = 22 then table_row(clueword, dict22, ww[clue])
            else 
-              assert(len > 22, "word length too long \(len) > 22\n")
+              assert(len >= 1 /\ len <= 22, "word length \(len) not in 1..22\n")
            endif
         else 
            %% horizontal word starting at (r,c)
@@ -301,7 +301,7 @@ constraint forall(clue in CLUE)(
            elseif len = 21 then table_row(clueword, dict21, ww[clue])
            elseif len = 22 then table_row(clueword, dict22, ww[clue])
            else
-              assert(len > 22, "word length too long \(len) > 22\n")
+              assert(len >= 1 /\ len <= 22, "word length \(len) not in 1..22\n")
            endif
         endif
     )

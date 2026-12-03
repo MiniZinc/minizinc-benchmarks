@@ -59,7 +59,7 @@ $$\text{minimise} \sum_{d \in \text{END\_DEPOT\_NODES}} \texttt{arrivalTime}[d]$
 
 - The model was authored by **Andrea Rendl** (March 2015) and was adapted from instances originally designed for a MIP formulation of CVRP.
 - The maximum number of vehicles equals the number of customers (`nbVehicles = N`), so in the worst case each customer is served by its own vehicle. In practice, optimal solutions will use far fewer.
-- The model computes `timeBudget` from row maxima of `Distance[1..N,1..N]` and uses it as an upper bound on each arrival time and on the total objective. It is not established as a valid bound for arbitrary input. For depot arcs the derived distance matrix uses `Distance[1,i+1]` for customer-to-depot and `Distance[i+1,1]` for depot-to-customer; this distinction matters for asymmetric data.
+- The model computes `timeBudget` from row maxima of `Distance[1..N,1..N]` and uses it as an upper bound on each arrival time and on the total objective. It is not established as a valid bound for arbitrary input, but for every supplied instance a capacity-respecting nearest-neighbour solution has total travel time below `timeBudget` (e.g. 948 vs 3259 for `A-n37-k5`), so the bound does not cut off optimal solutions there. For depot arcs the derived distance matrix uses `Distance[1,i+1]` for customer-to-depot and `Distance[i+1,1]` for depot-to-customer; this would reverse depot arcs for asymmetric data, but `Distance` is symmetric in every supplied instance.
 
 ## References
 

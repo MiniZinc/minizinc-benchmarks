@@ -33,7 +33,7 @@ The model enforces the standard chess non-capture rules:
 - **Bishops and Queens** — if a Bishop or Queen occupies any square on a given diagonal, no other non-empty piece may appear on that same diagonal. Both the upward and downward diagonals are covered.
 - **Knights** — if a Knight occupies a square, all squares reachable by a standard knight's move (an "L"-shape: two squares in one direction and one square in the perpendicular direction) must be empty.
 - **Placement limits** — the number of pieces of each type placed must not exceed the corresponding `limit` value.
-- **Dominance rules** — if a Queen is worth no more than a Rook (or Bishop), then placing any Queen at all is only permitted when the maximum allowed number of Rooks (or Bishops) has already been placed. These are additional dominance constraints in the model; they are stronger than the basic non-attacking rules.
+- **Dominance rules** — if a Queen is worth no more than a Rook (or Bishop), then placing any Queen at all is only permitted when the maximum allowed number of Rooks (or Bishops) has already been placed. These dominance constraints remove feasible solutions but preserve an optimal one: a Rook or Bishop attacks a subset of the squares a Queen attacks, so replacing a Queen by a Rook (while fewer than `limit[R]` are placed), then by a Bishop, keeps the placement non-attacking and does not lower the objective when `value[Q]` is less than or equal to the replacement's value (including equal values). The rules depend only on piece counts, so they are also compatible with the symmetry breaking.
 
 ## Objective
 
@@ -54,4 +54,4 @@ The non-attacking placement of chess pieces is a classical topic in combinatoric
 - I. P. Gent, C. Jefferson, I. Miguel, P. Nightingale. _Variance to Order_. In Proceedings of CP, 2008. (Discusses independent-set and non-attacking piece placement benchmarks.)
 - The single-piece case (non-attacking queens) is the well-known $n$-Queens problem; see: E. Sosič and J. Gu, _Efficient Local Search With Conflict Minimization: A Case Study of the n-Queens Problem_, IEEE TKDE, 1994.
 
-> **Note for experts:** The model's auxiliary variable `y` and the `svalue` array (which ranks pieces by descending value) are used purely as a search hint and do not add any constraints beyond those already encoded in `x`. The correctness of the dominance-rule constraints (relating Queens to Rooks and Bishops) may warrant review for edge cases where `value[Q]` equals `value[R]` or `value[B]`.
+> **Note for experts:** The model's auxiliary variable `y` and the `svalue` array (which ranks pieces by descending value) are used purely as a search hint and do not add any constraints beyond those already encoded in `x`.

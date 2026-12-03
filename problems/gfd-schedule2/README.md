@@ -50,7 +50,7 @@ The model **minimises** the `objective`, which is a weighted sum:
 
 $$\text{objective} = 100 \times \text{deadLinePenalty} + \text{nGroups}$$
 
-The objective trades deadline penalty against group count with a weight of 100. Strict lexicographic priority is not guaranteed by this formula for arbitrary instance sizes; a sufficiently large difference in group count can offset a one-day penalty.
+The objective trades deadline penalty against group count with a weight of 100. Strict lexicographic priority is not guaranteed by this formula for arbitrary instance sizes; a sufficiently large difference in group count can offset a one-day penalty. Priority is guaranteed when the feasible range of `nGroups` is below 100. A simple bound, `min(N, F × (MaxDay − min producedDay))` minus the number of kinds, gives a range of at most 93 for 11 of the 15 instances. That bound does not establish priority for `n180f7d50m30k18`, `n180f7d50m30k18_10124`, `n200f5d50m40k6` and `n200f5d50m40k6_10124`, where it allows up to 162 or 194.
 
 ## Key Constraints
 

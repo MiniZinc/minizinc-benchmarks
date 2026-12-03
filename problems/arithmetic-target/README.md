@@ -66,7 +66,7 @@ The core of the model is a binary expression tree stored as a flat array of up t
    - Commutativity of addition and multiplication (`a + b` is the same as `b + a`).
    - Associativity of chains of the same operation.
    - Removal of trivial identities such as adding or multiplying by zero or one.
-   - Ordering constraints for equivalent values and input indices, including a rule the model itself marks as potentially invalid.
+   - Ordering constraints for equivalent values and input indices, including a rule the model itself marks as potentially invalid. That last rule, which requires `tree[i] >= tree[j]` whenever positions `i < j` have equal subtree values, can remove every optimal solution. For example, with `numbers = [3, 1, 2]` and `target = 9`, the exact answer `3 * (1 + 2)` (objective 3) is excluded and the model reports objective 13. On three of the supplied instances (814, 910 and 4108), the proven optimum is the same with and without the rule.
    - Equivalences arising from distributivity of multiplication and division over addition and subtraction.
 
 ---

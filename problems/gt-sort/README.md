@@ -64,7 +64,8 @@ A smaller total means more pruning occurred (values were cut off by the threshol
 ## Notes and Uncertainty
 
 - The exact origin of this problem is not entirely clear from the model. It appears to be related to combinatorial optimisation of sorting/merging networks or greedy algorithms for the 0/1 knapsack or subset-sum problem. The expansion of "GT" is not established by the model.
-- The objective counts all set elements, including zero and any padded `{0}` sets, as noted by the model's TODO. This may affect the exact interpretation of the objective value.
+- The objective counts all set elements, including zero and any padded `{0}` sets, as noted by the model's TODO. Every non-empty node contains 0 (layer-1 sets are `{0, c[j]}`, padding nodes are `{0}`, and `0+0` is always a parent element), and which nodes are non-empty or padded depends only on `length(c)`, not on the pairing. Counting zeros and padding therefore adds a per-instance constant and does not change which pairing is optimal.
+- For the same reason the bounded-domain comprehension is exact: a candidate pair with a value missing from a child contributes 0, which is already in every parent set, so each parent equals `{a+b | a in x[i,ja], b in x[i,jb], a+b <= k}`. In all five supplied instances `max(c) <= k`, so layer 1 fits in the domain `0..k`, and all instances use `run = BEST`.
 - The model was modified by MiniZinc Challenge organisers (refactoring `y` variables and moving `c` to data files), and appeared in the **2025 MiniZinc Challenge**.
 
 ## References

@@ -41,7 +41,7 @@ Derived value:
 2. **Demand satisfaction**: for each day and shift type, the number of workers assigned that shift equals `reqt`.
 3. **At least one rest in any 7-day window**: avoids long continuous work stretches.
 4. **No 4 rests in any 4-day window** (implemented via `at_most(3, ..., Rest)`): limits excessive consecutive rest.
-5. **Partial wrap-around link**: only the last six positions of `longflatroster` repeat the start of `flatroster`. Its remaining positions are not linked to the roster, so the rest-window rules do not necessarily constrain the displayed schedule.
+5. **Partial wrap-around link**: only the last six positions of `longflatroster` repeat the start of `flatroster`. Its remaining positions are not linked to the roster, so the rest-window rules do not necessarily constrain the displayed schedule. The full link `longflatroster[d] = flatroster[d]` was added in January 2016 (commit `f4f34f3f`, "Fixed roster model") but removed again two months later when the MiniZinc Challenge 2015 version of the model was imported (commit `33bff5d0`). With CP-SAT, the optimal rosters for `chicroster_dataset_2`, `_5`, `_8`, `_9` and `_10` all violate the 7-day rest rule in the displayed roster, and their actual penalty counts differ from the reported `objective`; with the link restored, the optimal objective values are unchanged (they equal `minobj`) and the displayed rosters satisfy the rules.
 
 ## Soft constraints and objective
 

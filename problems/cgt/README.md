@@ -20,7 +20,7 @@ An investor holds a portfolio of stocks and makes a series of buy and sell trade
 
 The intended assignment matches each sold unit to a previously purchased unit of the same stock. The actual model requires only that the purchase precede the sale; it does not enforce matching stock identifiers. The difference in price determines whether that pair produces a gain or a loss, and how long the unit was held determines whether the gain qualifies for the discount.
 
-The model searches over distinct, earlier bought units; because stock identity is not constrained, its assignments can pair different stocks.
+The model searches over distinct, earlier bought units; because stock identity is not constrained, its assignments can pair different stocks. This affects the supplied instances: in short (20 s, Chuffed) runs on all five instances, the best solutions found paired 34–112 sold units with a different stock, and on four instances they had lower objective values than the best solutions found with a same-stock constraint added (for example, −33164 versus 4737 on `cgt_8_h16_r0.05_s0.5_3`).
 
 ---
 

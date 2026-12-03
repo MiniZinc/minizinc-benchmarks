@@ -75,7 +75,7 @@ The model ends with `solve satisfy;`, meaning it searches for any feasible packi
 ## Uncertainty and interpretation notes
 
 - The comments describe an “optimized variant” (smallest area), but the current solve item is `satisfy`; this may indicate a benchmark variant, a staged solve process, or intentional feasibility testing.
-- The fixed `fgaps` table and dominance rules are specialized; without the accompanying paper/code history, their exact derivation cannot be fully reconstructed from this file alone.
+- The fixed `fgaps` table and dominance rules are specialized; without the accompanying paper/code history, their exact derivation cannot be fully reconstructed from this file alone. Empirically, for `n = 3..13` with either value of `Consider_Unit_Square`, the first (minimum-area) solution has the same area with and without the forbidden-gap constraints; this is evidence, not a proof for the larger supplied instances.
 - `Consider_Unit_Square = false` pins square `1x1` at `(0,0)` and removes it from most placement constraints; the remaining packing is modeled without explicitly locating the unit square.
 
 ## References identifiable from the model

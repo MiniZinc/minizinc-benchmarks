@@ -7,8 +7,8 @@
 
 % "Improved" version does not introduce reified set_in
 
-int: width;   % height of board (usually 10)
-int: height;  % width of board (usually 10)
+int: width;   % number of rows of the board (usually 10)
+int: height;  % number of columns of the board (usually 10)
 int: maxship; % maximal length of ship (usually 4)
 
 
@@ -61,8 +61,8 @@ constraint forall(i in ROWS, j in COLS)(
 	       ); 
 
 % make extended rows and cols empty
-constraint forall(i in XROWS)(board[i,0] == w /\ board[i,width+1] == w);
-constraint forall(j in COLS)(board[0,j] == w /\ board[height+1,j] == w);
+constraint forall(i in XROWS)(board[i,0] == w /\ board[i,height+1] == w);
+constraint forall(j in COLS)(board[0,j] == w /\ board[width+1,j] == w);
 
 % ensure that the fill array matches the board
 constraint forall(i in XROWS, j in XCOLS)(
@@ -112,12 +112,12 @@ constraint npiece[m] == sum(s in cruiser..maxship)(ship[s] * (s - 2));
 % and still be guaranteed a correct solution    
 constraint forall(s in destroyer..maxship)(
 	           sum(i in ROWS,j in COLS)(bool2int(
-			       if j + s - 1 <= width then
+			       if j + s - 1 <= height then
 			          board[i,j] == l /\ board[i,j+s-1] == r     % ship length s lr
 			       /\ forall(k in j+1..j+s-2)(board[i,k] == m)
 			       else false endif
 			    \/
-			       if i + s - 1 <= height then
+			       if i + s - 1 <= width then
 			          board[i,j] == t /\ board[i+s-1,j] == b     % ship length s tb
 			       /\ forall(k in i+1..i+s-2)(board[k,j] == m)
 			       else false endif
@@ -147,7 +147,7 @@ solve
 
 output [ "% " ] ++ [ 
     code[fix(board[i,j])] ++ 
-    if j == width then " " ++ show(rowsum[i]) ++ "\n% "
+    if j == height then " " ++ show(rowsum[i]) ++ "\n% "
     else "" endif
 | i in ROWS, j in COLS ] ++ [ 
     show(colsum[j]) 

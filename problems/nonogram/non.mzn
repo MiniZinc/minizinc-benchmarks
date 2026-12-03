@@ -70,6 +70,6 @@ solve
 
 output [
     if fix(A[r, c]) = 1 then "." else "x" endif ++ 
-    if c = Y then "\n" else " " endif
-    | r in 1..X, c in 1..Y
+    if c = X then "\n" else " " endif
+    | r in 1..Y, c in 1..X
 ];

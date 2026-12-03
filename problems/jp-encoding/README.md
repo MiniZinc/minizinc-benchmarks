@@ -70,7 +70,8 @@ The score tables (`sjis_score`, `eucjp_score`, `utf8_score`) are defined over al
 ## Notes
 
 - The byte-range rules in this model use a specific variant of EUC-JP known as **CP51932**, which excludes certain lead-byte ranges.
-- The UTF-8 constraints check byte ranges and sequence positions but are not a complete Unicode UTF-8 validity check: for example, they permit lead bytes F5–F7 and do not enforce all overlong, surrogate, or upper-code-point restrictions.
+- The UTF-8 constraints check byte ranges and sequence positions but are not a complete Unicode UTF-8 validity check: for example, they permit lead bytes F5–F7 and do not enforce all overlong, surrogate, or upper-code-point restrictions. Complete byte sequences of this kind (E0 80–9F overlong, ED A0–BF surrogate, F0 80–8F overlong) occur in 7 of the 10 supplied streams, so the model may label them UTF-8 where a strict decoder would not.
+- The EUC-JP lead-byte constraint reads `stream[i+1]` without an end-of-stream guard. At `i = len` the out-of-range access makes the constraint false, so the last byte cannot be `b_euc1`, which is the intended behaviour. Every supplied stream ends in byte 0x0A in any case.
 - When bytes are ambiguous (valid under multiple encodings), the model resolves the ambiguity using the statistical score tables.
 - The source of the probability/score tables is not documented in the model file. It is likely derived from a corpus of Japanese text, but further verification would be needed to confirm this.
 

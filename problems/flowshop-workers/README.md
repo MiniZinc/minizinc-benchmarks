@@ -63,8 +63,9 @@ In plain terms, it tries to **finish the overall production line as early as pos
 
 A few details are inferred from the constraint comments rather than fully documented in the model itself:
 
-- `currentStep` appears to encode the exact stage a product has already reached at its current station.
-- The meanings of values `2`, `3`, and especially `4` can be partly inferred from comments, but the full business interpretation is not explicitly documented in the file.
+- `currentStep` appears to encode the exact stage a product has already reached at its current station. From the constraints: `2` = in the setup step of an automatic station (the automatic time is added to the release time before the takedown), `3` = in the automatic phase (only the takedown remains), and `4` = no second workstep remains at the current station. Value `1` is not referenced specifically. The full business interpretation is not documented in the file.
+- `currentStation = 0` means the product is not at a station; it then waits in the buffer after station `currentBuffer` (stations `1..currentBuffer` are already done; `0` means it has not started).
+- In every supplied instance, all products have `currentStation = 0`, `currentStep = 0` and `releaseTime = 0`, and only `currentBuffer` varies (non-increasing with product index, e.g. `[4, 2, 0, 0, 0, 0]`). The `currentStep` and current-station release/blocking rules are therefore inactive in the benchmark data.
 - The model assumes products are already ordered in queue position by their index.
 
 If this benchmark is to be reused or extended, those state conventions would benefit from a short data-format note.

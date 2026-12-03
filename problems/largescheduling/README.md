@@ -36,7 +36,7 @@ This benchmark was specifically designed to test the **scalability** of constrai
 
 ## Instances
 
-The benchmark includes instances ranging from **100 to 3200 tasks**, with durations in the thousands of time units. The naming convention `instance-NNNN-K` indicates approximately `NNNN` tasks and instance variant `K`. These instances appeared in the MiniZinc Challenge in **2015** and **2018**.
+The benchmark includes instances ranging from **100 to 3200 tasks**, with durations in the thousands of time units. The naming convention `instance-NNNN-K` indicates `NNNN` tasks (`n_tasks` equals `NNNN` in every supplied instance) and instance variant `K`. These instances appeared in the MiniZinc Challenge in **2015** and **2018**.
 
 ## Reference
 

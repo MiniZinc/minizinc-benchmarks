@@ -79,6 +79,7 @@ The model has two optimisation modes, controlled by the Boolean parameter `optim
 - **Preassignments**: some operands are forced to specific registers (e.g., argument and return-value registers dictated by the calling convention).
 - **Callee-saved register spilling**: a callee-saved register is spilled (saved/restored around calls) if and only if some temporary's live range conflicts with it.
 - **Copy elimination**: the model marks a constraint requiring each active copy's source and destination operands to use different registers. It does not assert that every copy with potentially equal registers must be inactive.
+- **Dominance status**: the callee-saved spill "iff" rule, the effective-copy rule and the dominating-copy rule are all posted as `symmetry_breaking_constraint`s. Disabling every symmetry-breaking constraint (`-D mzn_ignore_symmetry_breaking_constraints=true`) gave the same proven optimum (34) on `mips_gobmk.patterns.autohelperpat508` with Chuffed. The larger instances tried did not finish in 60 s, so this is limited empirical evidence, not a proof.
 
 ---
 

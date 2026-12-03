@@ -39,9 +39,9 @@ The puzzle is sometimes known as **Numberlink** or **Flow Free** in its commerci
 
 2. **Endpoints have exactly one path-neighbour** — Each endpoint cell has exactly one adjacent cell (horizontally or vertically) that carries the same label. This ensures the path enters (or leaves) the endpoint in only one direction, keeping the path a clean chain rather than a branching tree.
 
-3. **Interior path cells have exactly two path-neighbours** — Any non-endpoint cell that carries a label `i > 0` must have exactly two adjacent cells with the same label. This enforces local degree two, preventing dead ends and branches but allowing disconnected cycles.
+3. **Interior path cells have exactly two path-neighbours** — Any non-endpoint cell that carries a label `i > 0` must have exactly two adjacent cells with the same label. This enforces local degree two, preventing dead ends and branches but allowing disconnected cycles. Such cycles do not change satisfiability: setting a cycle's cells to `0` leaves every constraint satisfied, because the degree constraints only count neighbours with the same label.
 
-4. **Redundant bounding constraints** — For each pair `i`, if the two endpoints span multiple columns (or rows), then every intermediate column (or row) between them must contain at least one cell belonging to path `i`. The model marks these constraints redundant. They are implied by an actual endpoint-to-endpoint path, but local degree constraints alone also permit disconnected cycles; the effect on all encoded solutions has not been established.
+4. **Redundant bounding constraints** — For each pair `i`, if the two endpoints span multiple columns (or rows), then every intermediate column (or row) between them must contain at least one cell belonging to path `i`. The model marks these constraints redundant, and they remove no solution of the local-degree encoding. The cells labelled `i` form a graph in which the two endpoints have degree 1 and every other cell has degree 2. Such a graph is one endpoint-to-endpoint path plus possibly disjoint cycles. That path crosses every intermediate column and row.
 
 ## Objective
 

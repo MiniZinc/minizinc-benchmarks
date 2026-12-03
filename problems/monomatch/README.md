@@ -71,7 +71,7 @@ an assignment of symbols to cards that satisfies all three constraints above.
 
 ## Notes
 
-- For `card_percentage = 1.0`, the model requests _n² + n + 1_ cards. Because it requires _n_ symbols per card rather than _n + 1_, this is not the standard projective-plane construction and may be infeasible. Partial decks with `card_percentage < 1.0` reduce the number of
+- For `card_percentage = 1.0`, the model requests _n² + n + 1_ cards. Because it requires _n_ symbols per card rather than _n + 1_, this is not the standard projective-plane construction and may be infeasible. A standard combinatorial bound says that a family of _n_-sets in which every two sets share exactly one element either has a common element in all sets (at most (items−1)/(n−1) sets) or has at most n²−n+1 sets. By that bound the supplied instances with n = 3 (12 cards; bound 7) and n = 4 (15 and 20 cards; bound 13) are unsatisfiable. The n = 5 (15 cards) and n = 6 (21 cards) instances fit inside projective planes of order 4 and 5 and are satisfiable. These are analytical conclusions: no solver proved infeasibility within 60 s. Partial decks with `card_percentage < 1.0` reduce the number of
   cards, making the problem easier.
 - The model is explicitly described by its author as a **stress test for set-variable reasoning**,
   rather than as an efficient construction algorithm.

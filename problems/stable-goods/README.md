@@ -42,7 +42,9 @@ The implementation uses:
 - `rank[p,g]`: where good `g` appears in person `p`’s preference list, and
 - `required[p,g]`: how many copies person `p` would need for good `g` if that option is listed.
 
-The pairwise stability test is compact and somewhat subtle. A beginner-friendly reading is: for any two assigned people, at least one reason must exist why exchanging attention to the other person’s good does **not** create a justified objection.
+The pairwise stability test is compact and somewhat subtle. A pair `p1, p2` is forbidden (blocking) when all of the following hold. Each lists the other's good. Neither ranks their own good strictly better than the other's (ties, including the same good, count as blocking). Each quantity increase from swapping fits within the remaining stock of the good concerned.
+
+If a person lists the same good more than once, `rank` takes the **last** (worst) position and `required` takes the **largest** quantity, independently. The selected entry's own position and quantity are not used. Every supplied instance has such repeats: 13 of 20 people in `s-d6`, and 15–43 people in the others. The convention matters: using the first position instead changes the optimum of `s-d6` from 6264 to 6257 (CP-SAT, both proven).
 
 ## Objective
 

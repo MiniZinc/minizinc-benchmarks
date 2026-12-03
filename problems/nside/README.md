@@ -69,4 +69,5 @@ The objective therefore rewards completing high-importance worksheets while pena
 ## Notes
 
 - The model enforces `g[w] = 0 <-> d[w] = est[w]`. Thus an executed worksheet cannot start at its earliest start day, while an unexecuted worksheet must start there. This is stronger than fixing unused start times alone.
+- Because `e` has domain `DAY`, the explicit `e[w] <= days` constraint is subsumed and the effective bound is `e[w] <= days-1`. In every supplied instance, 90% or more of the worksheets have `lst[w] + duration[w] = days`, so their data-given latest start is unreachable under the model. No supplied instance has `est[w] = lst[w]`, so neither restriction makes a mandatory worksheet infeasible on its own. On `MEDIUM_5_3` the optimum (125) is unchanged when either restriction is relaxed; the larger instances were not solved to optimality, so this was not checked there.
 - The problem originates from real-world road maintenance scheduling (the name "N-SITE" suggests an industry or government project context). An exact academic reference has not been confirmed; if you are aware of a publication describing this problem, please add a citation here.

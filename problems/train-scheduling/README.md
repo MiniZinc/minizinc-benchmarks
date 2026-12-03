@@ -62,6 +62,8 @@ Where:
 - The model is clear about operational constraints, but intended real-world assumptions (for example, whether `QUAD` lines should have additional special rules) are not documented in comments.
 - The predecessor variable `prev` is constrained for engine chaining, but there is no explicit narrative in the model explaining all intended dispatch policies.
 - Data semantics (units for time, exact interpretation of service end preference) are inferred from variable names and constraints.
+- Single-track ordering uses a local `next` permutation over `0..L+R` with `alldifferent`, with no explicit subtour elimination. A cycle that avoids the dummy `0` is still infeasible whenever `min_sep >= 1`: every successor edge forces a strictly later departure, because single-track legs have positive travel time by the line/travel-time assertion. So the order is one chain from `0`. All supplied instances have `min_sep >= 1`. With `min_sep = 0`, same-direction subtours would be possible.
+- The declared upper bound of `objective` uses `sum(skip_cost)`, counting each stop once, rather than per service and route position. In general it can cut very poor feasible schedules. On the supplied instances it is far above the optimum or best found value (e.g. trains05: 304 vs. bound 2904; trains18: 434 or better vs. 967), so it does not affect the benchmark optimum.
 
 ---
 

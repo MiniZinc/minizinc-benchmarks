@@ -54,7 +54,7 @@ This is a self-referential (fixed-point) constraint. It enforces:
 
 A symmetry constraint (`rot_sqr_sym`) compares the flattened board with transformations derived from four permutations. Despite the name, the fourth permutation is a reflection rather than a 270° rotation; pairwise comparisons also involve compositions of the listed permutations.
 
-> **Note for experts**: The symmetry-breaking predicate uses `var_perm_sym` and `var_perm_sym_pairwise`, which enforce lexicographic ordering between permuted views of the flattened board. This is a relatively advanced technique and may be worth verifying for correctness and tightness.
+The predicates `var_perm_sym` and `var_perm_sym_pairwise` require the flattened board to be lexicographically no greater than each view `p_j ∘ p_i⁻¹` for every ordered pair `i ≠ j`. The four permutations are the identity, 90° and 180° rotations and a horizontal reflection, so every such composition is a symmetry of the square (an element of the dihedral group D4). This means each constraint is a lex-leader constraint for a genuine board symmetry, and the lexicographically smallest member of every symmetry class satisfies all of them. The breaking is sound but not complete. Enumerating all optimal solutions for `n = 4..9` with and without the constraint confirmed that every D4 class keeps at least one solution (e.g. `n = 8`: 728 solutions in 91 classes reduce to 123 solutions covering all 91), and the optimum is unchanged.
 
 ## Objective
 

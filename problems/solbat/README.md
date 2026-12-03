@@ -91,7 +91,7 @@ The output prints:
 
 ## Notes and uncertainty
 
-A few details are inferred from the model rather than stated in a separate problem description. For example, the exact meaning of each hint value is implied by the piece encoding, and the source comments suggest this is an “improved” version of an earlier model. Also, the model uses `width` as the row count and `height` as the column count, but several border and ship-length checks use the opposite dimension. For rectangular grids these expressions can index outside the declared arrays or misapply bounds; the standard square cases hide this mismatch.
+A few details are inferred from the model rather than stated in a separate problem description. For example, the exact meaning of each hint value is implied by the piece encoding, and the source comments suggest this is an “improved” version of an earlier model. Also, despite their names, `width` is the number of rows and `height` the number of columns. The border, ship-length and output expressions use the matching dimension, so rectangular grids are handled consistently. All supplied instances are square.
 
 ## References
 

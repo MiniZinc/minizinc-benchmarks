@@ -88,7 +88,7 @@ A solution reports:
 
 This model is a good example of how MiniZinc can represent a hardware scheduling problem in a simple, declarative way. The filter itself is not described by equations here; instead, it is represented indirectly through operation types and dependency links.
 
-One detail that may need confirmation from a domain expert is the exact benchmark origin and the precise meaning of the individual instance names such as `fir`, `dct`, `ar`, and `ewf`. They appear to refer to different filter or signal-processing structures, but the model itself only requires their operation graph and resource limits.
+One detail that may need confirmation from a domain expert is the exact benchmark origin and the precise meaning of the individual instance names such as `fir`, `dct`, `ar`, and `ewf`. They appear to refer to different filter or signal-processing structures, but the model itself only requires their operation graph and resource limits. The numeric suffix `<family>_<a>_<m>` matches `number_add = a` and `number_mul = m` in 28 of the 29 instances. The exception is `dfq_1_1`, which has `number_add = 2`, `number_mul = 3` and `del_mul = 1`. All other instances have `del_add = 1` and `del_mul = 2`.
 
 ## Possible source context
 

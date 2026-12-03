@@ -68,7 +68,7 @@ The model **maximizes**:
 
 `objective = W * number_assigned_shifts - summed_abs_contract_diff`
 
-where `W = 1 + max(max(contract), max(shift duration))`. The weight favors assigning shifts while penalizing total absolute contract deviation. Although the model comment calls this lexicographic, the formula does not by itself establish that every solution with more assigned shifts outranks every solution with fewer: changes to several employees' assignments can change the total deviation together. The weighted objective is the exact rule implemented by the model.
+where `W = 1 + max(max(contract), max(shift duration))`. The weight favors assigning shifts while penalizing total absolute contract deviation. Although the model comment calls this lexicographic, the formula does not by itself establish that every solution with more assigned shifts outranks every solution with fewer: changes to several employees' assignments can change the total deviation together. In particular, an employee with `contract = 0` is not covered by the 130% limit, so every shift they take adds its full duration to the deviation. A three-shift, two-employee example with contracts `0` and `8` has its weighted optimum at 2 assigned shifts although 3 are possible. Four of the five supplied instances contain a zero-contract employee. The weighted objective is the exact rule implemented by the model.
 
 ---
 

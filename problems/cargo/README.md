@@ -61,7 +61,7 @@ Several derived arrays (`tS`, `dTotal`, `len`, etc.) are computed from the above
 
 The model **minimises** the sum of delays over a central subset of vessels (from vessel 5 to vessel `nV-5`, inclusive). The delay for a vessel is defined as how much later it is fully processed compared to its ideal finishing time (ETA plus total reclaiming duration).
 
-> **Note**: The objective deliberately excludes the first 4 and last 5 vessels from the sum. This is an unusual choice — it may be to avoid boundary effects in the schedule, or it may reflect a modelling convention from the source application. The intent should be confirmed with the original problem authors.
+> **Note**: The objective deliberately excludes the first 4 and last 5 vessels from the sum; this range has been unchanged since the model's original 2013 MiniZinc Challenge version. In every supplied instance vessels are numbered by ETA (only the last two vessels of `challenge25` are swapped), so the excluded vessels are exactly the 4 earliest and 5 latest arrivals. This is consistent with avoiding boundary effects at the edges of the planning window, but the intent has not been confirmed with the original problem authors. All vessels still count towards `sum_delay` and the per-vessel `delayMax` bound.
 
 ## Notes
 

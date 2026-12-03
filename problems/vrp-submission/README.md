@@ -49,7 +49,7 @@ The model enforces:
 4. **Time propagation** (customer and start-depot arcs only):
    - `arrivalTime[n] + slack[n] + TravelTime[n, successor[n]] = arrivalTime[successor[n]]`
 5. **Time windows** at customer nodes.
-6. **Capacity/load flow**: load propagates along route arcs; the per-vehicle capacity bound is applied to customer nodes, while all loads also share the global `0..maxCapacity` domain. Start-depot loads are not fixed to zero.
+6. **Capacity/load flow**: load propagates along route arcs; the per-vehicle capacity bound is applied to customer nodes, while all loads also share the global `0..maxCapacity` domain. Start-depot loads are not fixed to zero: a vehicle may leave the depot already loaded, which the `D_*` instances need because each delivery node (negative demand) must be visited before its paired pickup node. The load on arrival at the end depot is only bounded by `maxCapacity`, not by `Capacity[vehicle]`; in every supplied instance this is harmless, because either all capacities are equal (so `maxCapacity` is the vehicle capacity) or every customer belongs to a zero-sum pickup/delivery pair served by one vehicle (so the final load equals the load on arrival at the first customer, which is checked). Empty routes go straight from start to end depot; depot-to-depot travel time is 0 in every supplied instance, so they add nothing to the objective.
 
 ## Objective
 

@@ -45,7 +45,7 @@ The constraints encode the classical rules of four-part writing:
 The model **minimizes** a sum of three penalty terms:
 
 1. **Total melodic movement** (`sum(max_jump)`): The sum of the largest single-step interval leap made by each voice. Smaller jumps are preferred as they produce smoother voice leading.
-2. **Non-root-position chords** (`non_root`): The number of time steps where the bass pitch class differs from the numerically smallest pitch class in the chord. That minimum is not necessarily the harmonic root after transposition modulo 12.
+2. **Non-root-position chords** (`non_root`): The number of time steps where the bass pitch class differs from the numerically smallest pitch class in the chord. That minimum is not necessarily the harmonic root after transposition modulo 12. In the supplied keys it differs from the root for IV, V, V7 and vi in C major; iii, IV, V, V7 and vi in D major; and I, ii, iii and V7 in G major.
 3. **Non-doubled-root chords** (`non_doubled_root`): The number of time steps where the numerically smallest chord pitch class occurs in exactly one voice. This is not necessarily the harmonic root.
 
 ## Notes

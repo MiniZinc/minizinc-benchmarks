@@ -54,7 +54,7 @@ So it is an optimization model for the **earliest goal reach time** (within `max
 
 ## 5) Notes on symmetry-breaking constraints
 
-Extra constraints restrict action patterns, including immediate opposite turns and certain sequences of three identical turns. After the first goal time all actions must be `Left`, and the preceding action must be `Move`. These are enforced constraints, not independently proved redundant here.
+Extra constraints restrict action patterns, including immediate opposite turns and certain sequences of three identical turns. After the first goal time all actions must be `Left`, and the preceding action must be `Move`. They preserve an earliest solution. The start and goal are different cells, and only `Move` changes position, so the step that reaches the goal is always a `Move`. Each forbidden turn pattern (`Left,Right`, `Right,Left`, `Left,Left,Left`, `Right,Right,Right`) leaves position and portals unchanged and can be replaced by zero turns or one turn. So a plan containing one is never earliest. Removing all of these constraints gave the same optimum (9) on `random_10_9_10`.
 
 ## 6) Uncertainties / assumptions (from reading the model)
 

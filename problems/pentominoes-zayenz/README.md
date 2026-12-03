@@ -49,8 +49,9 @@ There is **no optimization objective**. The model is a **satisfaction problem** 
 
 ## Notes on uncertainty
 
-- The exact geometric meaning of each tile ID (which pentomino shape each number represents) is **not explicit in this file**.
-- The full semantics of `expressions` depend on how those expressions are generated externally.
+- The exact geometric meaning of each tile ID is **not explicit in this file**; it is carried by `expressions`.
+- All 70 expressions in the five supplied instances were decoded. Each is a union of alternatives of the form `other* t{k} other{k} ... other*`, where `other` is every tile label except `t`, plus the marker. Every alternative decodes, using row stride `size+1`, to one 4-connected polyomino. The alternatives of each expression cover exactly the distinct rotations and reflections of that polyomino; some expressions repeat an orientation, which is redundant but harmless. Every tile must appear exactly once. The marker column prevents placements from wrapping across rows, because any horizontal step past the last column lands on a marker cell.
+- Despite the name, the tiles are generated polyominoes of varied size (from single cells up to 95 cells), not the 12 pentominoes. In every instance the tile areas sum to `size²`, so a solution is an exact tiling.
 - So, while this file clearly defines the variable structure and constraint mechanism, some domain details are delegated to input/generator artifacts.
 
 ## References

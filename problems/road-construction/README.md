@@ -61,7 +61,7 @@ So the solver tries to spend the budget on roads that make travel between all no
 
 - This file is named `road_naive.mzn`; it appears to be a straightforward formulation emphasizing clarity over advanced optimization.
 - Only the `x < y` entries of `distance` and `cost` are used for initialization and budget; chosen roads and `sp` are then made symmetric.
-- `M = 1000000` is both the missing-edge value and an upper bound on each `sp`. Disconnected pairs can retain this finite penalty; connectedness is not required. The recurrence only considers intermediates `z > x`, so its values are not established here as true all-pairs shortest paths for arbitrary input.
+- `M = 1000000` is both the missing-edge value and an upper bound on each `sp`. Disconnected pairs can retain this finite penalty; connectedness is not required. The recurrence only considers intermediates `z > x`, so `sp[x,y,n]` is the shortest path using only intermediate nodes numbered above `min(x,y)`, not the true shortest distance (e.g. with roads 1–2 and 1–3 only, the pair (2,3) stays at `M`). This affects the supplied instances: for `road_9`, `road_11` and `road_14` the proven optimal objective is 3206, 5020 and 8491, while the true sum of shortest distances for the same chosen roads is 3015, 2840 and 6788 (which here equals the optimum when all intermediates are allowed).
 - The exact real-world interpretation (cities, settlements, logistics hubs, etc.) is not specified in this file alone.
 
 ## Identifiable references

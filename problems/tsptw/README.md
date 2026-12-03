@@ -49,7 +49,7 @@ Derived expressions/variables:
    - `circuit(pred)` forces one cycle through all locations (visit each exactly once, then return).
 
 3. **Time window feasibility**
-   - `departure[l] <= late[l]` for all locations. The depot departure is fixed to zero, so `late[depot]` does not directly bound the return time; all arrivals are only bounded by `max(late)`.
+   - `departure[l] <= late[l]` for all locations. The depot departure is fixed to zero, so `late[depot]` does not directly bound the return time; all arrivals are only bounded by `max(late)`. In every supplied instance `late[depot] = max(late)` (and `early[depot] = 0`), so the `arrival` domain does enforce return to the depot by `late[depot]`, as in the standard TSPTW.
 
 Together, these ensure a valid tour with feasible timing.
 
@@ -67,7 +67,7 @@ So it tries to minimize the time when the tour gets back to the depot (equivalen
 ## Notes on uncertainty and interpretation
 - The model is deterministic: all travel times and time windows are fixed input values.
 - Real-world uncertainty (traffic, delays, stochastic service times) is **not modeled**.
-- Interpretation caveat: `durToPred[l]` is written as `duration[l, pred[l]]`; many TSP formulations use `duration[pred[l], l]`. Whether this is correct depends on how the duration matrix is defined in the data (symmetric vs directed conventions).
+- `durToPred[l]` is written as `duration[l, pred[l]]`; many TSP formulations use `duration[pred[l], l]`. The `duration` matrix is symmetric in every supplied instance, so the orientation makes no difference for the benchmark data. It would matter for asymmetric data. The matrices do not satisfy the triangle inequality, which does not affect this model.
 
 ---
 

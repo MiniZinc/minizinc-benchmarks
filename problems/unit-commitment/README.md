@@ -47,7 +47,7 @@ These variables are linked so that generation is only possible when committed, a
    - If ON, generation must stay between minimum and maximum output.
 
 2. **Load shedding bound**
-   - Shedding at each load/time cannot exceed that load’s demand or the maximum `gen_max` value across all generators and periods (the variable-domain upper bound).
+   - Shedding at each load/time cannot exceed that load’s demand or the maximum `gen_max` value across all generators and periods (the variable-domain upper bound). The second bound only bites when a single demand value exceeds the largest `gen_max`. That happens only in `L15-T48G30L15`: load 15 has demand 4000 > 3000 in 12 periods. The cap could change the optimum there only if more than 3800 units would have to be shed from the 1500-cost loads in one period. At t=1 the initially committed units can supply at most 3170 of the 6090 demand, so 2920 must be shed. The best HiGHS solutions found in 240 s, with and without the cap (neither proven optimal), shed at most 2920 from any load in any period, so the cap was not binding.
 
 3. **Initial condition**
    - Commitment at time 1 is fixed to the given initial status.

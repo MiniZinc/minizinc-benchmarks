@@ -30,7 +30,7 @@ The total score sums all grid cells. Black cells are fixed to `a`, worth one poi
 | `leng[c]`                                  | The length (number of letters) required for clue `c`                                                                             |
 | `words1` .. `words45`, `dict1` .. `dict45` | Dictionary entries grouped by word length; `wordsN` is the count of words of length `N`, and `dictN` is the array of those words |
 
-The model declares dictionaries for lengths 1 through 45, but enforces dictionary membership only for clue lengths 1 through 22. For longer clues, the `else` assertion succeeds without checking the dictionary.
+The model declares dictionaries for lengths 1 through 45, but supports clue lengths 1 through 22 only; any other clue length aborts with an assertion error. Dictionaries of length 23 and above are accepted but never used. The longest clue in any supplied instance has length 19.
 
 ## Decision Variables
 
@@ -42,8 +42,8 @@ The model declares dictionaries for lengths 1 through 45, but enforces dictionar
 
 ## Constraints
 
-1. **Word validity**: For lengths 1 through 22, each clue's letter sequence must match a dictionary row of that length. Longer clues are not linked to their declared dictionaries.
-2. **No repeated words**: For each length from 2 through 22, chosen dictionary row indices must be distinct. Length 1 and lengths above 22 have no such constraint; duplicate dictionary rows may also represent identical words.
+1. **Word validity**: Each clue's letter sequence must match a dictionary row of that length (clue lengths 1 through 22 are supported).
+2. **No repeated words**: For each length from 2 through 22, chosen dictionary row indices must be distinct. Length 1 has no such constraint; duplicate dictionary rows may also represent identical words.
 3. **Black-cell padding**: Black cells are fixed to the letter `a` internally (this is a modelling convenience; each contributes one fixed point to the objective).
 
 ## Objective
@@ -57,7 +57,7 @@ The solver seeks an assignment of valid words to all clues such that this sum is
 ## Notes
 
 - This is the **optimisation** variant of the crossword problem. A simpler satisfaction version would merely require that all clues be filled with valid words.
-- The model declares dictionary inputs through length 45 but only constrains word membership through length 22.
+- The model declares dictionary inputs through length 45 but only supports clues up to length 22.
 - The crossword benchmark problem appears in the MiniZinc challenge benchmark suite and is related to the classic constraint programming crossword problem studied in, e.g.:
   - Ginsberg, M. L., Frank, M., Halpin, M. P., & Torrance, M. C. (1990). _Search lessons learned from crossword puzzles_. AAAI-90. ([link](https://aaai.org/papers/0210-aaai90-034-search-lessons-learned-from-crossword-puzzles/))
   - Beacham, A., Chen, X., Sillito, J., & van Beek, P. (2001). _Constraint programming lessons learned from crosswords_. IJCAI-01 Workshop on Modelling and Solving Problems with Constraints.

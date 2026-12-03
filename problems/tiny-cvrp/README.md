@@ -73,7 +73,7 @@ This file is clearly intended as CVRP-style logic, but some details are non-stan
 - The ETA accumulation uses pairwise combinations of visited nodes (`i < j`) rather than explicit arc-by-arc route transitions.
 - “Last customer” in `total_ETA` is the **largest customer index visited**. The ordering constraint also forces visited customers to be ordered by increasing index, but the objective still sums every pair of visited places rather than consecutive route arcs.
 - The ordering rule depends on customer index progression (`k in 1..c-1`) and does not explicitly define predecessor/successor arcs.
-- The `max` expressions for the last customer and its order have empty inputs if a vehicle visits no customer; no explicit constraint requires each vehicle to serve one. Behavior for unused vehicles therefore needs checking.
+- The `max` expressions for the last customer and its order have empty inputs if a vehicle visits no customer; no explicit constraint requires each vehicle to serve one. In practice the empty `max` is undefined, so the model is unsatisfiable whenever a vehicle serves no customer. Adding "vehicle 4 serves no customer" makes `easy_instance_04` and `medium_instance_06` unsatisfiable with both cp-sat and gecode (MiniZinc 2.11.1). Every vehicle must therefore serve at least one customer. All supplied instances have 4 vehicles and 8–26 customers, so this is always possible.
 - The model includes a specific search annotation (`int_search(...)`), but this guide intentionally focuses on modeling semantics rather than search strategy.
 
 Because of these choices, treat the model as a compact/experimental CVRP variant rather than a canonical full VRP formulation.

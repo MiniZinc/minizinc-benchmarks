@@ -2,7 +2,7 @@
 
 ## Problem Description
 
-Given a directed graph $G = (V, E)$, this model is intended to find a largest directed acyclic subgraph. Its root-node exception means the encoded solution can contain cycles on some inputs, as described below.
+Given a directed graph $G = (V, E)$, this model is intended to find a largest directed acyclic subgraph. Its root-node exception means the encoded solution could contain cycles on inputs with edges into node 1; none of the supplied instances has such an edge, as described below.
 
 A **DAG** is a directed graph that contains no directed cycles — you cannot follow a sequence of directed edges and return to the starting node. The task is to select as many edges from the original graph as possible while keeping this acyclicity property. Equivalently, this problem is the complement of the **Minimum Feedback Arc Set** problem: removing the fewest edges to eliminate all directed cycles.
 
@@ -33,7 +33,7 @@ The model uses a **distance/topological-level** encoding to ensure no cycles exi
 
 - Node 1 is designated the **root** and assigned distance 0. The comment in the model states that node 1 is assumed to be connected to all other nodes — this is an assumption about the input data.
 - For every other node `a`, its distance is set to the maximum over all chosen incoming edges `b`: `distance[a] = max((distance[tail(b)] + 1) × chosen[b])`.
-- For each non-root head `a`, a chosen incoming edge forces `distance[a] > distance[u]`. No corresponding constraint is applied to edges whose head is the root. Thus a chosen edge into the root can close a cycle, so this formulation does not guarantee a DAG on arbitrary directed input.
+- For each non-root head `a`, a chosen incoming edge forces `distance[a] > distance[u]`. No corresponding constraint is applied to edges whose head is the root. Thus a chosen edge into the root could close a cycle, so this formulation does not guarantee a DAG on arbitrary directed input. In all five supplied instances no edge has node 1 as its head and node 1 has an edge to every other node, so the encoding is sound on the benchmark data.
 
 ## Objective
 
@@ -44,8 +44,8 @@ $$\text{objective} = \sum_{e \in E} \texttt{chosen}[e]$$
 ## Notes and Uncertainties
 
 - The `outgoing` array is declared as a parameter but does not appear to be used in any constraint. It may be present for reference or for use in alternative model variants.
-- Node 1 has distance zero but edges into node 1 are not constrained by the recurrence. Check whether the supplied inputs preclude edges into the root; otherwise the selected graph may contain cycles.
-- For non-root nodes with no incoming edges in the input graph, the `max` expression has an empty list. Nodes with incoming edges but none selected get distance zero. The model implicitly assumes every non-root node has at least one incoming edge in the graph — this should be confirmed against the instance data.
+- Node 1 has distance zero but edges into node 1 are not constrained by the recurrence. None of the supplied instances contains an edge into node 1, so the selected graph is always acyclic on the benchmark data.
+- For non-root nodes with no incoming edges in the input graph, the `max` expression has an empty list. Nodes with incoming edges but none selected get distance zero. The model implicitly assumes every non-root node has at least one incoming edge in the graph; this holds in every supplied instance (each has an edge from node 1).
 
 ## References
 

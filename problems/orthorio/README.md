@@ -66,7 +66,7 @@ The model places conveyor belts and optional tunnels on a rectangular grid to co
 
 ## Decisions and constraints
 
-`sb` selects a belt, tunnel or empty/wall type for each node, `sba` assigns an agent label, and `next` gives its successor. Wall and endpoint positions are fixed from the input. Belt direction and transition constraints connect valid neighboring surface types; the tunnel constraints restrict nesting and require appropriate entrance and exit neighbors. Agent labels propagate along each path except at ends. The model also forbids specific 2×2 belt patterns and uses the artificial end-to-start edges to combine all routes into one subcircuit.
+`sb` selects a belt, tunnel or empty/wall type for each node, `sba` assigns an agent label, and `next` gives its successor. Wall and endpoint positions are fixed from the input. Belt direction and transition constraints connect valid neighboring surface types; the tunnel constraints restrict nesting and require appropriate entrance and exit neighbors. Agent labels propagate along each path except at ends. The model also forbids specific 2×2 belt patterns (the two "o shapes" are closed 4-cycles, which `subcircuit` already excludes; the "u shapes" are U-turn detours through a 2×2 block that could be shortcut by a straight belt, so they act as dominance constraints) and uses the artificial end-to-start edges to combine all routes into one subcircuit.
 
 ## Objective
 

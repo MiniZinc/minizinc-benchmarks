@@ -22,7 +22,7 @@ The model expects:
 - `distances[CITY, CITY]`: pairwise city distances.
 - `items[ITEM]`: each item has `profit`, `weight`, and assigned `city`.
 
-It computes `itemsPerCity` and asserts that the total number of items is divisible by the number of non-start cities. It does not directly assert equal counts at each city; the array construction assumes the corresponding data layout.
+It computes `itemsPerCity` and asserts that the total number of items is divisible by the number of non-start cities. It does not directly assert equal counts at each city; the array construction assumes the corresponding data layout. In every supplied instance, city 1 has no items and each other city has exactly `itemsPerCity` items.
 
 ---
 
@@ -65,9 +65,9 @@ Interpretation: prefer item sets and tours that give high value but keep weighte
 ## Notes and uncertainty
 - This README explains the optimization model, not solver-specific search behavior.
 - The model uses integer arithmetic (including division), so rental/time is discretized.
-- `nu = (max_speed - min_speed) div knapsack_capacity` assumes positive capacity and may flatten speed changes for some parameter scales.
+- `nu = (max_speed - min_speed) div knapsack_capacity` assumes positive capacity and may flatten speed changes for some parameter scales. In four of the five supplied instances `nu = 0`, so velocity is always `max_speed` and carried weight does not affect rental. Only `n20_k20_c1000_l1000_u2000_r46` has `nu = 1`.
 - The city-item mapping includes a placeholder for city 1; this appears consistent with the comment that city 1 has no items, but exact behavior depends on data consistency.
-- The dominance constraint is sophisticated; its practical pruning effect depends on route timing and instance structure.
+- The dominance constraint is justified by an exchange argument: swapping dominated item `i` for `j`, picked no earlier, never increases carried weight, so it keeps capacity and does not reduce the objective. Items with identical weight and profit in the same city would dominate each other, and the rule would then force both or neither; no supplied instance has such duplicates, and no two distinct cities are at distance 0. Removing the constraint gave the same proven optimum on three supplied instances (cp-sat; empirical evidence, not a proof). Its practical pruning effect depends on route timing and instance structure.
 
 ---
 

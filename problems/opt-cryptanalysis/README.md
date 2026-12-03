@@ -6,7 +6,7 @@ This model searches for the **optimal differential characteristic** of the [PRES
 
 **Differential cryptanalysis** is a classical technique for attacking block ciphers. The idea is to trace how a chosen _difference_ between two plaintexts propagates through the rounds of a cipher. If a difference follows a specific path (called a _differential characteristic_) with high enough probability, it can be exploited to recover secret key information. Finding the most probable such path over a given number of rounds tells us how resistant the cipher is to this type of attack.
 
-> **Note:** Despite the filename (`mznc2017_aes_opt.mzn`) suggesting a connection to AES, the cipher structure encoded in this model — a 64-bit block, 16 parallel 4-bit S-boxes, and a specific bit permutation — matches PRESENT exactly, not AES. The "aes" label in the filename may refer to the style of analysis or be a misnaming. An expert familiar with the MiniZinc Challenge 2017 submission history may be able to clarify this.
+> **Note:** Despite the filename (`mznc2017_aes_opt.mzn`) suggesting a connection to AES, the cipher structure encoded in this model — a 64-bit block, 16 parallel 4-bit S-boxes, and a specific bit permutation — matches PRESENT, not AES. The 97 `DDT` rows are exactly the non-zero entries of the PRESENT S-box difference table, with each nibble written most-significant bit first. Under the 64-bit index reversal that this implies, `P` is PRESENT's bit permutation. The "aes" label in the filename may refer to the style of analysis or be a misnaming.
 
 ### Cipher Structure
 
@@ -45,7 +45,7 @@ The permutation array `P` encodes PRESENT's bit permutation: bit at position `j`
 
 The model **minimises** the `objective`, which is the sum of all S-box probability weights across all rounds and is explicitly restricted to `1..64`. A smaller value means a more probable differential characteristic, which corresponds to a potentially stronger attack on the cipher. Conversely, if even the best characteristic has a very high total weight (very low probability), the cipher is considered more resistant to differential attacks.
 
-The model also includes **Matsui-style boundary constraints**: S-boxes in the very first and last rounds are restricted to weights of 0 or 2 only (not 3). This is a pruning technique inspired by Matsui's algorithm for finding optimal linear/differential characteristics, which tightens the search by bounding partial characteristics.
+The model also includes **Matsui-style boundary constraints**: S-boxes in the very first and last rounds are restricted to weights of 0 or 2 only (not 3). This is a pruning technique inspired by Matsui's algorithm for finding optimal linear/differential characteristics, which tightens the search by bounding partial characteristics. It is not trivially optimality-preserving: input difference `1110` has no weight-2 transition, and neither does output difference `1010`. In testing, removing the restriction did not change the optimum for `R = 1..7` (2, 4, 8, 12, 20, 24, 28). With the restriction, `R = 12` solved to 52. Whether the `1..64` objective bound admits a solution for `R = 13..15` was not established; CP-SAT found no solution within 3 minutes.
 
 ---
 

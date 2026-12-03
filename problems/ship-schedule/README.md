@@ -33,9 +33,9 @@ Each additional centimetre of allowed draft lets a ship carry more tonnes of car
 
 1. **Draft assignment** — A ship's draft is exactly the maximum allowable draft at its chosen time slot; a slot with draft 0 forces `ShipSails = 0`.
 2. **Earliest sailing time** — A sailing ship cannot depart before it has finished loading.
-3. **Berth swap** — The model enforces `outgoing_start <= incoming_start + BerthSwap_MaxTimeDiff` for every listed pair, even when either ship does not sail.
+3. **Berth swap** — The model enforces `outgoing_start <= incoming_start + BerthSwap_MaxTimeDiff` for every listed pair, even when either ship does not sail. In every supplied instance the only listed pair is ship 2 with itself and a time difference of 0, so this constraint is vacuous.
 4. **Separation time** — Any two sailing ships must be separated by at least `MinSeparationTimeSlots` in either order.
-5. **Tug availability** — Incoming and outgoing tug totals are bounded separately by `NTugs`, rather than by a single combined limit. Extra-tug conditions depend on scheduled times even for ships that do not sail, and impose equalities for every incoming/outgoing pair.
+5. **Tug availability** — Incoming and outgoing tug totals are bounded separately by `NTugs`, rather than by a single combined limit. Extra-tug conditions depend on scheduled times even for ships that do not sail, and impose equalities for every incoming/outgoing pair. In the supplied instances every incoming ship requires 4 tugs in total, so these equalities never conflict. Extra-tug allowances are non-zero only in the "Mixed" instances. Guarding the extra-tug constraints so they apply only when both ships sail gave the same optimum on `5ShipsMixed`, `6ShipsMixed`, `6ShipsMixedUnconst` and `7ShipsMixed`.
 
 ## Data and Uncertainty
 

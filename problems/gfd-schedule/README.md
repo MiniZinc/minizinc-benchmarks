@@ -58,7 +58,7 @@ The intended weighted combination is:
 
 $$\text{objective} = 100 \times \texttt{deadLinePenalty} + \texttt{nGroups}$$
 
-However, the model never constrains `objective` to equal that expression. It declares only a domain using its lower and upper bounds and then minimizes `objective` independently of the schedule. Consequently the current solve item does not optimize deadline penalty or group count. Compare the separate `gfd-schedule2` model, which adds the missing equality.
+However, the model never constrains `objective` to equal that expression. It declares only a domain using its lower and upper bounds and then minimizes `objective` independently of the schedule. Consequently the current solve item does not optimize deadline penalty or group count. For example, CP-SAT on `n30f3d30m7k4` reports `objective = 1` (the lower bound) as optimal, while the schedule it returns has `deadLinePenalty = 18` and `nGroups = 8`. Compare the separate `gfd-schedule2` model, which adds the missing equality.
 
 ## Instance Naming Convention
 
