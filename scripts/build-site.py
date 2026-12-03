@@ -361,7 +361,6 @@ def main():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(WWW / "static", out / "static")
-    (out / ".nojekyll").touch()
 
     def write(path, template, depth, nav=None, **context):
         target = out / path / "index.html" if path else out / "index.html"
