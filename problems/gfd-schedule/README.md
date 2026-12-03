@@ -54,11 +54,11 @@ This problem appeared in the **MiniZinc Challenge 2015**.
 
 ## Objective
 
-The intended weighted combination is:
+The objective is the weighted combination:
 
 $$\text{objective} = 100 \times \texttt{deadLinePenalty} + \texttt{nGroups}$$
 
-However, the model never constrains `objective` to equal that expression. It declares only a domain using its lower and upper bounds and then minimizes `objective` independently of the schedule. Consequently the current solve item does not optimize deadline penalty or group count. For example, CP-SAT on `n30f3d30m7k4` reports `objective = 1` (the lower bound) as optimal, while the schedule it returns has `deadLinePenalty = 18` and `nGroups = 8`. Compare the separate `gfd-schedule2` model, which adds the missing equality.
+The model constrains `objective` to equal this expression, weighting each day of deadline penalty 100 times as much as one group. This equality was added after the 2015 Challenge (commit f9007e52, April 2016): the version run in the 2015 Challenge left `objective` unconstrained, so optimizing it did not depend on the schedule. With the fix, CP-SAT proves `objective = 8` (`deadLinePenalty = 0`, `nGroups = 8`) optimal on `n30f3d30m7k4`.
 
 ## Instance Naming Convention
 

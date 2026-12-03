@@ -25,6 +25,8 @@ array [Chord] of set of int: chord_pitches = [
   vi: {9, 12, 16},
 ];
 array [Chord] of set of int: chord_offsets = [c: {(v + Pitch^-1(note(key, 4))) mod 12 | v in chord_pitches[c]} | c in Chord];
+% Pitch class of each chord's root (chord_pitches lists each chord in root position)
+array [Chord] of int: chord_root = [c: (min(chord_pitches[c]) + Pitch^-1(note(key, 4))) mod 12 | c in Chord];
 
 % Cadences
 any: perfect_cadences = [(V, I), (V7, I)];
@@ -110,10 +112,10 @@ any: max_jump = [v: max (t in Time where t < max(Time)) (abs(music[v, t] - music
 any: range_used = [v: max(music[v, ..]) - min(music[v, ..]) + 1 | v in Voice];
 
 % Number of non-root position chords
-var int: non_root :: output = count (t in Time) (note_numbers[Bass, t] != min(chord_notes[t]));
+var int: non_root :: output = count (t in Time) (note_numbers[Bass, t] != chord_root[chords[t]]);
 
 % Number of chords with a note other than the root doubled
-var int: non_doubled_root :: output = count (t in Time) (count (v in Voice) (note_numbers[v, t] == min(chord_notes[t])) == 1);
+var int: non_doubled_root :: output = count (t in Time) (count (v in Voice) (note_numbers[v, t] == chord_root[chords[t]]) == 1);
 
 % Chords must change each time step
 constraint forall (t in Time where t < max(Time)) (chords[t] != chords[enum_next(t)]);

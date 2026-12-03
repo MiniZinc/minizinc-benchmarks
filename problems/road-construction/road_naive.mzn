@@ -37,7 +37,7 @@ constraint forall (x,y in N, s in 1..n-1 where x<y) (
 		min(
 			[sp[x,y,s]] ++ 
 			[ sp[x,z,s] + if y<z then sp[y,z,s] else sp[z,y,s] endif
-			| z in N where x<z /\ y!=z]
+			| z in N where x!=z /\ y!=z]
 		)
 );
 

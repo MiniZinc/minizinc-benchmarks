@@ -31,7 +31,7 @@ array[1..n, 1..n] of var 1..n: x;
 var -(n*n)..n*n: objective; % To optimize
 
 array[1..n, 1..n] of opt int: board;
-constraint forall (i, j in 1..9) (x[i, j] ~= board[i, j]);
+constraint forall (i, j in 1..n) (x[i, j] ~= board[i, j]);
 
 %
 % All rows, columns, and regions contains different numbers.

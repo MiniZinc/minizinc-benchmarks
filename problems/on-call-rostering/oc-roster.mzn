@@ -202,7 +202,7 @@ constraint forall (i in 1..num_days - 2) (
 %
 array[1..num_days - 1] of var 0..adj_days_str: adj_days;
 
-constraint forall (i in 1.. num_days - 2) (
+constraint forall (i in 1..num_days - 1) (
     roster[i] = roster[i + 1] -> adj_days[i] = adj_days_str
 );
 

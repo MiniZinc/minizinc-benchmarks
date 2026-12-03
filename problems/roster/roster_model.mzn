@@ -73,6 +73,11 @@ array [1..flatsize+6] of var 1..5: longflatroster ;
 % Constraints
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% longflatroster is flatroster followed by its first 6 days again, so that
+% windows wrapping around the end of the roster can be checked directly
+constraint
+    forall (d in 1..flatsize) (longflatroster[d] = flatroster[d]);
+
 constraint
     forall (d in 1..6) (longflatroster[flatsize+d] = flatroster[d]); 
 
@@ -163,13 +168,13 @@ constraint
 % Too Much Rest Constraint
 %
 % Description:
-% Ensure that there is no sequence of three Rest days in a row
+% Ensure that there is no sequence of more than three Rest days in a row
 %
 % Example violation:
-%       roster = [1,2,4,2,2,2,2,  
+%       roster = [1,1,4,2,2,2,2,
 %                 3,3,4,3,3,1,1]
-% This solution has three Rest days in a row, starting on the Saturday of
-% week 2 and ending on the Monday of week 1
+% This solution has four Rest days in a row, starting on the Saturday of
+% week 2 and ending on the Tuesday of week 1
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 constraint

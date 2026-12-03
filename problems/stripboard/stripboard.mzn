@@ -122,7 +122,7 @@ constraint pad_x[Dummy] = 0 /\ pad_y[Dummy] = -1;
 % Pads with different nets have (room for) trace cuts in between
 constraint forall (p, q in PAD where p < q) (
   connection[p] != connection[q] -> (
-    pad_xy[p] - pad_xy[q] > 1 \/ pad_xy[p] - pad_xy[q] < 1
+    abs(pad_xy[p] - pad_xy[q]) > 1
   )
 );
 
@@ -152,7 +152,7 @@ constraint forall (p in PAD) (
 );
 
 % Pads in DAG physically connected
-constraint disjunctive(
+constraint disjunctive_strict(
   [min(pad_xy[parent[p]], pad_xy[p]) | p in PAD],
   [abs(pad_xy[parent[p]] - pad_xy[p]) | p in PAD]
 );

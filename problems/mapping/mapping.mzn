@@ -109,7 +109,7 @@ constraint %% computes processors' load
 ;
 
 constraint  %% cost function to minimize
-	forall (i in 1..k) (cc[i] = sum(j in 1..no_flows)((flow_processor[source_destination_actor[j,1]] = i) * cost[j]))
+	forall (i in 1..k) (cc[i] = sum(j in 1..no_flows)((flow_processor[j] = i) * cost[j]))
 	/\
 	maximum(objective, [cpu_loads[i] + cc[i] | i in 1..k])
 	% maximum(load_cost, [cpu_loads[i] + cc[i] | i in 1..k])

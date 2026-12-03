@@ -58,6 +58,8 @@ array [UNIT_SELL] of var UNIT_BUY: origin;
 constraint all_different(origin);
 % Must have bought the unit before selling
 constraint forall (u in UNIT_SELL) (unit_buys[origin[u]].date < unit_sells[u].date);
+% A sold unit must come from a purchase of the same stock
+constraint forall (u in UNIT_SELL) (unit_buys[origin[u]].stock = unit_sells[u].stock);
 % Order of origins doesn't matter for a fungible units
 constraint forall (t in trades where t.trade = Sell) (
   symmetry_breaking_constraint(
@@ -78,14 +80,14 @@ any: losses = sum (u in UNIT_SELL, sale = unit_sells[u], bought = unit_buys[orig
     bought.price - sale.price
 );
 
-% The taxable capital gains x2
+% The taxable capital gains x2 (a net capital loss gives no taxable gain)
 any: double_capital_gains =
   if undiscountable_gains > losses then
     discountable_gains + 2 * undiscountable_gains - 2 * losses
   elseif losses - undiscountable_gains < discountable_gains then
     discountable_gains - (losses - undiscountable_gains)
   else
-    2 * (discountable_gains + undiscountable_gains - losses)
+    0
   endif;
 
 % Minimize capital gains

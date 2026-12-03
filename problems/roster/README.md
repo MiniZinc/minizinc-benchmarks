@@ -29,10 +29,10 @@ Derived value:
 
 - `roster[week, day] in 1..5`: assigned shift code for each week/day position.
 - `flatroster[1..flatsize]`: same assignments as `roster`, but flattened to one dimension.
-- `longflatroster[1..flatsize+6]`: auxiliary sequence used by the window constraints. Only its final six entries are linked to `flatroster`; its first `flatsize` entries are independent decision variables.
+- `longflatroster[1..flatsize+6]`: `flatroster` followed by its first six days again, so that windows wrapping around the end of the cyclic roster can be checked without modular indexing.
 - Penalty counters:
-  - `evemorn`: count using `flatroster[d]` and `longflatroster[d+1]`; due to the missing link this need not count transitions in the displayed roster.
-  - `isolated`: count using `flatroster[d]` and two `longflatroster` entries; it need not count isolated rests in the displayed roster.
+  - `evemorn`: number of Evening shifts immediately followed by a Morning shift, using `flatroster[d]` and `longflatroster[d+1]`.
+  - `isolated`: number of isolated Rest days, using `flatroster[d]` and its two neighbours in `longflatroster`.
 - `objective = evemorn + isolated`.
 
 ## Hard constraints (must always hold)
@@ -41,11 +41,11 @@ Derived value:
 2. **Demand satisfaction**: for each day and shift type, the number of workers assigned that shift equals `reqt`.
 3. **At least one rest in any 7-day window**: avoids long continuous work stretches.
 4. **No 4 rests in any 4-day window** (implemented via `at_most(3, ..., Rest)`): limits excessive consecutive rest.
-5. **Partial wrap-around link**: only the last six positions of `longflatroster` repeat the start of `flatroster`. Its remaining positions are not linked to the roster, so the rest-window rules do not necessarily constrain the displayed schedule. The full link `longflatroster[d] = flatroster[d]` was added in January 2016 (commit `f4f34f3f`, "Fixed roster model") but removed again two months later when the MiniZinc Challenge 2015 version of the model was imported (commit `33bff5d0`). With CP-SAT, the optimal rosters for `chicroster_dataset_2`, `_5`, `_8`, `_9` and `_10` all violate the 7-day rest rule in the displayed roster, and their actual penalty counts differ from the reported `objective`; with the link restored, the optimal objective values are unchanged (they equal `minobj`) and the displayed rosters satisfy the rules.
+5. **Wrap-around link**: `longflatroster` equals `flatroster` followed by its first six days, so the window rules apply cyclically to the displayed roster. The first part of this link was missing from the model as run in the MiniZinc Challenge. That left most of `longflatroster` unconstrained, so the rest rules and penalties did not apply to the displayed roster. The fix from commit `f4f34f3f` (January 2016) has been restored. On `chicroster_dataset_2` and `_5`, CP-SAT proves the same optimal objectives as before (0 and 6), and the rosters now satisfy both rest rules.
 
 ## Soft constraints and objective
 
-The model computes two penalties using `longflatroster`; because most of that array is unlinked, these need not equal the corresponding patterns in the displayed roster:
+The model computes two penalties over the cyclic roster:
 
 - **Evening followed by Morning** (`evemorn`): each occurrence adds 1.
 - **Isolated Rest day** (`isolated`): a Rest day whose neighbors are both non-Rest adds 1.

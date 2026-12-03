@@ -211,7 +211,22 @@ constraint
     )
   );
 
-% % % channel constraints: 
+% % % domain connectivity:
+% % % -------------------------------------------------
+% % % each selected inter-domain gateway link must lead to a domain of strictly
+% % % higher rank than its source, with the start domain ranked 0. Without this,
+% % % gateway links forming a cycle disconnected from the start domain could
+% % % satisfy the incoming-link requirements on their own.
+array[1..n_domains] of var 0..n_domains: domain_rank;
+constraint domain_rank[start_domain] = 0;
+constraint forall(i in 1..num_node_links where
+    nodes[node_links[i,1], VNF_TYPE] = GATEWAY /\ nodes[node_links[i,2], VNF_TYPE] = GATEWAY
+    /\ nodes[node_links[i,1], VNF_DOMAIN_KEY] != nodes[node_links[i,2], VNF_DOMAIN_KEY])(
+  link_selection[i] = 1 ->
+    domain_rank[nodes[node_links[i,2], VNF_DOMAIN_KEY]] > domain_rank[nodes[node_links[i,1], VNF_DOMAIN_KEY]]
+);
+
+% % % channel constraints:
 % % % -------------------------------------------------
 % % % node with incoming arc means node domain is selected
 

@@ -62,5 +62,5 @@ The data files in this benchmark are derived from well-known **TSPLIB** instance
 ## Notes
 
 - Each truck has `PSize+2` tour positions including its starting warehouse; the model does not explicitly impose a one-foreign-customer limit. A truck may stay at its warehouse in position 2 and then visit `PSize` distinct locations, or visit `PSize+1`. Coverage only requires that the two tours together visit all `2*PSize` customers, so a truck can serve several foreign customers, and some optimal solutions do. For example, truck A serves B's customers 10–12 in the st70_5 solution found.
-- The second symmetry-breaking constraint is written `TourALoc[BSize] != BWHouse`, which is already implied (truck A never visits `BWHouse`). It was presumably meant to be `TourBLoc[BSize] != BWHouse`, so tour B may still end with a redundant return to its warehouse in its last position.
+- The second symmetry-breaking constraint, `TourBLoc[BSize] != BWHouse`, stops tour B from ending with a redundant return to its warehouse. The version run in the MiniZinc Challenge had a typo (`TourALoc[BSize]`), which made the constraint redundant. Proven optima on `att48_5` and `a280_4` are unchanged by the fix.
 - The `AllDist` array is fixed at 14×14. The model indexes it up to `TSize = 2*(PSize+1)`, so it requires `PSize <= 6`; the supplied instances use values 4–6.

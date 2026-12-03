@@ -165,7 +165,7 @@ constraint forall (N in 3..BSize-1) (TourBLoc[N] != BWHouse);
 % A second visit of the warehouse must be at the second position
 %
 constraint symmetry_breaking_constraint( TourALoc[ASize] != AWHouse );
-constraint symmetry_breaking_constraint( TourALoc[BSize] != BWHouse );
+constraint symmetry_breaking_constraint( TourBLoc[BSize] != BWHouse );
 
 % Warehouses cannot be visit by different trucks
 %

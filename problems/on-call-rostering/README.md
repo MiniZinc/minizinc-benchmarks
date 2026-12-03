@@ -60,7 +60,7 @@ Staff members may have days on which they are **unavailable** (e.g. holidays, le
 ### Soft Constraints (penalised in the objective)
 
 - **Workload balance**: The number of weekdays (and weekends) each staff member is on-call should be proportional to their contracted work load. Deviations are penalised via `week_day_bt` and `weekend_bt`.
-- **Consecutive days**: Rostering the same staff member on consecutive slots is penalised via `adj_days` only for pairs starting at `1..num_days-2`. The final pair is not constrained by this penalty rule (`adj_days[num_days-1]` is left free and is 0 at the optimum).
+- **Consecutive days**: Rostering the same staff member on consecutive slots is penalised via `adj_days` for every pair of adjacent days. The version run in the MiniZinc Challenge skipped the final pair (an off-by-one); fixing it changes the proven optimum on `2s-200d` from 63 to 64.
 - **Wednesday before weekend**: If a staff member is on-call over a weekend, they should ideally not also be on-call the Wednesday immediately preceding it. Violations are penalised via `wed_before_weekend`.
 
 ---

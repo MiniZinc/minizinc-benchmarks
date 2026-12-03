@@ -78,7 +78,7 @@ Data instances (supplied in `.json` files) represent various mesh sizes (2×2, 3
 The model minimises the **maximum over all processors** of the sum of:
 
 - the processor's **CPU load** (from the actors assigned to it), and
-- the sum of `cost[j]` for flows `j` where `flow_processor[source_destination_actor[j,1]]` equals that processor. The source actor ID is used directly as an index into `flow_processor`; this is not generally the same as the derived `actor_processor` lookup.
+- the sum of `cost[j]` for flows `j` whose source actor is mapped to that processor (`flow_processor[j]`). The version run in the MiniZinc Challenge indexed `flow_processor` by the source actor ID instead of the flow, which charged costs to the wrong processor; fixing this changes the proven optimum on `mesh2x2_mpeg` from 515 to 536.
 
 $$\text{minimise} \quad \max_{j=1}^{k} \left( \text{cpu\_loads}[j] + \text{cc}[j] \right)$$
 

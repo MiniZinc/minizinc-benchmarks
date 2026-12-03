@@ -30,7 +30,7 @@ This version is an **optimisation variant**: rather than simply finding any vali
 
 ## Constraints
 
-1. **Clue propagation** — For cells in the top-left `9 × 9` region where the puzzle supplies a digit, the model uses the optional-equality operator (`~=`) to require `x[i,j]` to match the given value, while silently ignoring absent cells.
+1. **Clue propagation** — For every cell where the puzzle supplies a digit, the model uses the optional-equality operator (`~=`) to require `x[i,j]` to match the given value, while silently ignoring absent cells.
 
 2. **Row uniqueness** — `alldifferent` over each row ensures no repeated digit.
 
@@ -48,7 +48,7 @@ Cells on "white" squares of the checkerboard (where $i+j$ is even) contribute po
 
 ## Notes and Uncertainties
 
-- The clue constraint is hard-coded to `1..9` in both dimensions. For `n > 9` clues outside the top-left 9×9 region are ignored; for `n < 9` the indexing is invalid. Region indexing also assumes a square-compatible grid size. All five supplied instances have `n = 25`, so 227–238 of their 266–276 clues (about 85%) are ignored. With every clue enforced (`1..n`), CP-SAT solves `p20` and `p22` to optimality almost immediately, since the full puzzle determines the grid. With the `1..9` restriction it finds no solution within 30 s. An earlier version of this model in the repository history, and the sibling `sudoku_fixed` model, enforce clues over `1..n`.
+- The version run in the MiniZinc Challenge hard-coded the clue constraint to `1..9`, so for the supplied `n = 25` instances about 85% of the clues were ignored and the puzzle was mostly unconstrained. The model now enforces clues over `1..n`, as the sibling `sudoku_fixed` model does. With all clues enforced, CP-SAT proves every supplied instance optimal within a minute, so these instances are now easy. Region indexing assumes a square-compatible grid size.
 - The **objective function** (checkerboard sum) appears to have been chosen by the original author primarily to demonstrate optimisation search behaviour rather than to model a real-world goal. Its exact motivation is not documented in detail.
 - The `~=` operator is MiniZinc's _optional equality_ and quietly passes when a board cell is absent (`<>`), making it safe to use with sparse hint arrays.
 

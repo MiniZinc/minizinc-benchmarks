@@ -169,6 +169,8 @@ constraint
 
 constraint nvalue(nGroups, assignedGroup);
 
+constraint objective = deadLinePenalty * 100 + nGroups;
+
 
 %------------------------------------------------------------------------------%
 % Search and solve item
