@@ -99,7 +99,7 @@ Some semantics are inferred from code structure rather than explicit comments/sp
 
 Identifiable references from the model itself:
 
-- MiniZinc language and modeling guide: https://docs.minizinc.dev/
+- MiniZinc language and modeling guide: https://docs.minizinc.org/
 - Included global constraint library file: `count.mzn` (MiniZinc standard/global constraint support)
 
 No external domain paper or data-source citation is embedded in `pax_model.mzn`, so problem-specific references are not directly identifiable from this file alone.

@@ -71,4 +71,4 @@ Because of these assumptions, solution quality depends strongly on how well the 
 ## References / identifiable building blocks
 - MiniZinc global constraint: `global_cardinality_low_up.mzn`
 - MiniZinc symmetry utility: `lex_lesseq.mzn`
-- General MiniZinc documentation: https://docs.minizinc.dev/
+- General MiniZinc documentation: https://docs.minizinc.org/

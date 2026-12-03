@@ -62,5 +62,5 @@ This gives both the selected per-cell dimensions and the final minimized total t
 
 ## References
 - Model source: `TableLayout.mzn` in this folder.
-- Language reference (general MiniZinc concepts): https://docs.minizinc.dev/
-- MiniZinc global/standard library overview: https://docs.minizinc.dev/en/stable/lib.html
+- Language reference (general MiniZinc concepts): https://docs.minizinc.org/
+- MiniZinc global/standard library overview: https://docs.minizinc.org/en/stable/lib.html

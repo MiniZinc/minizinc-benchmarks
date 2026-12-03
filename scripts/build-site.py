@@ -64,7 +64,7 @@ class Links:
         return f"https://github.com/{self.repo}/commit/{self.ref}"
 
     def playground(self, path):
-        return "https://play.minizinc.dev/#url=" + quote(self.raw(path), safe="")
+        return "https://play.minizinc.org/#url=" + quote(self.raw(path), safe="")
 
 
 def make_markdown(links):

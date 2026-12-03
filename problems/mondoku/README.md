@@ -93,4 +93,4 @@ If you know the original publication or formal puzzle source, adding it here wou
 - Model comment source: Reddit post “Irregular ‘Mondoku’ art” (r/generative):  
   https://www.reddit.com/r/generative/comments/1fxp5ng/irregular_mondoku_art/
 - MiniZinc global constraints (including `global_cardinality`):  
-  https://docs.minizinc.dev/en/stable/lib-globals-counting.html
+  https://docs.minizinc.org/en/stable/lib-globals-counting.html

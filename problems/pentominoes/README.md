@@ -79,6 +79,6 @@ You can reshape it into `height x width` to view row-by-row structure.
 
 ## References
 
-- MiniZinc language and standard library docs (including global constraints): https://docs.minizinc.dev/
-- `regular` global constraint (automaton constraint) in MiniZinc documentation: https://docs.minizinc.dev/en/stable/lib-globals.html
+- MiniZinc language and standard library docs (including global constraints): https://docs.minizinc.org/
+- `regular` global constraint (automaton constraint) in MiniZinc documentation: https://docs.minizinc.org/en/stable/lib-globals.html
 - Background on pentomino tilings: https://en.wikipedia.org/wiki/Pentomino
