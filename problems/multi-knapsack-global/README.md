@@ -1,4 +1,4 @@
-# Multi-Dimensional Knapsack Problem
+# Multi-Dimensional Knapsack Problem (Global Knapsack Model)
 
 ## Problem Description
 

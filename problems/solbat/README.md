@@ -1,4 +1,4 @@
-# Solitaire Battleships — MiniZinc Model Overview
+# Solitaire Battleships
 
 This model encodes **Solitaire Battleships**, a one-player logic puzzle. In this puzzle, you are given a grid together with:
 

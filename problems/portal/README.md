@@ -1,4 +1,4 @@
-# Portal (MiniZinc model) — Beginner-friendly overview
+# Portal
 
 This model encodes a **grid puzzle inspired by Portal-like mechanics**. A player starts at one position and heading, can move or rotate, can shoot portals onto walls, and must reach a goal cell in as few time steps as possible.
 

@@ -1,4 +1,4 @@
-# VRPLC Service Model (`vrplc_service.mzn`)
+# Vehicle Routing Problem with Location Congestion (VRPLC)
 
 This MiniZinc model encodes the **Vehicle Routing Problem with Location Congestion (VRPLC)**, which combines:
 - a pickup-and-delivery routing problem with time windows, and

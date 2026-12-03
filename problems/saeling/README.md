@@ -1,4 +1,4 @@
-# SAELING — flexible job-shop scheduling
+# SAELING: Flexible Job-Shop Scheduling
 
 This model schedules cutting jobs on machines with compatible workers and alternative cutting modes. Each cut is represented by a load–cut–unload unit (LCU). Jobs can contain multiple LCUs, and changing machines between units can require transport time.
 

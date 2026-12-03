@@ -1,4 +1,4 @@
-# Amaze (Numberlink / Path-Connection Puzzle)
+# Amaze 3 (Numberlink / Path-Connection Puzzle)
 
 ## Problem Description
 

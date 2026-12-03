@@ -1,4 +1,4 @@
-# Travelling Thief Problem (MiniZinc model overview)
+# Travelling Thief Problem
 
 ## What problem is this model solving?
 This model encodes the **Travelling Thief Problem (TTP)**, a combination of:

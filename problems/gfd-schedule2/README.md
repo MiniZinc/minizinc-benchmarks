@@ -1,4 +1,4 @@
-# GFD Schedule
+# GFD Schedule (Cumulative Model)
 
 ## Problem Description
 

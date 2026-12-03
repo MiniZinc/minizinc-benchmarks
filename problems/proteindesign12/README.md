@@ -1,4 +1,4 @@
-# ProteinDesign12 (WCSP model)
+# ProteinDesign12 (WCSP Model)
 
 ## What this model is about
 

@@ -1,4 +1,4 @@
-# League — Group Tournament Formation
+# League: Group Tournament Formation
 
 This MiniZinc model solves the problem of dividing participants into **balanced groups** for a round-robin or group-stage tournament. Two competing goals must be balanced: keeping players of similar skill together, while ensuring each group has players from a variety of countries.
 

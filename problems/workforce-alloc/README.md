@@ -1,4 +1,4 @@
-# Workforce allocation and scheduling
+# Workforce Allocation and Scheduling
 
 This model assigns tasks to teams and schedules them within release and due dates. Teams have task compatibility and unavailable periods; some tasks must share a team or follow other tasks.
 

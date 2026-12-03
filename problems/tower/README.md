@@ -1,4 +1,4 @@
-# Tower Assignment and Power Planning (MiniZinc)
+# Tower Assignment and Power Planning
 
 This model describes a **mobile network planning** problem: decide which tower each handset connects to, and how much transmission power each tower uses, so that users meet the modeled signal threshold and as many as possible connect to towers that are not overloaded. Capacity overload is penalized in the objective, not forbidden.
 

@@ -1,4 +1,4 @@
-# Constrained community detection (2021 model)
+# Constrained Community Detection (2021 Model)
 
 This model partitions graph nodes into at most `max_communities` communities, respecting pairs that must be together or apart, while maximizing an integer modularity-derived score.
 

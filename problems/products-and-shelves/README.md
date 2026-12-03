@@ -1,4 +1,4 @@
-# Products and Shelves (MiniZinc) — Beginner Guide
+# Products and Shelves
 
 ## What problem is being solved?
 

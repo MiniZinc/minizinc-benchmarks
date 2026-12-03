@@ -1,4 +1,4 @@
-# Radiation (MiniZinc model) — Beginner-friendly overview
+# Radiation
 
 ## What problem is this model solving?
 

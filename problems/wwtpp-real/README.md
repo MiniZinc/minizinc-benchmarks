@@ -1,4 +1,4 @@
-# Waste Water Treatment Plant Scheduling (`wwtpp.mzn`)
+# Waste Water Treatment Plant Scheduling (Real Instances)
 
 ## What problem is this model solving?
 This MiniZinc model schedules wastewater releases from multiple industries into a shared treatment plant over a fixed number of time steps (here, effectively a 24-step horizon).

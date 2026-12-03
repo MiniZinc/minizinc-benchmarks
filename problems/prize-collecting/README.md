@@ -1,4 +1,4 @@
-# Prize-Collecting (MiniZinc Model Guide)
+# Prize-Collecting
 
 This model describes a **prize-collecting path/tour-style optimization** problem on `n` nodes.
 Each node can be either included in a route or left out. If a node is included, it points to a successor node, and the model earns a prize based on that choice.

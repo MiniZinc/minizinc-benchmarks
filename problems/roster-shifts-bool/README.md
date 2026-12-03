@@ -1,4 +1,4 @@
-# Roster Shifts (Boolean Model) — Beginner-Friendly Explanation
+# Roster Shifts (Boolean Model)
 
 ## What problem is this model solving?
 

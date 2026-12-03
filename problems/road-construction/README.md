@@ -1,4 +1,4 @@
-# Road Construction (naive MiniZinc model)
+# Road Construction (Naive Model)
 
 ## What problem is this model solving?
 

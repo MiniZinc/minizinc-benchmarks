@@ -1,4 +1,4 @@
-# Whirlpool (extended, perfect diagonal) — beginner-friendly model guide
+# Whirlpool (Extended, Perfect Diagonal)
 
 ## What problem is this model solving?
 This MiniZinc model encodes a **number arrangement puzzle** on an $n \times n$ grid.

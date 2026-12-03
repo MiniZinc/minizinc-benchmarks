@@ -1,4 +1,4 @@
-# rel2onto (MiniZinc model) — Beginner-friendly overview
+# rel2onto: Relation-to-Ontology Matching
 
 ## What problem is this model solving?
 

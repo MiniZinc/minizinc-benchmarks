@@ -1,4 +1,4 @@
-# yumi-dynamic (MiniZinc model) — beginner-friendly guide
+# YuMi Dynamic Dual-Arm Robot Scheduling
 
 ## What problem is this model solving?
 

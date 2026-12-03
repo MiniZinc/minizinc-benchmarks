@@ -1,4 +1,4 @@
-# Train Scheduling (MiniZinc) — Beginner Guide
+# Train Scheduling
 
 ## What problem is this model solving?
 This model builds a feasible timetable for multiple train services moving through a rail network.

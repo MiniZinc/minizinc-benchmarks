@@ -1,4 +1,4 @@
-# Perfect 1-Factorization of a Complete Graph (`p1f`)
+# Perfect 1-Factorization of a Complete Graph
 
 ## What problem is this model solving?
 

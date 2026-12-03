@@ -1,4 +1,4 @@
-# Table Layout (MiniZinc) — Beginner-Friendly Explanation
+# Table Layout
 
 ## What problem is this model solving?
 This model chooses a layout for a table so that the **total table height** is as small as possible, while respecting a fixed available page/container width (`pixelwidth`).

@@ -1,4 +1,4 @@
-# Train Rescheduling (MiniZinc) — Beginner-Friendly Explanation
+# Train Rescheduling
 
 ## What problem is this model solving?
 

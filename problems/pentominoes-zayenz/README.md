@@ -1,4 +1,4 @@
-# Pentominoes (MiniZinc model)
+# Pentominoes
 
 ## What problem is this model solving?
 

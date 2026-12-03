@@ -1,4 +1,4 @@
-# ATP stage 2 — production sequencing
+# ATP Stage 2: Production Sequencing
 
 This model schedules production jobs on a single resource. Each job uses a program, takes time and produces quantities of one or more products. Demands are completed when enough of the required product has been produced. The schedule balances completion time with demand tardiness.
 

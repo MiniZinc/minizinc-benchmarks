@@ -1,4 +1,4 @@
-# Unit Commitment (Beginner-Friendly Explanation)
+# Unit Commitment
 
 This MiniZinc model describes a **unit commitment** problem: deciding which power generators should be ON or OFF over time, how much each ON generator should produce, and whether any demand must be unmet (load shedding), while minimizing total operating cost.
 

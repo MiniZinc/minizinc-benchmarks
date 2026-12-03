@@ -1,4 +1,4 @@
-# Team Assignment (MiniZinc model explained)
+# Team Assignment
 
 ## What problem is this model solving?
 This model assigns players to teams for a multi-board setting (for example, a board game league where each team has one player per board position).

@@ -1,4 +1,4 @@
-# Quasigroup 7 (QG7) — MiniZinc Model Guide
+# Quasigroup 7 (QG7)
 
 ## What problem is this model solving?
 

@@ -1,4 +1,4 @@
-# Monitor Placement — 1-Identifiable Network Monitoring
+# Monitor Placement: 1-Identifiable Network Monitoring
 
 ## Problem Description
 

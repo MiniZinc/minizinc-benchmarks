@@ -1,4 +1,4 @@
-# Roster Re-Planning with Sickness (MiniZinc, Beginner-Friendly)
+# Roster Re-Planning with Sickness
 
 ## What problem does this model solve?
 

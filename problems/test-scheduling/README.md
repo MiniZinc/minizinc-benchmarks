@@ -1,4 +1,4 @@
-# Test Scheduling (Beginner-Friendly Explanation)
+# Test Scheduling
 
 This model schedules a set of tests so that all tests finish as early as possible.
 

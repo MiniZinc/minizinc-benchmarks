@@ -1,4 +1,4 @@
-# Surface-based traveling salesperson problem
+# Surface-Based Travelling Salesperson Problem
 
 This model selects triangles from a preprocessed triangulation. The selected triangles form a tree in their dual adjacency graph and satisfy local incidence constraints at every city. The boundary of the selected surface is intended to represent a tour; the search is restricted to the supplied candidate triangulation, so it need not produce the globally optimal unconstrained TSP tour.
 

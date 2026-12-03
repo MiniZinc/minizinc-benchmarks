@@ -1,4 +1,4 @@
-# Fast Food Depot Placement Model
+# Fast Food Depot Placement
 
 ## Overview
 

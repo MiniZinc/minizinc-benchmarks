@@ -1,4 +1,4 @@
-# CVRPTW with Reloads (MiniZinc model overview)
+# CVRPTW with Reloads
 
 This model, `cvrptw_w_reload.mzn`, encodes a **vehicle routing problem** with several practical features:
 

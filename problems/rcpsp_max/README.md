@@ -1,4 +1,4 @@
-# rcpsp_max
+# RCPSP/max (Resource-Constrained Project Scheduling with Minimal and Maximal Time Lags)
 
 ## What problem does this model solve?
 

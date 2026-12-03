@@ -1,4 +1,4 @@
-# Warehouse — capacitated facility location with incompatibilities
+# Warehouse: Capacitated Facility Location with Incompatibilities
 
 This model decides which warehouses serve store demand. A store's demand can be split among warehouses, but incompatible stores cannot be supplied by the same warehouse.
 

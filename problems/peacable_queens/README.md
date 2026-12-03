@@ -1,4 +1,4 @@
-# Peaceable Queens (MiniZinc)
+# Peaceable Queens
 
 ## Overview
 

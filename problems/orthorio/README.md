@@ -1,4 +1,4 @@
-# About
+# Orthorio: Factorio Conveyor Belt Routing
 
 Hobby project to solve complex multi-agent pathfinding problems using Factorio's conveyor belts.
 

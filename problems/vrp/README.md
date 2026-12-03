@@ -1,4 +1,4 @@
-# Vehicle Routing Problem (VRP) — MiniZinc Model Explainer
+# Vehicle Routing Problem (VRP)
 
 ## What problem does this model solve?
 This model encodes a **capacitated vehicle routing problem (CVRP)**:

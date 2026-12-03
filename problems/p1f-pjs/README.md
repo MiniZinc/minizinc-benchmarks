@@ -1,4 +1,4 @@
-# p1f-pjs
+# Perfect 1-Factorization of a Complete Graph (Global Circuit Model)
 
 ## Overview
 

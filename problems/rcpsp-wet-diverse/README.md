@@ -1,4 +1,4 @@
-# RCPSP/WET (Diverse Pareto Set) — Beginner-Friendly Guide
+# RCPSP/WET (Diverse Pareto Set)
 
 ## What problem is this model solving?
 

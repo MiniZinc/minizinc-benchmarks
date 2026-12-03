@@ -1,4 +1,4 @@
-# Pillars and Planks (MiniZinc model explainer)
+# Pillars and Planks
 
 ## What problem is this model solving?
 

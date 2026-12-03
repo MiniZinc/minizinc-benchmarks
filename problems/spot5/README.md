@@ -1,4 +1,4 @@
-# SPOT5 (MiniZinc model) — Beginner-friendly overview
+# SPOT5
 
 ## What problem is this model solving?
 

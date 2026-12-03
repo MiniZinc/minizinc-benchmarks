@@ -1,4 +1,4 @@
-# Linear-to-Program (l2p)
+# Linear-to-Program (L2P)
 
 ## Problem Description
 

@@ -1,4 +1,4 @@
-# Minimum Dominating Queens (mqueens)
+# Minimum Dominating Queens
 
 ## Problem Description
 

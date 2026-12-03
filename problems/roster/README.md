@@ -1,4 +1,4 @@
-# Roster (MiniZinc) — Beginner-Friendly Explanation
+# Roster
 
 ## What problem is this model solving?
 

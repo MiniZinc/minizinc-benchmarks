@@ -1,4 +1,4 @@
-# Perfect Square (Squared Square) — MiniZinc Model Overview
+# Perfect Square (Squared Square)
 
 ## What problem is this model solving?
 

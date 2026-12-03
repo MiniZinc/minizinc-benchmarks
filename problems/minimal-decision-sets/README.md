@@ -1,4 +1,4 @@
-# Sparse Minimal Decision Sets (MiniZinc Model)
+# Sparse Minimal Decision Sets
 
 ## What problem is this model solving?
 

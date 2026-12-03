@@ -1,4 +1,4 @@
-# Triangular Hearts (MiniZinc Model Explanation)
+# Triangular Hearts
 
 ## What problem is this model solving?
 

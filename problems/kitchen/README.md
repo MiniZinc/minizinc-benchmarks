@@ -1,4 +1,4 @@
-# Kitchen layout
+# Kitchen Layout
 
 This model places kitchen fixtures into segments of upper and lower kitchen parts. It chooses fixture widths and positions while respecting available space and placement rules, and scores the resulting layout using width and appearance preferences.
 

@@ -1,4 +1,4 @@
-# Pattern Set Mining (MiniZinc Model)
+# Pattern Set Mining
 
 ## What problem does this model solve?
 

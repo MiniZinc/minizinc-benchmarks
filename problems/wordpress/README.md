@@ -1,4 +1,4 @@
-# Wordpress Deployment Optimisation (MiniZinc)
+# WordPress Deployment Optimisation
 
 ## What problem is this model solving?
 

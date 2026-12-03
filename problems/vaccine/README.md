@@ -1,4 +1,4 @@
-# Vaccine Trial Assignment (MiniZinc Model)
+# Vaccine Trial Assignment
 
 ## What problem is this model solving?
 This model designs how population groups are assigned to multiple candidate vaccines in a trial.

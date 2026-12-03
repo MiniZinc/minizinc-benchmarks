@@ -1,4 +1,4 @@
-# Waste Water Treatment Plant Scheduling (`wwtpp.mzn`)
+# Waste Water Treatment Plant Scheduling (Random Instances)
 
 ## What problem is this model solving?
 This MiniZinc model describes a **waste-water treatment plant scheduling** problem over a fixed number of time steps.

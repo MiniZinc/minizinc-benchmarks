@@ -1,4 +1,4 @@
-# Physician Scheduling (MiniZinc Model)
+# Physician Scheduling
 
 ## What problem is this model solving?
 

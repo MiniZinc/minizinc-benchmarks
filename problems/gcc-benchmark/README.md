@@ -1,4 +1,4 @@
-# GCC benchmark — patient room assignment
+# GCC Benchmark: Patient Room Assignment
 
 This satisfaction model assigns each patient to one room for their entire stay. Rooms have day-dependent capacities, and some patient-room assignments or pairs of patients are incompatible.
 

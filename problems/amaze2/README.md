@@ -1,4 +1,4 @@
-# Amaze 2 — Grid Path Routing
+# Amaze 2: Grid Path Routing
 
 ## Problem Description
 

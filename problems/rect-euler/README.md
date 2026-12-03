@@ -1,4 +1,4 @@
-# Rectangular Euler diagram layout
+# Rectangular Euler Diagram Layout
 
 This model lays out rectangular elements and containers to represent set membership as a rectangular Euler diagram. Container membership, element sizes, label sizes, and designated container non-overlap groups are given as data.
 

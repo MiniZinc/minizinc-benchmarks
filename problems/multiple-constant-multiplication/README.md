@@ -1,4 +1,4 @@
-# Multiple constant multiplication
+# Multiple Constant Multiplication
 
 The model constructs a shared network of additions, subtractions and power-of-two shifts that produces a set of target constants from the initial constant 1. Such a network can implement multiplication by several constants while sharing intermediate results.
 

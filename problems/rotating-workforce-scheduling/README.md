@@ -1,4 +1,4 @@
-# Rotating Workforce Scheduling
+# Rotating Workforce Scheduling (Swedish Rules Variant)
 
 ## Problem Description
 

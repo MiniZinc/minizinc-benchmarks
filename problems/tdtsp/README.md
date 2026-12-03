@@ -1,4 +1,4 @@
-# tdtsp — Time-Dependent Traveling Salesperson with Time Windows/Restrictions
+# Time-Dependent Travelling Salesperson Problem (TDTSP)
 
 ## What problem is this model solving?
 This MiniZinc model represents a **time-dependent routing/scheduling problem**. You need to visit a set of locations (or tasks), where:

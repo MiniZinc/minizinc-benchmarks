@@ -1,4 +1,4 @@
-# Propagation Stress (MiniZinc)
+# Propagation Stress
 
 ## What this model is about
 

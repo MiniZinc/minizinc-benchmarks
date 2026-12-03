@@ -1,4 +1,4 @@
-# Tiny CVRP (Exactly One Solution) — Beginner-Friendly Model Guide
+# Tiny CVRP (Exactly One Solution)
 
 ## What problem is this model trying to solve?
 This MiniZinc model represents a small **Capacitated Vehicle Routing Problem (CVRP)**.

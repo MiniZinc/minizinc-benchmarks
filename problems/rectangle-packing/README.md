@@ -1,4 +1,4 @@
-# Rectangle Packing (`rect_packing.mzn`)
+# Rectangle Packing
 
 ## What problem is this model solving?
 

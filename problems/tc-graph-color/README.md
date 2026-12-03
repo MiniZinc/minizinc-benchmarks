@@ -1,4 +1,4 @@
-# Time-changing Graph Coloring (`tcgc2.mzn`)
+# Time-Changing Graph Colouring
 
 ## What problem is this model solving?
 This MiniZinc model describes a **reconfiguration** version of graph coloring.

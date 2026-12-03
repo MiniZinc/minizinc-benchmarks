@@ -1,4 +1,4 @@
-# Trucking (MiniZinc model) — Beginner-friendly explanation
+# Trucking
 
 ## What problem is this model solving?
 This model chooses which trucks to use in each time period so that transport demand is met at minimum cost.

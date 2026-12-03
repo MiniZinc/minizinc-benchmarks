@@ -1,4 +1,4 @@
-# Zephyrus 2016 — Cloud Application Deployment
+# Zephyrus 2016: Cloud Application Deployment
 
 ## Problem Description
 

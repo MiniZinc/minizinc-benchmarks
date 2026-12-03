@@ -1,4 +1,4 @@
-# Elementary Flux Mode Enumeration in Metabolic Networks (`network_50_cstr`)
+# Elementary Flux Mode Enumeration in Metabolic Networks
 
 ## Problem Description
 

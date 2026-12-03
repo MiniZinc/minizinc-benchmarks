@@ -1,4 +1,4 @@
-# Valve Network (MiniZinc) — Beginner-Friendly Overview
+# Valve Network
 
 ## What problem is this model solving?
 This model plans how to operate a network of valves over a limited number of minutes.
